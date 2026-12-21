@@ -1,0 +1,25 @@
+To add to Blazed City:
+
+Audit the entire map, go line by line and block by block:
+- Store fronts should face the road only. Any store fronts no facing the road need to be rotated.
+- Buildings in the down town and commercial districts need to either be connected together (like row houses or NYC style buildings) and/or having alleys with ample road room for at least 1.5 or 1 car (plus sometimes sidewalks and dumpsters and loading docks), Add them randomly at certain large buildings especially.
+- Create rules systems and ordering systems for designing the world and map, dump them to text files so I can put them in the repo
+- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing".
+- Allow the pause menu map to be zoomed in on and the streets inspected so the user can see which street is called.
+- Optimize the game so it is faster and runs better.
+- The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
+
+
+Prompted at 12/21/26 2:03am:
+- There's also a random thing flying across the entire map. Audit and fix this.
+- Audit the bus stop shelters, they should not clip into any street lights.
+- Fix the player position on the pause menu map, the orientation should match the direction the player is standing.
+- Create a public housing project. "The Mazelow Projects", it will be located in down town. That will be uniform and emotionless architecture.
+- Highrises need to be prettier, they are too ugly, there also needs to be diversity in sizes and styls.
+- Entrance ramps need a little more work. Cars entering despawn. There needs to be dashed median. Until final merge.
+- Signs should be double sided, now one side is backwards.
+- Cars should stop at stop signs. 
+- Fix the curbs. They need to fit tightly against the road and hide the green stripe. They also need to be edged correctly.
+- Fix NPC walking mechanics. They should not walk in places where real people wouldn't walk. They should not be tresspassing on the highway or walking around the airport runway. They NPC's should be mindful of cars in the road and only cross when it is safe.
+- There's weird curb artifacts in between houses. Remove this.
+- There should be no commercial buildings on parks, be mindful of zoning and create zoing rules and follow them for this map. Dump the zoning rules to a .txt file that i can put in the github repo.

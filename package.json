@@ -1,0 +1,25 @@
+{
+  "name": "play-blazed-city",
+  "version": "0.0.5",
+  "description": "Blazed City browser based game",
+  "keywords": [
+    "blazed",
+    "city",
+    "game"
+  ],
+  "homepage": "https://github.com/tyler-ruff/play-blazed-city#readme",
+  "bugs": {
+    "url": "https://github.com/tyler-ruff/play-blazed-city/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyler-ruff/play-blazed-city.git"
+  },
+  "license": "MIT",
+  "author": "tyler-ruff",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

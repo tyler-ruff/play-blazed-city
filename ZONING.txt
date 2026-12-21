@@ -1,0 +1,121 @@
+BLAZED CITY - ZONING RULES
+==========================
+
+Scope: the "town" map (genTown3 in blockburg3.html). The map is a grid of 20-unit tiles.
+A BLOCK is every non-road tile that can be reached from another without crossing a street.
+The rules below are enforced in code when the map is generated (see the "zoning enforcement"
+step in genTown3 and the mapFill() pass), so a new map built with these generators follows them.
+
+
+1. DISTRICTS AND TILE CODES
+---------------------------
+  R-1  Residential, single-family ........ H   houses, driveways, yards, pocket parks
+  R-5  Public housing superblock ......... J   The Mazelow Projects only
+  C-2  Neighborhood commercial ........... M   low/mid-rise stores, enterable shops
+  C-3  Highway commercial ................ (fill) gas, diner, motel, car lot along Route 21
+  C-4  Downtown core ..................... B   towers (glass, deco, slab, round, brick, podium)
+  C-S  Supermarket ....................... G   counts as commercial
+  I-1  Industrial ........................ I   warehouses, plants, yards, tank farm, rail yard
+  P    Parks and open space .............. P   trees, ponds, benches, ballfields
+  P-Y  Civic plaza ....................... Y   fountain plaza (allowed inside C-4 blocks)
+  U/V  Utilities ......................... U   substation, V water works
+  Q    Parking ........................... Q   surface lots, park-and-ride
+  L    Service alley ..................... L   rear access inside commercial blocks
+  X/T  Airport airside / terminal ........ X, T
+  Z    Military .......................... Z   army base
+  K    Stadium ........................... K
+  D    Water (river, harbor) ............. D
+  .    Open land / filler ................ .   filled by mapFill() according to rule 9
+
+
+2. ONE PRIMARY USE PER BLOCK
+----------------------------
+  2.1 Every block has one primary use: residential, commercial, industrial, park, or special
+      (airport, military, stadium, utilities, port).
+  2.2 Parks and commercial never share a block.
+      - If parkland (including the river greenway) is at least twice the commercial area,
+        the whole block becomes park.
+      - Otherwise the larger use wins; a tie goes to park.
+      - Result: no store, tower or other commercial building ever stands inside a park.
+  2.3 Industry and housing never share a block. The smaller of the two is replaced by park
+      land, which acts as a buffer.
+  2.4 A small pocket park inside a residential block is allowed.
+
+
+3. RIVERFRONT GREENWAY (overlay)
+--------------------------------
+  3.1 Any house, store, tower or industrial lot that touches the river becomes park (P).
+  3.2 Greenway parks may border any district; they are not counted when deciding a block's
+      primary use (except under rule 2.2's "twice the commercial area" test).
+
+
+4. RESIDENTIAL (R-1)
+--------------------
+  4.1 Every house lot must front a street. Land-locked houses get a new side street through
+      the open land beside them.
+  4.2 A new side street may not run alongside an existing parallel street (no double-wide
+      roads or blocks made entirely of intersections).
+  4.3 No commercial or industrial use inside residential blocks. Open filler land beside
+      houses becomes park, never industry.
+  4.4 Street furniture: hydrants, mailboxes and trees only. No dumpsters on the street.
+
+
+5. PUBLIC HOUSING (R-5) - THE MAZELOW PROJECTS
+----------------------------------------------
+  5.1 Built as a whole superblock only (downtown, cols 13-17, rows 12-15).
+  5.2 Uniform design: identical 14-storey cruciform brick towers, flat roofs with bulkheads,
+      fenced lawns, concrete paths, benches and a playground. No retail on the block.
+
+
+6. COMMERCIAL (C-2, C-3, C-4, C-S)
+----------------------------------
+  6.1 Towers (C-4) only inside the downtown core. Elsewhere commercial is low/mid-rise (M).
+  6.2 Tower height falls off with distance from the downtown centre; styles are mixed on
+      purpose (glass setback, art-deco stepped, slab with helipad, round glass, pre-war brick
+      with water tank, podium + tower, dark glass with lit crown).
+  6.3 A commercial run of 5 or more lots gets a mid-block service alley (L) that is open to a
+      street at both ends. Dumpsters and loading docks go in alleys, not on the sidewalk.
+  6.4 Downtown and commercial sidewalks are 4.2 units wide; residential sidewalks 3.4.
+  6.5 Highway commercial (C-3) is only along the at-grade Route 21 frontage.
+
+
+7. INDUSTRIAL (I-1)
+-------------------
+  7.1 Allowed in the east industrial district, the harbor, the highway corridor and the
+      west-edge tank farm / rail yard.
+  7.2 Never in the same block as housing (rule 2.3) and never on open land next to a house.
+
+
+8. HIGHWAYS AND TRANSPORT
+-------------------------
+  8.1 No building, pole or tower may stand inside a highway or ramp footprint.
+  8.2 Land under an elevated deck: fenced parking only if the deck is at least 5.6 units up,
+      otherwise left open. Nothing taller than the clearance under the deck.
+  8.3 Transmission towers are removed where they would stand in a deck footprint; the line
+      spans over instead. Wires must clear deck surfaces by at least 6 units.
+  8.4 Ramps land on a cross street at a T junction with a stop bar; they never run along a
+      street at low height or pass less than 5.6 units above another street.
+  8.5 Airport airside (X), terminal (T) and military (Z) are closed to pedestrians.
+
+
+9. OPEN LAND (".") - HOW mapFill() USES IT
+------------------------------------------
+  9.1 Route 21 frontage (cols 33 and 35): highway commercial (rule 6.5).
+  9.2 Rest of the Route 21 corridor: light industrial.
+  9.3 Under elevated decks: parking per rule 8.2.
+  9.4 West edge: marsh (rows 0-20), billboards facing Route 1 (rows 21-27),
+      tank farm (rows 28-40), rail yard (rows 41-53).
+  9.5 Rows 22-27 beside Route 1: ballfields and parks.
+  9.6 Next to the airport (cols 37-43, rows 0-5): airport parking, unless a ramp is overhead.
+  9.7 Anything else: park, or light industrial if no house is adjacent.
+
+
+10. STREETS
+-----------
+  10.1 Each intersection that is not signalized is an all-way stop. Cars stop behind the stop
+       bar, wait about a second, then go when the junction is clear.
+  10.2 Crosswalks connect sidewalk corners. Stop bars sit behind the crosswalk, and stop
+       signs stand on the curb at the stop bar.
+  10.3 Pedestrians walk only on sidewalks and cross only at crosswalks, when no car is moving
+       toward the crossing. Cars yield to pedestrians in front of them.
+  10.4 Curbs line every street edge that meets a lot.
