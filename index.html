@@ -27,7 +27,7 @@ canvas#g{display:block}
 <canvas id="g"></canvas>
 <svg id="xh" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3v8M15 19v8M3 15h8M19 15h8" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="1.6" fill="#ff4d3d"/></svg>
 <div class="p" id="hud"><b>Blazed City</b><br><span id="sc">Knockouts: 0</span><br>Weapon: <span id="wp">Fists</span><br>Cash: $<span id="cs">0</span><div id="hb"><i id="hf"></i></div><div style="width:150px;height:6px;background:#333;border-radius:3px;margin-top:3px"><i id="af" style="display:block;height:100%;width:0%;background:#3d9bff;border-radius:3px"></i></div><div id="jb" style="color:#ffd23f;font-size:13px;margin-top:4px"></div><div id="rd" style="font-size:12px"></div><div id="st"></div></div>
-<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera.</div>
+<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
 <div class="p" id="pr"></div><div class="p" id="tt" style="left:50%;top:22%;transform:translateX(-50%);color:#7dff9a;font-size:18px;display:none"></div><div class="p" id="shopm" style="left:50%;top:30%;transform:translateX(-50%);display:none;font-size:15px;line-height:1.7"></div><div id="pause" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,18,.94);z-index:9;gap:8px"><div style="font-size:15px"><b style="color:#ffb02e">Map</b> &nbsp; scroll to zoom, drag to pan, hover for street names. Yellow: courier, green: race, pink: bounty, white: shops and terminal, blue: cops and fishing. Press M or Esc to resume.</div><canvas id="bigmap" style="max-width:94vw;max-height:80vh;border-radius:8px;border:2px solid #fff3"></canvas></div><div id="msg"></div>
 <canvas id="mm" width="180" height="180"></canvas>
 <select id="sel" aria-label="Map"></select>
@@ -100,7 +100,7 @@ function genTown3(){const ox=6,w=66,h=58,vc=[6,12,18,24,30,37,44,65],ccl={12:'S'
   // airport: landside loop (S down 46, N up 48), parking, terminal, airfield clear of every road
   for(let j=1;j<=26;j++)for(let i=45;i<=64;i++)g[j][i]='X';for(let j=1;j<=4;j++)for(let i=45;i<=48;i++)g[j][i]='.';
   for(let j=6;j<=19;j++){g[j][45]='Q';g[j][46]='S'}for(let j=5;j<=19;j++)g[j][48]='N';for(let j=9;j<=18;j++)g[j][47]='Q';
-  g[8][47]='W';g[19][47]='E';g[14][45]='R';for(let j=9;j<=18;j++)for(let i=49;i<=51;i++)g[j][i]='T';for(let i=45;i<=56;i++)g[26][i]='I';
+  g[8][47]='W';g[8][49]='t';for(let i=49;i<=51;i++)g[19][i]='u';g[19][47]='E';g[14][45]='R';for(let j=9;j<=18;j++)for(let i=49;i<=51;i++)g[j][i]='T';for(let i=45;i<=56;i++)g[26][i]='I';
   rows.splice(0,rows.length,...g.map(r=>r.join('')))}
  const sh=(a,o)=>Object.assign({p:a.map(([c,r,y])=>[c+ox,r,y])},o||{});
  return{cars:56,hwc:32,peds:110,spawn:[15,6],rows,riv:rivSet,sea:54,sjT:[[18,26,'c']],guide:[[18.68,23.7,0,['ROUTE 1 WEST','Ferringwood']],[17.32,23.35,Math.PI,['ROUTE 1 WEST','Ferringwood']]],airport:{c0:45,c1:64,r1:3,r2:22,run:{x:61,r0:2,r1:25},taxi:57.5},pl:{x:35.8,rows:[8.5,13.5,19.2,24.6,29.5,33.8]},hw:[
@@ -112,8 +112,8 @@ function genTown3(){const ox=6,w=66,h=58,vc=[6,12,18,24,30,37,44,65],ccl={12:'S'
   {exit:1,d:-1,at:[34,10],hw:5.25,l1:1,w1:2.15,no:4,name:'Route 21 South',sign:['ROUTE 21 SOUTH','North Chelsea, South Chelsea','Harbor'],tail:[[33.0,14.6,7.3],[32.85,16.2,6.2],[32.8,17.8,4.4],[32.85,19.2,2.6],[32.95,20.4,2.1],[33.1,21.6,2.1],[33.3,22.9,2.3],[33.5,24.2,3.9],[33.66,25.6,6.0],[33.77,26.9,8]]},
   {exit:1,d:1,at:[22.5,24.5],hw:5.25,l1:1,w1:2.15,no:3,name:'Route 21 South',sign:['ROUTE 21 SOUTH','North Chelsea, South Chelsea','Harbor'],tail:[[27.5,25.4,8],[28.6,25.6,8],[29.8,25.72,8],[30.9,25.78,8],[31.8,25.86,8],[32.55,26.02,8],[33.08,26.25,8],[33.38,26.52,8],[33.53,26.75,8],[33.555,26.9,8]]},
   {exit:1,d:-1,at:[34,-2],to:[32,6],no:7},
-  {exit:1,d:1,at:[34,10.5],hw:5.6,name:'Airport',no:9,tail:[[35.6,4.8,7.7],[37,3.7,7.2],[38.8,3.4,7],[40.8,3.35,6.9],[42.6,3.35,6.7],[44,3.4,6.4],[45.2,3.7,5.2],[45.85,4.4,3.4],[46,5.0,1.6],[46,5.5,0]]},
-  {exit:0,d:1,at:[34,-7.6],hw:5.6,name:'Airport',tail:[[48,4.5,0],[48,3.6,1.2],[47.7,2.6,2.8],[47,2.0,4.2],[45.8,1.75,5.6],[44.4,1.7,6.5],[42.8,1.6,7],[41,1.35,7.3],[39.4,.9,7.6],[37.8,.2,7.8],[36.6,-.7,8],[35.6,-1.7,8],[35.15,-2.4,8]]}],ms:{race:{start:[18,6],cps:[[24,6],[24,11],[18,11],[18,6],[24,6],[24,11],[18,11],[18,6]],time:75,pay:350},bounty:{start:[21,12]}}}}
+  {exit:1,d:1,at:[34,10.5],hw:5.6,name:'Airport',no:9,tail:[[35.6,4.8,7.7],[37,3.7,7.2],[38.8,3.4,7],[40.8,3.35,6.9],[42.4,3.4,6.6],[43.6,3.55,6.3],[44.6,3.9,5.8],[45.3,4.45,4.2],[45.75,5.1,2.4],[45.95,5.7,0.8],[46,6.2,0]]},
+  {exit:0,d:1,at:[34,-7.6],hw:5.6,name:'Airport',tail:[[48,4.6,0],[48,3.9,.9],[47.85,3.1,2.2],[47.45,2.4,3.6],[46.8,1.95,4.8],[45.9,1.72,5.8],[44.4,1.65,6.6],[42.8,1.6,7],[41,1.35,7.3],[39.4,.9,7.6],[37.8,.2,7.8],[36.6,-.7,8],[35.6,-1.7,8],[35.15,-2.4,8]]}],ms:{race:{start:[18,6],cps:[[24,6],[24,11],[18,11],[18,6],[24,6],[24,11],[18,11],[18,6]],time:75,pay:350},bounty:{start:[21,12]}}}}
 MAPS.town=addFerringwood(genTown3());
 const V=THREE,T=20,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -275,7 +275,7 @@ function plaza(x,z){const jet=cyl(.15,.4,3,M(0xbfe6ff),x,2.4,z,8);jet.userData.a
  for(const [sx,sz] of[[-1,-1],[1,-1],[-1,1],[1,1]])tree(W,x+sx*7.5,z+sz*7.5);bench(x,z+8,0);bench(x,z-8,Math.PI);bench(x+8,z,-Math.PI/2);bench(x-8,z,Math.PI/2)}
 function park(x,z,i,j){if((i*7+j*3)%4===0){const p=new V.Mesh(new V.CircleGeometry(6,20),M(0x3b86c4));p.rotation.x=-Math.PI/2;p.position.set(x,.3,z);W.add(p);tree(W,x+8,z-8)}
  else{for(let k=0;k<2;k++)tree(W,x+rnd(-7,7),z+rnd(-7,7));bench(x,z+8.5,0)}}
-function lot(c,i,j,x,z){const pad=col=>{W.add(flat(T,T,padM(col),x,z,.25));if('BMHPYGIJ'.includes(c))sidewalks(c,i,j,x,z)};
+function lot(c,i,j,x,z){if(typeof lot15==='function'&&lot15(c,i,j,x,z))return;const pad=col=>{W.add(flat(T,T,padM(col),x,z,.25));if('BMHPYGIJ'.includes(c))sidewalks(c,i,j,x,z)};
  if(c==='f'){farm(x,z,i,j)}else if(c==='w'){woods(x,z,i,j)}else if(c==='b'){W.add(flat(T,T,paverMat,x,z,.25));sidewalks('M',i,j,x,z);localBiz(x,z,i,j)}else if(c==='c'||c==='e'){sidewalks('M',i,j,x,z);if(ch(i-1,j)!==c&&ch(i,j-1)!==c)(c==='c'?stripMall:everyMart)(i,j)}else if(c==='B'||c==='M'){if(hasRoad(i,j)){W.add(flat(T,T,paverMat,x,z,.25));sidewalks(c,i,j,x,z);shop(x,z,i,j,c==='B'?1:0);gapDress(x,z,i,j)}else midBlock(x,z,i,j)}else if(c==='H'){pad(0x76ad62);house(x,z,i,j)}
  else if(c==='I'){pad(0x8a8a86);industrial(x,z,i,j)}else if(c==='P'){pad(0x6aa55a);park(x,z,i,j)}else if(c==='Y'){pad(0xcfc8b6);plaza(x,z)}else if(c==='U'){pad(0x8d8d86);substation(x,z)}else if(c==='V'){pad(0x9aa09a);waterSite(x,z,i,j)}else if(c==='Q'){parking(x,z)}else if(c==='L'){alley(x,z,i,j)}else if(c==='J'){pad(0x7c8a68);if(ch(i-1,j)!=='J'&&ch(i,j-1)!=='J')projects(i,j)}else if(c==='D'){if(j<54){W.add(flat(T,T,waterMat,x,z,.02))}}else if(c==='G'){pad(0x9a9a96);supermarket(x,z,i,j)}else if(c==='Z'){pad(0x6f7569);if(ch(i-1,j)!=='Z'&&ch(i,j-1)!=='Z')armyBase(i,j)}else if(c==='K'){pad(0x9a9a96);if(ch(i-1,j)!=='K'&&ch(i,j-1)!=='K')stadium(i,j)}else if(c==='T'){pad(0xb8b8b4);if(ch(i-1,j)!=='T'&&ch(i,j-1)!=='T')terminal(i,j)}}
 /* ---------- day, night and sky ---------- */
@@ -438,7 +438,7 @@ function harbor(r0){const zq=cz(r0),zw=zq+10,ww=L.w*T,L0=-ww/2,cc=M(0xa9a9a3);L.
  const wat=new V.Mesh(new V.PlaneGeometry(ww+1600,700),new V.MeshLambertMaterial({color:0x2a6f9e}));wat.rotation.x=-Math.PI/2;wat.position.set(0,.02,zw+350);W.add(wat);
  W.add(flat(ww,20,cc,0,zq,.045));const bw=cxo(30)-L0;W.add(flat(bw,34,M(0xe6d5a1),(L0+cxo(30))/2,zq+7,.05));
  for(let k=0;k<9;k++){const ux=L0+60+k*70,uc=pick([0xd0312d,0x2f6fd0,0xe8b923,0xffffff]);W.add(cyl(.08,.08,2.6,dark,ux,1.4,zw+5,6),cyl(0,2.4,.9,M(uc),ux,2.9,zw+5,8))}
- for(const c of[48,54,60]){const px=cx(c);W.add(bx(14,.8,100,cc,px,.4,zw+50));crane(px,zw+22)}
+ for(const c of[48,54,60]){const px=cxo(c);W.add(bx(14,.8,100,cc,px,.4,zw+50));crane(px,zw+22)}
  const s1=ship(),s2=ship();s1.position.set(cxo(48)+22,.3,zw+55);s2.position.set(cxo(60)-22,.3,zw+60);s2.rotation.y=Math.PI;W.add(s1,s2);
  const fe=ship();fe.scale.set(.55,.55,.55);fe.userData.anim=true;fe.rotation.y=Math.PI/2;W.add(fe);anims.push(()=>{const t=performance.now()/1000;fe.position.set(((t*9)%1500)-750,.2+Math.sin(t)*.2,zw+240)});
  const lx=L0+60,lz=zw+34;W.add(cyl(9,10,2,M(0x777777),lx,1,lz,12),cyl(2,3,26,wht,lx,15,lz,12),cyl(2.6,2.8,4,M(0xc23b3b),lx,17,lz,12),bx(4,3,4,new V.MeshBasicMaterial({color:0xffe9a0}),lx,29,lz),cyl(0,3.4,3,M(0xc23b3b),lx,32,lz,8));col(lx,lz,3.5,34);
@@ -533,7 +533,7 @@ function fishStep(dt){if(!fishing)return;if(Math.hypot(P.x-fishing.x,P.z-fishing
  if(fishing.t<=0){const r=Math.random(),f=r<.12?['Old boot',0]:r<.5?['Minnow',8]:r<.85?['Bass',30]:['Tuna',90];P.cash+=f[1];toast('Caught: '+f[0]+(f[1]?' (+$'+f[1]+')':''));fishing=null}}
 /* ---------- full map / pause ---------- */
 function bigMap(){const T2=14,c=document.createElement('canvas');c.width=L.w*T2;c.height=L.h*T2;const q=c.getContext('2d');q.fillStyle='#4f8a45';q.fillRect(0,0,c.width,c.height);
- const col2={B:'#8c8f94',M:'#a3a9bd',H:'#b5c58f',I:'#7d7273',P:'#3f8a4a',Y:'#4aa3c0',X:'#8d9399',Q:'#555a60',T:'#d0d0c8',U:'#a89f6e',V:'#6fa8b8',K:'#5f9a64',D:'#2a6f9e',Z:'#5d6b4a',G:'#e0a35a',f:'#9fb35a',w:'#2f5f33',b:'#c7a98a',c:'#b0a5c8',e:'#5f86d6'};
+ const col2={B:'#8c8f94',M:'#a3a9bd',H:'#b5c58f',I:'#7d7273',P:'#3f8a4a',Y:'#4aa3c0',X:'#8d9399',Q:'#555a60',T:'#d0d0c8',U:'#a89f6e',V:'#6fa8b8',K:'#5f9a64',D:'#2a6f9e',Z:'#5d6b4a',G:'#e0a35a',f:'#9fb35a',w:'#2f5f33',b:'#c7a98a',c:'#b0a5c8',e:'#5f86d6',h:'#b5654a',m:'#d9b25a',g:'#d96a8a',n:'#8a6a4a',t:'#e8c51e',u:'#4a78c8'};
  for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){const k=ch(i,j);q.fillStyle=isRoad(i,j)?(k==='A'?'#aab0b8':'#6c7178'):(k==='.'&&L.fk&&FK_COL[L.fk[i+','+j]])||(k==='X'&&j>=54?'#8a8478':col2[k])||'#5c8f4a';q.fillRect(i*T2,j*T2,T2+.5,T2+.5)}
  q.lineJoin='round';q.lineCap='round';for(const H of HW){q.strokeStyle=H.one?'#c9a24a':'#e6dc8a';q.lineWidth=H.one?3:6;q.beginPath();H.s.forEach((p,k)=>{const X=(p.x/T+L.w/2)*T2,Y=(p.z/T+L.h/2)*T2;k?q.lineTo(X,Y):q.moveTo(X,Y)});q.stroke()}
  q.fillStyle='#fff';q.font='bold 15px system-ui,sans-serif';q.textAlign='center';for(const [t,x,z] of[['AIRPORT',cxo(57),cz(1.2)],['MAGNOLIA',cxo(21),cz(44)],['ARMY BASE',cxo(60),cz(44)],['HARBOR',cxo(33),cz(54)+50],['BLAZED CITY',cxo(20),cz(9)],['MAZELOW PROJECTS',cxo(15),cz(13.6)],...(L.xo?[['FERRINGWOOD',cx(16),cz(19.5)],['EVERY MART',cx(12.5),cz(30)],['FARMLAND',cx(40),cz(36)]]:[])]){q.fillText(t,(x/T+L.w/2)*T2,(z/T+L.h/2)*T2)}
@@ -787,7 +787,7 @@ function load(name){curMap=name;
    lot(c,i,j,x,z);
    
    }
-  if(!/[BMIHUVTXKDGZJbcef]/.test(c))walk.push([i,j])}
+  if(!/[BMIHUVTXKDGZJbcefhmgntu]/.test(c))walk.push([i,j])}
  flushWoods();L.walk=walk;L.roads=roads;if(L.airport){airfield(L.airport);airfield2(L.airport)}if(L.sea)harbor(L.sea);for(const p of pickups)S.remove(p.m);pickups=[];for(let k=0;k<40;k++)spawnPickup();
  JN=[];for(const def of L.hw||[])if(def.jn){const f=def.p[0];JN.push({x:cx(f[0]),z:cz(f[1])})}
  buildAllHW(roads);linkRamps();if(L.pl)powerLine(L.pl);if(L.ms)mapFill();buildPedGraph();{const dq=DEFER;DEFER=null;for(const [px,pz,fn] of dq)if(!onDeck(px,pz,1.6)&&!cols.some(c=>c.h<=6.5&&Math.hypot(c.x-px,c.z-pz)<c.r+1.5))fn()}for(const def of []){const H=buildHW(W,def);HW.push(H);
@@ -957,7 +957,7 @@ function update(dt){
  sun.position.set(P.x+50,P.y+90,P.z+30);sun.target.position.set(P.x,P.y,P.z);
  $('xh').style.display=!pc&&P.w>0&&!P.dead?'block':'none';
  const idle=pc||P.dead||P.in,pr=$('pr'),n=idle?null:nearCar(),ns=idle?null:shops.find(s=>Math.hypot(s.dx-P.x,s.dz-P.z)<3.5),ex=P.in&&Math.abs(P.x-P.in.x)<3.5&&P.z>P.in.z+(P.in.hd||6)-3,bz=P.in&&!P.menu&&!P.in.clerk.dead&&P.in.state==='idle'&&nearCounter(),fsp=idle?null:(L.fish||[]).find(f=>Math.hypot(f.x-P.x,f.z-P.z)<5);
- pr.style.display=pc||n||ns||ex||bz||fsp?'block':'none';pr.textContent=pc?'F: get out':bz?'B: browse items':fsp?(fishing?'Fishing...':'F: fish'):ns?'F: enter '+ns.name:ex?'F: leave store':n?'F: get in '+n.t:'';
+ const bn=(idle||P.car||P.sit)?null:BENCH.find(b=>Math.hypot(b.x-P.x,b.z-P.z)<2.4);pr.style.display=pc||n||ns||ex||bz||fsp||bn||P.sit?'block':'none';pr.textContent=P.sit?'C: stand up':pc?'F: get out':bz?({teller:'B: talk to a teller',atm:'B: use the ATM',rep:'B: banker - bonds and stocks',trade:'B: trade stocks',realty:'B: browse property listings'}[bz.kind]||'B: browse items'):bn&&!n&&!ns?'C: sit on the bench':fsp?(fishing?'Fishing...':'F: fish'):ns?'F: enter '+ns.name:ex?'F: leave store':n?'F: get in '+n.t:'';
  $('hf').style.width=Math.max(0,P.hp)+'%';$('af').style.width=P.armor+'%';const sn=starN(),stx=$('st');stx.textContent='★'.repeat(sn)+'☆'.repeat(5-sn);stx.classList.toggle('bl',sn>0&&P.cool>0);
  mini()}
 
@@ -1533,7 +1533,8 @@ function addFerringwood(m){const XO=46,H0=m.rows.length,rows=[];
  const cseg=[[0,2],[4,8],[10,15],[17,22],[24,28],[30,32]],rseg=[[0,3],[5,9],[11,15],[17,21],[23,26],[28,32],[34,38],[40,44],[46,53]];
  const plan=[['w','H','H','H','H','w'],['w','H','C','C','H','w'],['w','P','C','C','H','w'],['f','c','C','C','H','w'],['.','.','.','.','.','.'],['f','c','e','c','H','f'],['f','H','H','H','P','f'],['f','H','w','H','H','f'],['f','f','w','w','f','f']];
  const seg=(v,S)=>S.findIndex(([a,b])=>v>=a&&v<=b),front=(i,j)=>[[1,0],[-1,0],[0,1],[0,-1]].some(d=>isR(i+d[0],j+d[1]));
- for(let j=0;j<H0;j++){let s='';for(let i=0;i<XO;i++){let c;
+ const OVR=(i,j)=>(i>=17&&i<=18&&j>=17&&j<=18)?'h':(i>=17&&i<=20&&j>=46&&j<=53)?'m':(i>=6&&i<=15&&j>=46&&j<=53)?'g':(i>=34&&i<=39&&j>=17&&j<=21)?'n':null;
+ for(let j=0;j<H0;j++){let s='';for(let i=0;i<XO;i++){let c;const ov=OVR(i,j);if(ov){s+=ov;continue}
    if(j>=54)c='D';
    else if(isR(i,j))c=isV(i,j)&&isH(i,j)?'R':isV(i,j)?(i===16?'A':'R'):(j===39&&i>=44)?'A':'R';
    else if(i>=34)c=(j>=23&&j<=26)?'.':(j<=8||j>=47)?((i*3+j)%4?'w':'f'):(i>=42&&j>=12&&j<=20)?'w':'f';
@@ -1662,7 +1663,7 @@ function mapZoom(f,ax,ay){const cv=$('bigmap'),vw=cv.width,vh=cv.height;ax=ax===
  addEventListener('keydown',e=>{if(!paused)return;if(e.key==='+'||e.key==='=')mapZoom(1.25);else if(e.key==='-'||e.key==='_')mapZoom(1/1.25);else if(e.key==='0'){MV.z=1;MV.x=null;drawBig()}});
  addEventListener('resize',()=>{if(paused){MV.x=null;drawBig()}})})();
 /* ---------- v14a: signs, signals, names, parking, physics fixes ---------- */
-let ALLH=[];const mW=(x,t)=>{const m=x.measureText(t);return m&&m.width!==undefined?m.width:t.length*parseFloat(x.font.split('px')[0].split(' ').pop())*.55};
+let ALLH=[];const mW=(x,t)=>{const m=x.measureText(t);return m&&m.width!==undefined?m.width:t.length*(parseFloat(String(x.font||'20px').split('px')[0].split(' ').pop())||20)*.55};
 // is another deck passing through the space a pole of height h at (x,z,y) would occupy?
 function overDeck(x,z,y,self,m){for(const G of ALLH){if(G===self)continue;for(let k=0;k<G.n;k++){const q=G.s[k];if(q.y<y-1.6||q.y>y+10)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>G.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(G.wk?G.wk[k]:G.hw)+(m||1))return true}}return false}
 // ---- green guide signs ----
@@ -1797,6 +1798,267 @@ function postLoad14(){
  buildGrids()}
 load=(o=>function(n){o(n);if(n==='town'||L.xo)postLoad14()})(load);
 mapLabels=(o=>function(){const l=o();for(const [t,x,z] of L.parkLab||[])l.push({t,x:(x/T+L.w/2)*14,y:(z/T+L.h/2)*14,r:0});return l})(mapLabels);
+/* ---------- v15a: Ferringwood landmarks (town hall, farmers market, state fair grounds, Ferringwood Mill) and airport curbside ---------- */
+Object.assign(TILE_NAME,{h:'Ferringwood Town Hall',m:'Ferringwood Farmers Market',g:'Ferringwood State Fair Grounds',n:'Ferringwood Mill (historic site)',t:'Airport taxi stand',u:'Airport bus terminal'});
+const blockBox=b=>({cx:(b.x0+b.x1)/2,cz:(b.z0+b.z1)/2,W:b.x1-b.x0,D:b.z1-b.z0});
+function solid(g,lx,lz,w,d,h,a,x,z){const [px,pz]=loc(x,z,a,lx,lz),ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a)),hw=(w*ca+d*sa)/2,hd=(w*sa+d*ca)/2;blds.push({x0:px-hw,x1:px+hw,z0:pz-hd,z1:pz+hd,h})}
+function woodSign(t,w,h,bg,fg){const c=document.createElement('canvas');c.width=Math.round(w*64);c.height=Math.round(h*64);const q=c.getContext('2d');q.fillStyle=bg||'#5a3a1e';q.fillRect(0,0,c.width,c.height);q.strokeStyle=fg||'#f4e3b5';q.lineWidth=5;q.strokeRect(5,5,c.width-10,c.height-10);
+ q.fillStyle=fg||'#f4e3b5';q.textAlign='center';q.textBaseline='middle';const l=t.split('|'),lh=(c.height-16)/l.length;l.forEach((s,k)=>{let fs=Math.min(lh*.7,70);q.font='bold '+fs+'px Georgia,serif';while(mW(q,s)>c.width-24&&fs>10){fs-=2;q.font='bold '+fs+'px Georgia,serif'}q.fillText(s,c.width/2,8+lh*(k+.5))});
+ return new V.Mesh(new V.PlaneGeometry(w,h),Object.assign(new V.MeshBasicMaterial({map:new V.CanvasTexture(c),side:V.DoubleSide}),{userData:{plainBack:1}}))}
+const brickM=M(0x9a4a35),whiteM=M(0xf2efe6),slateM=M(0x4a4f57),woodM=M(0x7a5232),stoneM=M(0xa7a39a),barnM=M(0xa8322a);
+// ---- town hall: brick colonial with a white portico and clock cupola, facing Main St ----
+function townHall(i,j){const b=blockOf(i,j,'h'),B=blockBox(b),f=frontDir(b),a=Math.atan2(f[0],f[1]),x=B.cx,z=B.cz,g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;
+ W.add(flat(B.W,B.D,M(0x6aa55a),x,z,.22));g.add(flat(4,B.D/2,M(0xcfc8b6),0,B.D/4,.02));
+ g.add(bx(26,10,16,brickM,0,5,-4),bx(27,.6,17,whiteM,0,10.3,-4));const r1=bx(27.5,.4,9.6,slateM,0,12.4,-8),r2=bx(27.5,.4,9.6,slateM,0,12.4,0);r1.rotation.x=.45;r2.rotation.x=-.45;g.add(r1,r2);
+ g.add(bx(12,.8,5,whiteM,0,.4,6.4),bx(12,.5,5,whiteM,0,9.2,6.2));const ped=new V.Mesh(new V.CylinderGeometry(7.4,7.4,2.6,3,1),whiteM);ped.rotation.set(-Math.PI/2,0,0);ped.scale.set(1,1,.3);ped.position.set(0,10.7,7.8);g.add(ped);
+ for(let k=-2;k<=2;k++)g.add(cyl(.38,.42,8.4,whiteM,k*2.6,4.6,8));g.add(bx(2.4,4.4,.2,M(0x3a2a1a),0,2.6,4.1));
+ for(const s of[-1,1])for(const k of[1,2,3])for(const y of[3,7.2])g.add(bx(1.6,2.4,.12,M(0x9ec5e8),s*(4+k*2.6),y,4.07),bx(1.9,.2,.18,whiteM,s*(4+k*2.6),y-1.3,4.1));
+ // cupola with clock
+ g.add(bx(4,3.5,4,whiteM,0,15.6,-4),bx(4.4,.4,4.4,whiteM,0,17.5,-4));const cu=new V.Mesh(new V.ConeGeometry(2.6,4,8),M(0x3f7f6a));cu.position.set(0,19.7,-4);g.add(cu);
+ const clk=new V.Mesh(new V.CircleGeometry(1.2,20),M(0xf8f4e6));clk.position.set(0,15.8,-1.98);g.add(clk,bx(.12,.9,.05,dark,0,16.1,-1.94),bx(.7,.12,.05,dark,.3,15.8,-1.93));
+ const sg=woodSign('FERRINGWOOD|TOWN HALL',6,2,'#1f3b2a','#f2d675');sg.position.set(-9,2.2,B.D/2-4);g.add(sg,bx(.25,1.6,.25,woodM,-11.6,.8,B.D/2-4.1),bx(.25,1.6,.25,woodM,-6.4,.8,B.D/2-4.1));
+ g.add(cyl(.12,.12,12,M(0xdddddd),9,6,B.D/2-5,6));const fl=bx(2.6,1.6,.05,M(0x2a4fa0),10.3,11,B.D/2-5);fl.userData.anim=true;g.add(fl);anims.push(()=>{fl.rotation.y=Math.sin(performance.now()/500)*.25});
+ for(const s of[-1,1]){const [tx,tz]=loc(x,z,a,s*15,B.D/2-6);tree(W,tx,tz)}for(const s of[-1,1])g.add(bx(4,.5,1.2,woodM,s*5,.4,B.D/2-7));
+ W.add(g);solid(g,0,-4,26,16,12,a,x,z);solid(g,0,6.4,12,5,9.5,a,x,z);L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood Town Hall'}
+// ---- farmers market: pavilion of stalls by Farm Rd, gravel parking, boardwalk on the water ----
+function farmersMarket(i,j){const b=blockOf(i,j,'m'),B=blockBox(b),x=B.cx,z=B.cz,g=new V.Group();g.position.set(x,.25,z);
+ W.add(flat(B.W,B.D,M(0xb9ab8a),x,z,.22));const top=-B.D/2+18;
+ // two long open pavilions on posts
+ for(const pz of[top,top+16]){g.add(bx(B.W-14,.5,10,M(0x8a3b2a),0,6,pz));for(let px=-(B.W-16)/2;px<=(B.W-16)/2+.1;px+=(B.W-16)/6){g.add(cyl(.22,.22,5.8,woodM,px,2.9,pz-4.6),cyl(.22,.22,5.8,woodM,px,2.9,pz+4.6))}
+  for(let px=-(B.W-18)/2+2;px<(B.W-18)/2;px+=5.2){const cl=pick([0xd94f3a,0x3a8fd9,0xf2c94c,0x4caf50,0xf28c28]);g.add(bx(3.8,.9,2,woodM,px,.95,pz-2.2),bx(4.2,.12,2.6,M(cl),px,3.4,pz-2.4));
+   for(let k=0;k<3;k++)g.add(bx(.9,.5,.7,M(pick([0xd9452b,0x7fbf3f,0xf2a83a,0x8a4fbf,0xe8d84a])),px-1.2+k*1.2,1.6,pz-2.2))}}
+ const sg=woodSign('FERRINGWOOD|FARMERS MARKET',8,2.6,'#2e5a2a','#f8e9b0');sg.position.set(0,7.6,-B.D/2+11);g.add(sg,bx(.3,8,.3,woodM,-4.2,4,-B.D/2+11),bx(.3,8,.3,woodM,4.2,4,-B.D/2+11));
+ // gravel parking in the middle, cars
+ for(let px=-B.W/2+8;px<=B.W/2-8;px+=3.2)for(const pz of[top+30,top+40])if(Math.random()<.35)decoCar(x+px,z+pz,Math.random()<.5?0:Math.PI);
+ // waterfront boardwalk and a short pier
+ g.add(bx(B.W-6,.4,6,woodM,0,.3,B.D/2-4),bx(5,.4,18,woodM,0,.25,B.D/2+8));for(let k=-1;k<=1;k+=2)g.add(bx(.2,1.1,18,woodM,k*2.4,.9,B.D/2+8));for(const s of[-1,1])g.add(bx(1.6,.5,.6,woodM,s*12,.6,B.D/2-5));
+ W.add(g);for(const pz of[top,top+16])blds.push({x0:x-(B.W-16)/2-.4,x1:x-(B.W-16)/2+.4,z0:z+pz-5,z1:z+pz+5,h:6});L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood Farmers Market'}
+// ---- state fair grounds: gate, Ferris wheel, carousel, midway tents, grandstand and dirt track, livestock barns ----
+function fairGrounds(i,j){const b=blockOf(i,j,'g'),B=blockBox(b),x=B.cx,z=B.cz,f=frontDir(b),a=Math.atan2(f[0],f[1]),g=new V.Group();g.position.set(x,.25,z);
+ W.add(flat(B.W,B.D,M(0x8fb86a),x,z,.22));const W2=B.W/2,D2=B.D/2,fence=M(0xdedede);
+ for(const [px,pz,w,d] of[[0,-D2+1,B.W-2,.15],[0,D2-1,B.W-2,.15],[-W2+1,0,.15,B.D-2],[W2-1,0,.15,B.D-2]]){if(Math.abs(px)>1&&Math.sign(px)===Math.sign(f[0])&&!f[1]){for(const s of[-1,1])g.add(bx(.15,1.6,(B.D-30)/2,fence,px,.8,s*(B.D/4+7.5)));continue}if(Math.abs(pz)>1&&Math.sign(pz)===Math.sign(f[1])&&!f[0]){for(const s of[-1,1])g.add(bx((B.W-30)/2,1.6,.15,fence,s*(B.W/4+7.5),.8,pz));continue}g.add(bx(w,1.6,d,fence,px,.8,pz))}
+ // entrance arch toward the street
+ {const gx=f[0]*(W2-2),gz=f[1]*(D2-2),ga=new V.Group();ga.position.set(gx,0,gz);ga.rotation.y=a;ga.add(bx(.8,9,.8,M(0xc23b3b),-8,4.5,0),bx(.8,9,.8,M(0xc23b3b),8,4.5,0));const s=woodSign('FERRINGWOOD|STATE FAIR GROUNDS',15,3.2,'#c23b3b','#fff4c2');s.position.set(0,8.4,.45);ga.add(s);g.add(ga)}
+ // Ferris wheel (turns)
+ {const fw=new V.Group();fw.position.set(-W2+34,18,-D2+30);const rim=new V.Mesh(new V.TorusGeometry(15,.35,6,32),M(0xe8e8e8));fw.add(rim);for(let k=0;k<12;k++){const sp=bx(.25,30,.25,M(0xcfcfcf),0,0,0);sp.rotation.z=k*Math.PI/12;fw.add(sp)}
+  const cars2=[];for(let k=0;k<12;k++){const c=bx(2.4,2,2.4,M(pick([0xd94f3a,0x3a8fd9,0xf2c94c,0x4caf50])),Math.cos(k*Math.PI/6)*15,Math.sin(k*Math.PI/6)*15-1.4,0);cars2.push(c);fw.add(c)}
+  fw.userData.anim=true;g.add(fw);for(const s of[-1,1])for(const dz of[-1.2,1.2]){const lg=bx(.7,20,.7,M(0xb0b0b0),-W2+34+s*2.6,9.4,-D2+30+dz);lg.rotation.z=-s*.28;g.add(lg)}
+  anims.push(()=>{const t=performance.now()/9000;fw.rotation.z=t;for(let k=0;k<12;k++){const an=k*Math.PI/6+t;cars2[k].position.set(Math.cos(an)*15,Math.sin(an)*15-1.4,0);cars2[k].rotation.z=-t}});
+  blds.push({x0:x-W2+28,x1:x-W2+40,z0:z-D2+28,z1:z-D2+32,h:34})}
+ // carousel (turns)
+ {const cr=new V.Group();cr.position.set(-W2+70,0,-D2+28);cr.add(cyl(9,9,.6,M(0xd9c36a),0,.6,0,20));const roof=new V.Mesh(new V.ConeGeometry(10,4,16),M(0xd94f7a));roof.position.y=7.5;cr.add(roof,cyl(.5,.5,6,M(0xf2c94c),0,3.6,0,8));
+  for(let k=0;k<8;k++){const an=k*Math.PI/4;cr.add(cyl(.1,.1,5,M(0xf2c94c),Math.cos(an)*6.5,3.2,Math.sin(an)*6.5,5),bx(.8,1.2,2.2,M(pick([0xffffff,0x8a5a32,0x333333])),Math.cos(an)*6.5,1.9,Math.sin(an)*6.5))}
+  cr.userData.anim=true;g.add(cr);anims.push(()=>{cr.rotation.y=performance.now()/2500});blds.push({x0:x-W2+61,x1:x-W2+79,z0:z-D2+19,z1:z-D2+37,h:9})}
+ // midway tents
+ for(let k=0;k<6;k++){const px=-W2+20+k*14,pz=-D2+56,cl=k%2?0xd94f3a:0x3a6fd9;g.add(bx(9,3,7,M(0xf4f1e6),px,1.5,pz));const r=new V.Mesh(new V.ConeGeometry(6.6,3.2,4),M(cl));r.rotation.y=Math.PI/4;r.position.set(px,4.6,pz);g.add(r);blds.push({x0:x+px-4.5,x1:x+px+4.5,z0:z+pz-3.5,z1:z+pz+3.5,h:6})}
+ // grandstand and oval dirt track
+ {const tx=W2-62,tz=D2-44,trk=new V.Mesh(new V.RingGeometry(18,26,36),M(0xb07a4a));trk.rotation.x=-Math.PI/2;trk.scale.set(1.5,1,1);trk.position.set(tx,.04,tz);g.add(trk);
+  for(let r=0;r<6;r++)g.add(bx(40,.7,1.6,M(r%2?0xb8bcc2:0x9ea3a9),tx,.5+r*.8,tz-31-r*1.6));g.add(bx(42,.4,12,M(0x2a4a8a),tx,7.6,tz-35));blds.push({x0:x+tx-20,x1:x+tx+20,z0:z+tz-41,z1:z+tz-30,h:8})}
+ // livestock barns
+ for(let k=0;k<3;k++){const px=-W2+20+k*24,pz=D2-22;g.add(bx(18,6,11,barnM,px,3,pz),bx(18.4,.3,11.4,whiteM,px,6,pz),bx(4,4,.15,whiteM,px,2,pz-5.6));const r1=bx(10,.3,11.6,slateM,px-4.2,7.4,pz),r2=bx(10,.3,11.6,slateM,px+4.2,7.4,pz);r1.rotation.z=.5;r2.rotation.z=-.5;g.add(r1,r2);blds.push({x0:x+px-9,x1:x+px+9,z0:z+pz-5.5,z1:z+pz+5.5,h:8.5})}
+ W.add(g);L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood State Fair Grounds'}
+// ---- Ferringwood Mill (1700s-1800s), historic site: mill with water wheel on a mill pond, blacksmith, bunk cabins, grain silo, gift shop, Ferris Cottage ----
+function ferringwoodMill(i,j){const b=blockOf(i,j,'n'),B=blockBox(b),x=B.cx,z=B.cz,g=new V.Group();g.position.set(x,.25,z);const W2=B.W/2,D2=B.D/2;
+ W.add(flat(B.W,B.D,M(0x7fa85a),x,z,.22));
+ // mill race and pond along the north edge
+ const pond=new V.Mesh(new V.CircleGeometry(14,20),waterMat);pond.rotation.x=-Math.PI/2;pond.scale.set(2,1,1);pond.position.set(W2-34,.08,-D2+16);g.add(pond,flat(5,B.D-20,waterMat,W2-10,.07,6));
+ // mill: stone ground floor, timber upper floors, water wheel turning
+ {const mx=W2-26,mz=-D2+38;g.add(bx(14,6,12,stoneM,mx,3,mz),bx(14,6,12,M(0xb08a5a),mx,9,mz));const r1=bx(14.6,.4,7.4,slateM,mx,13.6,mz-3),r2=bx(14.6,.4,7.4,slateM,mx,13.6,mz+3);r1.rotation.x=.7;r2.rotation.x=-.7;g.add(r1,r2);
+  for(const y of[3,9])for(const k of[-1,1])g.add(bx(1.4,1.8,.12,M(0x2a2a2a),mx+k*3.5,y,mz+6.07));const wh=new V.Group();wh.position.set(mx+7.6,5.2,mz);const rim=new V.Mesh(new V.TorusGeometry(4.6,.35,6,20),woodM);rim.rotation.y=Math.PI/2;wh.add(rim);
+  for(let k=0;k<10;k++){const p=bx(.3,9.2,1.6,woodM,0,0,0);p.rotation.x=k*Math.PI/10;wh.add(p)}wh.userData.anim=true;g.add(wh);anims.push(()=>{wh.rotation.x=performance.now()/1400});
+  const s=woodSign('FERRINGWOOD MILL|EST. 1742',7,2.2);s.position.set(mx,7,mz+6.2);g.add(s);blds.push({x0:x+mx-7,x1:x+mx+8.5,z0:z+mz-6,z1:z+mz+6,h:14})}
+ // blacksmith: open forge shed with chimney
+ {const bx2=-W2+46,bz=-D2+30;g.add(bx(9,4,7,stoneM,bx2,2,bz),bx(10,.4,8,slateM,bx2,4.4,bz),bx(1.6,7,1.6,stoneM,bx2+3.2,3.5,bz-2.6),bx(1.6,.9,1,dark,bx2-1,1.2,bz+3.6));const s=woodSign('BLACKSMITH',4,1);s.position.set(bx2,5.2,bz+4.1);g.add(s);blds.push({x0:x+bx2-4.5,x1:x+bx2+4.5,z0:z+bz-3.5,z1:z+bz+3.5,h:5})}
+ // workers' bunk cabins (log)
+ for(let k=0;k<3;k++){const cx2=-W2+16+k*14,cz2=-D2+56;g.add(bx(9,3.6,6,M(0x8a5a32),cx2,1.8,cz2));const r1=bx(10,.3,3.8,woodM,cx2,4.2,cz2-1.4),r2=bx(10,.3,3.8,woodM,cx2,4.2,cz2+1.4);r1.rotation.x=.6;r2.rotation.x=-.6;g.add(r1,r2,bx(1.2,2.2,.12,M(0x3a2a1a),cx2,1.1,cz2+3.05));blds.push({x0:x+cx2-4.5,x1:x+cx2+4.5,z0:z+cz2-3,z1:z+cz2+3,h:5})}
+ // grain silo
+ g.add(cyl(3,3,13,M(0xb9bec2),W2-46,6.5,-D2+14,14));const dome=new V.Mesh(new V.SphereGeometry(3,10,6,0,Math.PI*2,0,Math.PI/2),M(0x8d949a));dome.position.set(W2-46,13,-D2+14);g.add(dome);blds.push({x0:x+W2-49,x1:x+W2-43,z0:z-D2+11,z1:z-D2+17,h:16})
+ // gift shop by the road (Town Line Rd side, west)
+ {const sx=-W2+12,sz=-D2+20;g.add(bx(10,4.5,8,M(0xe9dcc0),sx,2.25,sz),bx(10.6,.4,8.6,M(0x3f6b4a),sx,4.7,sz),bx(.12,2.4,4,M(0x9ec5e8),sx-5.05,1.6,sz));const s=woodSign('GIFT SHOP',4.4,1.1);s.position.set(sx-5.1,3.6,sz);s.rotation.y=-Math.PI/2;g.add(s);blds.push({x0:x+sx-5,x1:x+sx+5,z0:z+sz-4,z1:z+sz+4,h:5})}
+ // Ferris Cottage: 1700s Georgian stone mansion, the Ferris family seat
+ {const fx=W2-30,fz=D2-24;g.add(bx(22,9,13,M(0xcbbfa6),fx,4.5,fz),bx(22.6,.5,13.6,whiteM,fx,9.2,fz));const r1=bx(23,.4,8,slateM,fx,11,fz-3.2),r2=bx(23,.4,8,slateM,fx,11,fz+3.2);r1.rotation.x=.55;r2.rotation.x=-.55;g.add(r1,r2);
+  for(const s of[-1,1])g.add(bx(1.4,4,1.4,M(0x8a7a66),fx+s*8,13,fz));for(const k of[-2,-1,1,2])for(const y of[2.6,6.6])g.add(bx(1.4,2.2,.12,M(0x2b3a4a),fx+k*4,y,fz-6.57));g.add(bx(2,3.4,.15,M(0x2a3a5a),fx,1.9,fz-6.6),bx(4,.4,2,stoneM,fx,.2,fz-7.6));
+  const s=woodSign('THE FERRIS COTTAGE|c. 1760',6,1.8);s.position.set(fx-12,1.6,fz-9);s.rotation.y=0;g.add(s,bx(.2,1.2,.2,woodM,fx-14.6,.6,fz-9.1),bx(.2,1.2,.2,woodM,fx-9.4,.6,fz-9.1));blds.push({x0:x+fx-11,x1:x+fx+11,z0:z+fz-6.5,z1:z+fz+6.5,h:12})}
+ // historic marker at the entrance
+ {const s=woodSign('FERRINGWOOD MILL|Historic Site · Est. 1742|Mill · Blacksmith · Ferris Cottage',7,2.6,'#3b2a18','#f2d675');s.position.set(-W2+4,2.4,0);s.rotation.y=-Math.PI/2;g.add(s,bx(.25,1.2,.25,woodM,-W2+4,.6,-3),bx(.25,1.2,.25,woodM,-W2+4,.6,3))}
+ // split-rail fence and paths
+ for(let px=-W2+2;px<W2-2;px+=4)g.add(bx(4,.12,.12,woodM,px+2,.9,D2-1.5));g.add(flat(3,B.D-8,M(0xc9b48a),-W2+30,.03,0),flat(B.W-40,3,M(0xc9b48a),0,.03,D2-40));
+ W.add(g);L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood Mill (historic site)'}
+// ---- airport curbside: taxi stand and bus terminal ----
+function taxiStand(x,z,i,j){W.add(flat(T,T,padM(0x3a3d40),x,z,.2));const rd=[[-1,0],[1,0],[0,1],[0,-1]].find(d=>isRoad(i+d[0],j+d[1]))||[-1,0],a=Math.atan2(rd[0],rd[1]),fx=rd[0],fz=rd[1],sx=fz,sz=-fx;
+ W.add(flat(fx?2:20,fx?20:2,M(0xf2c61b),x+fx*6,z+fz*6,.22));for(let k=-2;k<=2;k++){const m=vehModel('taxi',0xf2c11b);m.position.set(x+sx*k*3.6+fx*3,0,z+sz*k*3.6+fz*3);m.rotation.y=Math.atan2(sx,sz);W.add(m);col(m.position.x,m.position.z,1.6,2)}
+ const sh=new V.Group();sh.position.set(x-fx*4,0,z-fz*4);sh.rotation.y=a;sh.add(bx(16,.4,4,M(0x2f4f6f),0,3.6,0),bx(.2,3.6,.2,dark,-7.6,1.8,0),bx(.2,3.6,.2,dark,7.6,1.8,0));const s=woodSign('TAXI',3,1,'#f2c11b','#111');s.position.set(0,4.4,1.8);sh.add(s);W.add(sh)}
+function busTerminal(i,j){const b=blockOf(i,j,'u'),B=blockBox(b),x=B.cx,z=B.cz,f=frontDir(b),a=Math.atan2(f[0],f[1]),g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;
+ W.add(flat(B.W,B.D,padM(0x3a3d40),x,z,.21));const L3=Math.max(B.W,B.D);g.add(bx(L3-8,.5,7,M(0xd8d8d0),0,4.4,-3),bx(L3-8,.3,4,conc,0,.15,-3.5));for(let k=-(L3-10)/2;k<=(L3-10)/2;k+=8)g.add(cyl(.2,.2,4.2,dark,k,2.2,-6));
+ const s=woodSign('BUS TERMINAL|City · Ferringwood · Harbor',8,1.8,'#1f4fb0','#fff');s.position.set(0,5.6,.5);g.add(s);
+ for(let k=-1;k<=1;k++){const m=vehModel('bus',pick([0x2f6fd0,0xe8b923,0x2c9f5a]));m.position.set(k*14,0,3.2);m.rotation.y=Math.PI/2;g.add(m)}W.add(g);
+ for(let k=-1;k<=1;k++){const [px,pz]=loc(x,z,a,k*14,3.2);col(px,pz,4.4,3)}solid(g,0,-3,L3-8,7,5,a,x,z)}
+function lot15(c,i,j,x,z){
+ if(c==='h'){if(ch(i-1,j)!=='h'&&ch(i,j-1)!=='h')townHall(i,j);return true}
+ if(c==='m'){if(ch(i-1,j)!=='m'&&ch(i,j-1)!=='m')farmersMarket(i,j);return true}
+ if(c==='g'){if(ch(i-1,j)!=='g'&&ch(i,j-1)!=='g')fairGrounds(i,j);return true}
+ if(c==='n'){if(ch(i-1,j)!=='n'&&ch(i,j-1)!=='n')ferringwoodMill(i,j);return true}
+ if(c==='t'){taxiStand(x,z,i,j);return true}
+ if(c==='u'){if(ch(i-1,j)!=='u'&&ch(i,j-1)!=='u')busTerminal(i,j);return true}
+ return false}
+/* ---------- v15b: banking (Woodrow Mutual), Blazed Stock Exchange, Mazelow Realty, sitting on benches ---------- */
+// ===== finance model =====
+const FIN_KEY='blazedcity.finance.v1';
+const FIN={bank:0,bonds:[],stocks:{},cost:{},props:[],t:0,log:[]};
+try{const s=JSON.parse(localStorage.getItem(FIN_KEY)||'null');if(s)Object.assign(FIN,s)}catch(e){}
+function finSave(){try{localStorage.setItem(FIN_KEY,JSON.stringify(FIN))}catch(e){}}
+function finLog(t){FIN.log.unshift(t);FIN.log.length=Math.min(FIN.log.length,12)}
+const fmt$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+// stocks: fictional listings, prices follow a random walk with drift, occasional news shocks
+const STK=[['BLZ','Blazed Labs',48],['WDM','Woodrow Mutual',112],['MZR','Mazelow Realty',36],['EVM','Every Mart',64],['FWF','Ferringwood Farms',22],['HBR','Harbor Shipping',41],['BCA','Blazed City Airways',27],['MAG','Magnolia Sports',18],['FRM','Fresh Mart',33],['GBP','Grand Blvd Power',57]].map(([s,n,p])=>({s,n,p,o:p,h:[p],vol:.012+Math.random()*.02,dr:(Math.random()-.45)*.002}));
+let stkT=0,newsT=30,lastNews='Markets open. Welcome to the Blazed Stock Exchange.';
+function marketStep(dt){stkT+=dt;newsT-=dt;if(stkT<1.5)return;stkT=0;
+ for(const k of STK){const sh=(Math.random()-.5)*2*k.vol+k.dr;k.p=Math.max(1,k.p*(1+sh));k.h.push(k.p);if(k.h.length>80)k.h.shift()}
+ if(newsT<0){newsT=35+Math.random()*40;const k=pick(STK),up=Math.random()<.55,m=.04+Math.random()*.08;k.p*=up?1+m:1-m;
+  lastNews=k.s+' '+(up?pick(['beats earnings','announces expansion','wins city contract','upgraded by analysts']):pick(['misses estimates','faces lawsuit','downgraded by analysts','recalls product']))+' ('+(up?'+':'-')+(m*100).toFixed(1)+'%)';if(P.in&&P.in.type==='exch')toast(lastNews)}
+ drawTicker();if(finOpen)finRender()}
+// interest, bond maturity, rent
+let finTick=0;function finStep(dt){marketStep(dt);finTick+=dt;FIN.t+=dt;if(finTick<1)return;finTick=0;let ch=false;
+ if(FIN.bank>0&&Math.floor(FIN.t)%60===0){const i=Math.round(FIN.bank*.002*100)/100;if(i>0){FIN.bank+=i;finLog('Interest +'+fmt$(i));ch=true}}
+ for(const b of FIN.bonds)if(!b.done&&FIN.t>=b.mat){b.done=true;ch=true;if(b.risk&&Math.random()<b.risk){finLog(b.name+' defaulted');toast(b.name+' defaulted - bond lost')}else{const pay=Math.round(b.amt*(1+b.r)*100)/100;FIN.bank+=pay;finLog(b.name+' matured +'+fmt$(pay));toast(b.name+' matured: '+fmt$(pay)+' to your account')}}
+ FIN.bonds=FIN.bonds.filter(b=>!b.done);
+ for(const p of FIN.props)if(FIN.t>=(p.next||0)){p.next=FIN.t+180;if(p.paid){FIN.bank+=p.rent;finLog('Rent '+p.name+' +'+fmt$(p.rent));ch=true}p.paid=1}
+ if(ch){finSave();if(finOpen)finRender()}}
+const BONDS=[['City T-Bill',500,.015,120,0],['Blazed City Municipal Bond',1000,.045,300,0],['Woodrow Mutual Corporate Bond',2500,.10,600,.02],['Harbor Shipping High-Yield',2000,.18,600,.08]];
+const PROPS=[['Ferringwood Cottage','Willow Ln, Ferringwood',8000,90],['Magnolia Condo','Poplar St, Magnolia',14000,160],['Maple Ave Duplex','Maple Ave, Blazed City',18000,210],['Harbor Warehouse','Harbor Dr',26000,320],['Downtown Loft','Grand Blvd, Blazed City',45000,560],['Airport Hangar Lease','Terminal Loop',60000,780]];
+// ===== finance panel (opens at a teller, ATM, banker's desk, trading post or realty desk) =====
+let finOpen=null,finTab='acct';
+const finEl=document.createElement('div');finEl.id='fin';document.body.appendChild(finEl);
+const finCss=document.createElement('style');finCss.textContent=`#fin{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:86vh;overflow:auto;background:#0f1a14;color:#e9f2ec;border:2px solid #2f8a5a;border-radius:10px;font:14px system-ui,sans-serif;z-index:30;display:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#fin header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#14301f;border-bottom:1px solid #2f8a5a}#fin h2{margin:0;font-size:17px}#fin .tabs{display:flex;gap:6px;padding:10px 16px 0}#fin .tabs button,#fin .btn{background:#1e3f2c;color:#e9f2ec;border:1px solid #3c7d58;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
+#fin .tabs button.on{background:#2f8a5a}#fin .btn:hover,#fin .tabs button:hover{background:#2a6e48}#fin .body{padding:12px 16px 16px}#fin table{width:100%;border-collapse:collapse}#fin td,#fin th{padding:5px 6px;border-bottom:1px solid #22392c;text-align:right}#fin td:first-child,#fin th:first-child,#fin td.l{text-align:left}
+#fin .up{color:#5ee08a}#fin .dn{color:#ff6b6b}#fin .bal{display:flex;gap:18px;margin-bottom:10px;flex-wrap:wrap}#fin .bal div{background:#14301f;border-radius:8px;padding:8px 12px}#fin .bal b{display:block;font-size:18px}#fin small{color:#9bb5a6}#fin .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#fin input{width:110px;background:#0b130e;color:#fff;border:1px solid #3c7d58;border-radius:6px;padding:5px}`;document.head.appendChild(finCss);
+const FIN_KINDS={atm:['acct'],teller:['acct','bonds'],rep:['acct','bonds','stocks'],trade:['stocks','acct'],realty:['props','acct']};
+function openFin(kind){finOpen=kind;finTab=FIN_KINDS[kind][0];P.menu=2;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}finEl.style.display='block';finRender()}
+function closeFin(){finOpen=null;P.menu=0;finEl.style.display='none'}
+function finAct(fn){return()=>{fn();finSave();finRender();$('cs').textContent=P.cash}}
+function finRender(){if(!finOpen)return;const s=P.in,tabs=FIN_KINDS[finOpen],T2={acct:'Account',bonds:'Bonds',stocks:'Stocks',props:'Properties'};
+ const pv=STK.reduce((a,k)=>a+(FIN.stocks[k.s]||0)*k.p,0),bv=FIN.bonds.reduce((a,b)=>a+b.amt,0),pr=FIN.props.reduce((a,p)=>a+p.price,0);
+ let h=`<header><h2>${s?s.name:'Woodrow Mutual'}</h2><button class="btn" data-a="close">Close (B)</button></header><div class="tabs">${tabs.map(t=>`<button class="${t===finTab?'on':''}" data-tab="${t}">${T2[t]}</button>`).join('')}</div><div class="body">
+ <div class="bal"><div><small>Cash on hand</small><b>${fmt$(P.cash)}</b></div><div><small>Woodrow Mutual checking</small><b>${fmt$(FIN.bank)}</b></div><div><small>Stocks</small><b>${fmt$(pv)}</b></div><div><small>Bonds</small><b>${fmt$(bv)}</b></div>${FIN.props.length?`<div><small>Property</small><b>${fmt$(pr)}</b></div>`:''}</div>`;
+ if(finTab==='acct'){h+=`<div class="row"><input id="finAmt" type="number" min="1" placeholder="Amount"><button class="btn" data-a="dep">Deposit</button><button class="btn" data-a="wd">Withdraw</button><button class="btn" data-a="depAll">Deposit all cash</button><button class="btn" data-a="wd100">Withdraw $100</button></div>
+  <small>Your account earns 0.2% interest every minute of play. Money in the bank is safe when you are busted or wasted.</small><h3>Recent activity</h3><div>${FIN.log.map(t=>'<div><small>'+t+'</small></div>').join('')||'<small>No activity yet.</small>'}</div>`}
+ else if(finTab==='bonds'){h+=`<table><tr><th>Bond</th><th>Price</th><th>Return</th><th>Term</th><th>Risk</th><th></th></tr>${BONDS.map((b,i)=>`<tr><td>${b[0]}</td><td>${fmt$(b[1])}</td><td class="up">+${(b[2]*100).toFixed(1)}%</td><td>${b[3]/60} min</td><td>${b[4]?(b[4]*100)+'% default':'none'}</td><td><button class="btn" data-a="bond" data-i="${i}">Buy</button></td></tr>`).join('')}</table>
+  <h3>Your bonds</h3>${FIN.bonds.length?'<table>'+FIN.bonds.map(b=>`<tr><td>${b.name}</td><td>${fmt$(b.amt)}</td><td>matures in ${Math.max(0,Math.ceil((b.mat-FIN.t)/60))} min</td></tr>`).join('')+'</table>':'<small>None. Bonds are paid for from your checking account and pay back automatically when they mature.</small>'}`}
+ else if(finTab==='stocks'){h+=`<div><small>${lastNews}</small></div><table><tr><th>Symbol</th><th class="l">Company</th><th>Price</th><th>Today</th><th>Owned</th><th>Value</th><th></th></tr>${STK.map((k,i)=>{const c=(k.p/k.o-1)*100,q=FIN.stocks[k.s]||0;return`<tr><td><b>${k.s}</b></td><td class="l">${k.n}</td><td>${fmt$(k.p)}</td><td class="${c>=0?'up':'dn'}">${c>=0?'▲':'▼'} ${c.toFixed(2)}%</td><td>${q}</td><td>${fmt$(q*k.p)}</td><td><button class="btn" data-a="buy" data-i="${i}" data-q="1">Buy 1</button> <button class="btn" data-a="buy" data-i="${i}" data-q="10">Buy 10</button> <button class="btn" data-a="sell" data-i="${i}" data-q="1">Sell 1</button> <button class="btn" data-a="sell" data-i="${i}" data-q="all">Sell all</button></td></tr>`}).join('')}</table><small>Trades settle from your Woodrow Mutual checking account.</small>`}
+ else if(finTab==='props'){h+=`<table><tr><th class="l">Listing</th><th class="l">Location</th><th>Price</th><th>Rent / 3 min</th><th></th></tr>${PROPS.map((p,i)=>{const own=FIN.props.find(q=>q.name===p[0]);return`<tr><td class="l">${p[0]}</td><td class="l">${p[1]}</td><td>${fmt$(p[2])}</td><td class="up">${fmt$(p[3])}</td><td>${own?`<button class="btn" data-a="psell" data-i="${i}">Sell (90%)</button>`:`<button class="btn" data-a="pbuy" data-i="${i}">Buy</button>`}</td></tr>`}).join('')}</table><small>Purchases are paid from checking. Rent is deposited to checking every 3 minutes.</small>`}
+ finEl.innerHTML=h+'</div>'}
+finEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.tab){finTab=b.dataset.tab;finRender();return}const a=b.dataset.a,i=+b.dataset.i,amt=()=>Math.max(0,Math.round((+($('finAmt')||{}).value||0)*100)/100);
+ const act={close:closeFin,
+  dep:()=>{const n=Math.min(P.cash,amt());if(n<=0)return toast('Enter an amount you have in cash');P.cash-=n;FIN.bank+=n;finLog('Deposit +'+fmt$(n))},
+  depAll:()=>{const n=P.cash;if(n<=0)return toast('No cash to deposit');P.cash=0;FIN.bank+=n;finLog('Deposit +'+fmt$(n))},
+  wd:()=>{const n=Math.min(FIN.bank,amt());if(n<=0)return toast('Not enough in your account');FIN.bank-=n;P.cash+=n;finLog('Withdrawal -'+fmt$(n))},
+  wd100:()=>{if(FIN.bank<100)return toast('Not enough in your account');FIN.bank-=100;P.cash+=100;finLog('Withdrawal -$100.00')},
+  bond:()=>{const B=BONDS[i];if(FIN.bank<B[1])return toast('Not enough in checking for this bond');FIN.bank-=B[1];FIN.bonds.push({name:B[0],amt:B[1],r:B[2],mat:FIN.t+B[3],risk:B[4]});finLog('Bought '+B[0])},
+  buy:()=>{const k=STK[i],q=+b.dataset.q,c=k.p*q;if(FIN.bank<c)return toast('Not enough in checking');FIN.bank-=c;FIN.stocks[k.s]=(FIN.stocks[k.s]||0)+q;FIN.cost[k.s]=(FIN.cost[k.s]||0)+c;finLog('Bought '+q+' '+k.s+' @ '+fmt$(k.p))},
+  sell:()=>{const k=STK[i],own=FIN.stocks[k.s]||0,q=b.dataset.q==='all'?own:Math.min(own,+b.dataset.q);if(q<=0)return toast('You do not own '+k.s);FIN.stocks[k.s]=own-q;FIN.bank+=k.p*q;finLog('Sold '+q+' '+k.s+' @ '+fmt$(k.p))},
+  pbuy:()=>{const p=PROPS[i];if(FIN.bank<p[2])return toast('Not enough in checking');FIN.bank-=p[2];FIN.props.push({name:p[0],price:p[2],rent:p[3],next:FIN.t+180,paid:1});finLog('Bought '+p[0])},
+  psell:()=>{const p=PROPS[i],k=FIN.props.findIndex(q=>q.name===p[0]);if(k<0)return;FIN.bank+=p[2]*.9;FIN.props.splice(k,1);finLog('Sold '+p[0]+' +'+fmt$(p[2]*.9))}}[a];
+ if(act)finAct(act)()});
+toggleMenu=(o=>function(){if(finOpen)return closeFin();const c=nearCounter();if(P.in&&c&&FIN_KINDS[c.kind]){if(P.in.clerk&&P.in.clerk.dead&&c.kind!=='atm')return toast('Nobody is here to help you');openFin(c.kind);return}o()})(toggleMenu);
+addEventListener('keydown',e=>{if(finOpen&&e.code==='Escape')closeFin()});
+// ===== tickers: one shared scrolling LED texture =====
+const tickC=document.createElement('canvas');tickC.width=2048;tickC.height=64;const tickTex=new V.CanvasTexture(tickC);tickTex.wrapS=V.RepeatWrapping;
+const tickMat=new V.MeshBasicMaterial({map:tickTex});
+function drawTicker(){const q=tickC.getContext('2d');q.fillStyle='#050805';q.fillRect(0,0,2048,64);q.font='bold 34px monospace';q.textBaseline='middle';let x=10;
+ for(const k of STK){const c=(k.p/k.o-1)*100;q.fillStyle='#ffd23f';q.fillText(k.s,x,32);x+=mW(q,k.s)+10;q.fillStyle=c>=0?'#4dff7a':'#ff5050';const t=k.p.toFixed(2)+(c>=0?' ▲':' ▼')+Math.abs(c).toFixed(2)+'%';q.fillText(t,x,32);x+=mW(q,t)+40}
+ tickTex.needsUpdate=true}
+drawTicker();
+function boardTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const t=new V.CanvasTexture(c);t.userData={c};return t}
+const BOARDS=[];function drawBoards(){for(const t of BOARDS){const q=t.userData.c.getContext('2d');q.fillStyle='#03140a';q.fillRect(0,0,512,256);q.font='bold 22px monospace';STK.forEach((k,r)=>{const c=(k.p/k.o-1)*100;q.fillStyle='#ffd23f';q.fillText(k.s,14,24+r*23);q.fillStyle='#e9f2ec';q.fillText(k.p.toFixed(2).padStart(8),110,24+r*23);q.fillStyle=c>=0?'#4dff7a':'#ff5050';q.fillText((c>=0?'+':'')+c.toFixed(2)+'%',260,24+r*23);
+ q.strokeStyle=q.fillStyle;q.beginPath();k.h.slice(-30).forEach((v,n,a)=>{const mn=Math.min(...a),mx=Math.max(...a),y=24+r*23-8-((v-mn)/((mx-mn)||1))*12+6;n?q.lineTo(400+n*3.5,y):q.moveTo(400,y)});q.stroke()});t.needsUpdate=true}}
+let boardT=0;function tickerStep(){tickTex.offset.x=(performance.now()/40000)%1;boardT++;if(boardT%90===0&&BOARDS.length&&P.in&&P.in.type==='exch')drawBoards()}
+// ===== special buildings (placed on lots before the generic builders) =====
+const DIST=[['Blazed City',20,9],['Magnolia',15,38],['Harbor',20,49],['Mazelow',10,15],['Airport district',40,9]];
+function pickSpecial(){const S2={},used=new Set(),xo=L.xo||0,cand=(chs,ci,cj,fw)=>{let best=null,bd=1e9;for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){if(!chs.includes(ch(i,j))||used.has(i+','+j)||!hasRoad(i,j))continue;if(fw!==undefined&&(i<xo)!==fw)continue;
+   if([...used].some(k=>{const [a,b]=k.split(',').map(Number);return Math.abs(a-i)+Math.abs(b-j)<2}))continue;const d=Math.hypot(i-ci,j-cj);if(d<bd){bd=d;best=[i,j]}}if(best)used.add(best[0]+','+best[1]);return best};
+ const put=(k,v)=>{if(k)S2[k[0]+','+k[1]]=v};
+ put(cand('B',xo+18,10,false),'wmhq');put(cand('B',xo+21,9,false),'exch');put(cand('B',xo+16,8,false),'mzhq');
+ for(const [n,ci,cj] of DIST)put(cand('MB',xo+ci,cj,false),'wmbr:'+n);
+ if(xo){put(cand('bM',16,12,true),'wmbr:Ferringwood');put(cand('bM',16,7,true),'mzbr:Ferringwood')}
+ put(cand('M',xo+15,37,false),'mzbr:Magnolia');return S2}
+const marble=M(0xe8e4dc),gold=M(0xc9a227),green=M(0x1f5e3a);
+function signBoard(t,w,h,bg,fg,font){const c=document.createElement('canvas');c.width=Math.round(w*60);c.height=Math.round(h*60);const q=c.getContext('2d');q.fillStyle=bg;q.fillRect(0,0,c.width,c.height);q.fillStyle=fg;q.textAlign='center';q.textBaseline='middle';const l=t.split('|'),lh=c.height/l.length;
+ l.forEach((s,k)=>{let fs=Math.min(lh*.66,90);q.font=(font||'bold ')+fs+'px Georgia,serif';while(mW(q,s)>c.width-20&&fs>8){fs-=2;q.font=(font||'bold ')+fs+'px Georgia,serif'}q.fillText(s,c.width/2,lh*(k+.5))});
+ return new V.Mesh(new V.PlaneGeometry(w,h),Object.assign(new V.MeshBasicMaterial({map:new V.CanvasTexture(c),side:V.DoubleSide}),{userData:{plainBack:1}}))}
+let SPX=0;function regShop(type,name,x,z,a,doorD,hw,hd){const [dx,dz]=loc(x,z,a,0,doorD);SPX++;const s={type,name,x:6000+SPX*120,z:6000,a,dx,dz,hw,hd};shops.push(s);return s}
+function corpTower(x,z,i,j,h,col,crown,signTxt,sigBg){const a=face(i,j),w=14,g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;W.add(flat(T,T,paverMat,x,z,.25));sidewalks('B',i,j,x,z);
+ const sm=sideMat(h);const b=new V.Mesh(new V.BoxGeometry(w,h,w),[sm,sm,M(0x555a5e),M(0x555a5e),sm,sm]);b.position.y=h/2;g.add(b,bx(w+2,6,w+2,M(col),0,3,0),bx(w-4,4.6,.3,M(0x9ec5e8),0,2.6,w/2+1.05),bx(w+2.4,.5,3,M(col),0,6.2,w/2+2.2));
+ g.add(bx(w-2,crown,w-2,M(col),0,h+crown/2,0));for(const s2 of[0,Math.PI/2,Math.PI,-Math.PI/2]){const sg=signBoard(signTxt,w-2.5,2.6,sigBg,'#ffffff');sg.position.set(Math.sin(s2)*(w/2-.9),h+crown/2,Math.cos(s2)*(w/2-.9));sg.rotation.y=s2;g.add(sg)}
+ const ent=signBoard(signTxt,9,1.6,sigBg,'#fff');ent.position.set(0,7.4,w/2+1.06);g.add(ent);W.add(g);blds.push({x0:x-w/2-1,x1:x+w/2+1,z0:z-w/2-1,z1:z+w/2+1,h:h+crown});return a}
+function wmHQ(x,z,i,j){const a=corpTower(x,z,i,j,96,0x1f5e3a,6,'WOODROW MUTUAL','#1f5e3a');regShop('bank','Woodrow Mutual - Corporate Headquarters',x,z,a,9.6,11,9).hq=1}
+function mzHQ(x,z,i,j){const a=corpTower(x,z,i,j,74,0x5a2a6a,5,'MAZELOW REALTY','#5a2a6a');regShop('realty','Mazelow Realty - Headquarters',x,z,a,9.6,9,7).hq=1}
+function branch(x,z,i,j,kind,dist){const a=face(i,j),g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;W.add(flat(T,T,paverMat,x,z,.25));sidewalks('M',i,j,x,z);
+ if(kind==='wm'){g.add(bx(13,8,11,marble,0,4,-1),bx(13.6,.8,11.6,M(0xcfc8b6),0,8.4,-1),bx(14,1,3,marble,0,.5,5.4));for(let k=-2;k<=2;k++)if(k)g.add(cyl(.38,.42,6.4,whiteM,k*2.6,4,5.1));g.add(bx(3,4,.2,M(0x9ec5e8),0,2.4,4.55));
+  const s=signBoard('WOODROW MUTUAL|'+dist+' Branch',9,2,'#1f5e3a','#f2e6b8');s.position.set(0,9.6,4.75);g.add(s,bx(1.4,2.2,.5,M(0x2f3640),4.9,1.6,4.7),bx(1,.6,.05,new V.MeshBasicMaterial({color:0x5ad2ff}),4.9,2.1,4.97));const at=signBoard('ATM',1,.4,'#1f5e3a','#fff');at.position.set(4.9,2.95,4.96);g.add(at)}
+ else{g.add(bx(12,6,10,M(0xece6f2),0,3,-1),bx(12.4,.5,10.4,M(0x5a2a6a),0,6.2,-1),bx(10,3.6,.2,M(0x9ec5e8),0,2.2,4.05));const s=signBoard('MAZELOW REALTY|'+dist,8,1.8,'#5a2a6a','#ffffff');s.position.set(0,5,4.15);g.add(s);
+  for(let k=-1;k<=1;k++){const l=signBoard('FOR SALE|$'+(Math.round(rnd(8,60))*1000).toLocaleString(),1.6,1.3,'#ffffff','#5a2a6a');l.position.set(k*2.8,1.8,4.2);g.add(l)}}
+ W.add(g);blds.push({x0:x-7,x1:x+7,z0:z-7,z1:z+7,h:kind==='wm'?9:7});return regShop(kind==='wm'?'bank':'realty',(kind==='wm'?'Woodrow Mutual - ':'Mazelow Realty - ')+dist,x,z,a,8.4,kind==='wm'?10:8,kind==='wm'?8:6)}
+function exchange(x,z,i,j){const a=face(i,j),g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;W.add(flat(T,T,paverMat,x,z,.25));sidewalks('B',i,j,x,z);
+ g.add(bx(17,18,15,marble,0,9,-1.5),bx(17.6,1.2,2.4,marble,0,.6,6.6),bx(17.6,.8,2.4,marble,0,1.4,6.2));for(let k=-3;k<=3;k++)g.add(cyl(.55,.62,13,whiteM,k*2.5,8.6,6));
+ g.add(bx(18,1.4,3,marble,0,15.8,6));const ped=new V.Mesh(new V.CylinderGeometry(9.6,9.6,3.2,3,1),marble);ped.rotation.x=-Math.PI/2;ped.scale.set(1,1,.28);ped.position.set(0,18,7.2);g.add(ped);
+ const nm=signBoard('BLAZED STOCK EXCHANGE',14,1.3,'#e8e4dc','#2b2b2b');nm.position.set(0,15.8,7.55);g.add(nm);
+ const tk=new V.Mesh(new V.PlaneGeometry(16.6,1.2),tickMat);tk.position.set(0,3.6,7.42);tk.userData.anim=true;g.add(tk);
+ for(const s of[-1,1])g.add(cyl(.08,.08,8,M(0xdddddd),s*7.6,19.6,4.5),bx(2.4,1.4,.05,M(s<0?0x2a4fa0:0x1f5e3a),s*7.6+1.2,22.8,4.5));
+ W.add(g);blds.push({x0:x-9,x1:x+9,z0:z-9,z1:z+9,h:19});regShop('exch','Blazed Stock Exchange',x,z,a,10,18,14)}
+function lot15b(c,i,j,x,z){if(!L.special)L.special=pickSpecial();const sp=L.special[i+','+j];if(!sp)return false;const [k,d]=sp.split(':');
+ if(k==='wmhq')wmHQ(x,z,i,j);else if(k==='mzhq')mzHQ(x,z,i,j);else if(k==='exch')exchange(x,z,i,j);else if(k==='wmbr')branch(x,z,i,j,'wm',d);else if(k==='mzbr')branch(x,z,i,j,'mz',d);
+ L.landmark=L.landmark||{};L.landmark[i+','+j]=k==='wmhq'?'Woodrow Mutual HQ':k==='mzhq'?'Mazelow Realty HQ':k==='exch'?'Blazed Stock Exchange':k==='wmbr'?'Woodrow Mutual ('+d+')':'Mazelow Realty ('+d+')';return true}
+lot15=(o=>function(c,i,j,x,z){return lot15b(c,i,j,x,z)||o(c,i,j,x,z)})(lot15);
+// ===== interiors =====
+function room(s,W2,D2,floor,wall,h){const g=new V.Group();g.position.set(s.x,-100,s.z);S.add(g);s.g=g;s.box=[];s.ctr=[];s.state='idle';s.cool=0;s.t=0;h=h||6;
+ g.add(bx(W2*2,.3,D2*2,floor,0,-.15,0),bx(W2*2,h,.4,wall,0,h/2,-D2),bx(.4,h,D2*2,wall,-W2,h/2,0),bx(.4,h,D2*2,wall,W2,h/2,0),bx(W2-1.6,h,.4,wall,-(W2+1.6)/2,h/2,D2),bx(W2-1.6,h,.4,wall,(W2+1.6)/2,h/2,D2),bx(3.2,h-3.2,.4,wall,0,h-(h-3.2)/2,D2),bx(W2*2,.3,D2*2,M(0xf4f4f0),0,h,0));
+ const box=(lx,lz,w,d)=>s.box.push({x0:s.x+lx-w/2,x1:s.x+lx+w/2,z0:s.z+lz-d/2,z1:s.z+lz+d/2});return{g,box}}
+function staff(s,lx,lz,shirt){const p=person(shirt||0x1f5e3a,0x222222,pick([0xf1c9a5,0xc68642,0x8d5524,0xe0ac69]));p.position.set(s.x+lx,-100,s.z+lz);p.rotation.y=0;S.add(p);return p}
+function buildBank(s){const W2=s.hw||10,D2=s.hd||8,{g,box}=room(s,W2,D2,M(0xd9d3c6),M(0xf0ece2),6.4);
+ // teller line along the back with glass, vault door, logo
+ g.add(bx(W2*2-6,1.2,1,M(0x6b4a2b),0,.6,-D2+3.4),bx(W2*2-6,1.5,.08,new V.MeshLambertMaterial({color:0xbfe3f0,transparent:true,opacity:.35}),0,1.95,-D2+3.4));box(0,-D2+3.4,W2*2-6,1.2);
+ const v=new V.Mesh(new V.CylinderGeometry(1.8,1.8,.4,24),M(0x9aa0a6));v.rotation.x=Math.PI/2;v.position.set(W2-3.2,2.2,-D2+.4);g.add(v,cyl(.2,.2,.6,gold,W2-3.2,2.2,-D2+.6,8));
+ const lg=signBoard('WOODROW MUTUAL|Since 1898',6,1.6,'#1f5e3a','#f2e6b8');lg.position.set(-2,4.4,-D2+.22);g.add(lg);
+ // ATMs by the door, banker desks on the side, queue rope, plants
+ for(const k of[0,1]){g.add(bx(1.2,2.2,.8,M(0x2f3640),-W2+.8,1.1,D2-3-k*2),bx(.05,.6,.8,new V.MeshBasicMaterial({color:0x5ad2ff}),-W2+1.42,1.6,D2-3-k*2))}box(-W2+.8,D2-4,1.2,4);
+ for(const k of[0,1]){const dz=-1+k*4.2;g.add(bx(3,1,1.6,M(0x5a3a22),W2-3,.5,dz),bx(.9,1,.9,M(0x333333),W2-1.4,.5,dz),bx(.9,1,.9,M(0x7a2a2a),W2-4.8,.5,dz));box(W2-3,dz,3,1.6)}
+ for(let k=-2;k<=2;k++)g.add(cyl(.08,.08,1,gold,k*1.6,.5,-D2+6.2));g.add(bx(6.4,.06,.06,M(0x8a1f2a),0,.9,-D2+6.2));
+ for(const sx of[-1,1])g.add(cyl(.5,.4,.8,M(0x8a6a4a),sx*(W2-1),.4,-D2+1.2),new V.Mesh(new V.SphereGeometry(.9,8,6),M(0x2f7d3b)).translateX(sx*(W2-1)).translateY(1.4).translateZ(-D2+1.2));
+ s.ctr.push({x:0,z:-D2+5,kind:'teller'},{x:-W2+2.2,z:D2-4,kind:'atm'},{x:W2-4.6,z:-1,kind:'rep'},{x:W2-4.6,z:3.2,kind:'rep'});
+ s.clerk={o:staff(s,0,-D2+2.4),x:s.x,z:s.z-D2+2.4,isClerk:true,dead:false};staff(s,-3,-D2+2.4);staff(s,W2-1.4,-1,0x2a3a5a);staff(s,W2-1.4,3.2,0x2a3a5a)}
+function buildExch(s){const W2=s.hw||18,D2=s.hd||14,{g,box}=room(s,W2,D2,M(0x3a3f47),M(0xd8d2c4),9);
+ // lobby: security desk and turnstiles; partition with a wide opening onto the trading floor
+ const lz=D2-6;g.add(bx(4,1.1,1.2,M(0x2b2b2b),-W2+4,.55,lz+2),bx(W2-5,9,.4,M(0xd8d2c4),-(W2+5)/2,4.5,lz-2),bx(W2-5,9,.4,M(0xd8d2c4),(W2+5)/2,4.5,lz-2));box(-W2+4,lz+2,4,1.2);box(-(W2+5)/2,lz-2,W2-5,.4);box((W2+5)/2,lz-2,W2-5,.4);
+ for(let k=-1;k<=1;k++)g.add(bx(.3,1,1.6,M(0x9aa0a6),k*1.6,.5,lz-1));
+ const lt=new V.Mesh(new V.PlaneGeometry(9,.9),tickMat);lt.position.set(0,6.6,lz-1.78);g.add(lt);
+ // trading floor: posts with screens, the big board, the bell balcony
+ for(const [px,pz] of[[-9,-4],[0,-6],[9,-4],[-4.5,2.5],[4.5,2.5]]){const pz2=pz-2;g.add(cyl(2.2,2.2,1.2,M(0x2a4a6a),px,.6,pz2,8),cyl(.3,.3,3.2,dark,px,2.8,pz2,6));for(let r=0;r<4;r++){const sc=new V.Mesh(new V.PlaneGeometry(1.6,.9),new V.MeshBasicMaterial({map:boardTex()}));BOARDS.push(sc.material.map);sc.position.set(px+Math.sin(r*Math.PI/2)*.9,4,pz2+Math.cos(r*Math.PI/2)*.9);sc.rotation.y=r*Math.PI/2;g.add(sc)}
+  box(px,pz2,4.4,4.4);s.ctr.push({x:px,z:pz2+2.9,kind:'trade'});for(let t=0;t<3;t++)staff(s,px+Math.cos(t*2.1)*3.2,pz2+Math.sin(t*2.1)*3.2,pick([0x2f6fd0,0xe8b923,0xd0312d]))}
+ const big=new V.Mesh(new V.PlaneGeometry(W2*1.5,5),new V.MeshBasicMaterial({map:boardTex()}));BOARDS.push(big.material.map);big.position.set(0,5.4,-D2+.25);g.add(big);
+ const bt=new V.Mesh(new V.PlaneGeometry(W2*1.8,.9),tickMat);bt.position.set(0,2.2,-D2+.26);g.add(bt);
+ g.add(bx(10,.4,3,marble,0,7.6,-D2+1.6),bx(10,1,.15,gold,0,8.3,-D2+3.05),new V.Mesh(new V.SphereGeometry(.5,10,6,0,Math.PI*2,0,Math.PI/2),gold).translateX(3).translateY(7.85).translateZ(-D2+1.6));
+ const nm=signBoard('BLAZED STOCK EXCHANGE',10,1.4,'#1b2230','#f2d675');nm.position.set(0,7.2,lz-1.77);g.add(nm);
+ s.ctr.push({x:-W2+4,z:lz+3.2,kind:'trade'});s.clerk={o:staff(s,-W2+4,lz+1,0x1b1b22),x:s.x-W2+4,z:s.z+lz+1,isClerk:true,dead:false};drawBoards()}
+function buildRealty(s){const W2=s.hw||8,D2=s.hd||6,{g,box}=room(s,W2,D2,M(0xb8a48a),M(0xf3eff7),5.4);
+ g.add(bx(4.4,1.1,1.4,M(0x5a2a6a),0,.55,-D2+3),bx(4.6,.08,1.6,M(0xeeeeee),0,1.12,-D2+3));box(0,-D2+3,4.4,1.4);
+ const lg=signBoard('MAZELOW REALTY|Find your place in Blazed City',6,1.5,'#5a2a6a','#ffffff');lg.position.set(0,3.8,-D2+.22);g.add(lg);
+ for(let k=0;k<4;k++){const l=signBoard(PROPS[k][0]+'|$'+PROPS[k][2].toLocaleString(),2.4,1.6,'#ffffff','#5a2a6a','');l.position.set(-W2+.22,2.4,-D2+2.4+k*2.8);l.rotation.y=Math.PI/2;g.add(l)}
+ g.add(bx(3.4,.8,1.2,M(0x4a5a7a),W2-2.4,.4,1.6),bx(3.4,.8,.3,M(0x4a5a7a),W2-2.4,1,2.1));box(W2-2.4,1.6,3.4,1.2);
+ s.ctr.push({x:0,z:-D2+4.6,kind:'realty'});s.clerk={o:staff(s,0,-D2+1.8,0x5a2a6a),x:s.x,z:s.z-D2+1.8,isClerk:true,dead:false}}
+enterStore=(o=>function(s){if(!s.g&&(s.type==='bank'||s.type==='exch'||s.type==='realty'))({bank:buildBank,exch:buildExch,realty:buildRealty})[s.type](s);o(s);if(s.type==='bank'||s.type==='exch'||s.type==='realty'){ipl.distance=s.type==='exch'?80:50;ipl.position.set(s.x,-93,s.z)}else ipl.distance=40})(enterStore);
+// bank money survives being busted or wasted; cash does not, so the HUD shows both
+// ===== sitting on benches =====
+const BENCH=[];bench=(o=>function(x,z,a){BENCH.push({x,z,a});return o(x,z,a)})(bench);
+load=(o=>function(n){BENCH.length=0;L&&(L.special=null);o(n)})(load);
+function toggleSit(){if(P.sit){P.sit=null;P.o.g.position.y=0;P.o.u.ll.rotation.x=P.o.u.rl.rotation.x=0;toast('You stand up');return}
+ if(P.car||P.in||P.dead)return;let best=null,bd=2.4;for(const b of BENCH){const d=Math.hypot(b.x-P.x,b.z-P.z);if(d<bd){bd=d;best=b}}if(!best)return toast('No bench nearby');
+ P.sit=best;toast('Sitting. Press C to stand up')}
+function sitPose(){const b=P.sit;if(!b)return;if(P.car||P.in||P.dead){P.sit=null;P.o.g.position.y=0;return}P.x=b.x+Math.sin(b.a)*.1;P.z=b.z+Math.cos(b.a)*.1;P.y=.25;P.h=b.a;P.sp=0;
+ P.o.position.set(P.x,P.y,P.z);P.o.rotation.y=P.h;P.o.g.position.y=-.38;P.o.u.ll.rotation.x=P.o.u.rl.rotation.x=-Math.PI/2;P.o.u.la.rotation.x=P.o.u.ra.rotation.x=-.3}
+addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.repeat&&!paused)toggleSit()});
+update=(o=>function(dt){finStep(dt);tickerStep();o(dt);sitPose()})(update);
+buy=(o=>function(k){if(finOpen)return;o(k)})(buy);
 fillSel();load('town');
 let lt=0;(function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,dt=Math.min(.05,raw);lt=t;if(!paused){if(typeof bucketCars==='function')bucketCars();update(dt)}R.render(S,cam);if(typeof adaptRes==='function'&&raw>0&&raw<1)adaptRes(raw)})(0);
 </script></body></html>
