@@ -1,0 +1,131 @@
+BLAZED CITY - WORLD DESIGN RULES
+================================
+
+These are the rules the world generator follows. ZONING.txt covers land use; this file covers
+roads, highways, signals, props, the airport, the camera and performance. MAP_BUILD_ORDER.txt
+covers the order in which everything is generated. Each rule names the code that enforces it
+and, where one exists, the test that checks it.
+
+Units: 1 tile = 20 units. A deck "y" is height above the street in units.
+
+
+1. ROADS AND LANES
+------------------
+  1.1 Road tile codes: R two-way street, A arterial (4 lanes, double yellow centre),
+      E/W/N/S one-way in that direction, L service alley.
+  1.2 Lane arrows are painted on the approach tile of an arterial intersection:
+      - inner lane: LEFT arrow only if a left turn is legal;
+      - outer lane: RIGHT arrow only if a right turn is legal, otherwise STRAIGHT.
+      A turn is legal when the target tile is a road and is not a one-way pointing back at
+      the driver (turnOK).
+  1.3 When a left turn would go the wrong way into a one-way, the median beside the inner
+      lane is painted with yellow diagonal hatching instead of a turn bay, and the inner
+      lane gets a straight arrow. (Example: First Ave at Grand Blvd.)
+  1.4 Every intersection that is not signalized is an all-way stop (ZONING 10.1).
+  1.5 Dead ends are allowed only where a street meets water (Main St, Town Line Rd) or the
+      map edge.
+
+2. STREET FURNITURE AND CLEARANCES
+----------------------------------
+  2.1 Nothing solid stands on road asphalt or on an at-grade deck. Lamps, signs, hydrants,
+      bins, shelters and trees stand on the curb strip only.        test: roadobj.js
+  2.2 Street lamps stand on the curb, alternate tiles, never toward an alley mouth (an alley
+      tile is not a curb, so a lamp there ends up in the driving line).   test: lampaudit.js
+  2.3 Bus shelters and lamps are never on the same corner. Stop signs never share a pole
+      position with street-name signs.
+  2.4 Utility poles and wires: towers never stand in a deck footprint; wires clear decks by
+      at least 6 units.                                              test: clear.js
+  2.5 Signal masts are on the corner, arms reach over the lanes they control.
+
+3. SIGNALS
+----------
+  3.1 Signalized highway crossings run a 22-second cycle:
+        0.0 - 7.0  highway through green        (cross street red)
+        7.0 - 8.5  highway through yellow
+        8.5 - 11.5 highway protected LEFT green (arrow head, through red)
+       11.5 - 12.5 protected left yellow
+       12.5 - 13.0 all red
+       13.0 - 20.5 cross street green
+       20.5 - 22.0 cross street yellow
+  3.2 Every signal head is its own lit entity. No head may be a dummy: if a head is drawn,
+      it changes with its phase (sigUpdate).
+  3.3 The left-turn head hangs over the median-side lane and uses arrow lenses.
+
+4. FREEWAYS (Route 1) AND EXPRESSWAYS (Route 21)
+------------------------------------------------
+  4.1 Cross-section: centre median barrier, two carriageways, full shoulders, parapets.
+      An elevated deck runs at y = 8 unless a junction needs another level.
+  4.2 Vertical separation where two decks cross: at least 5.5 units between surfaces.
+      Clearance over any street: at least 5.6 units.                 test: clear.js
+  4.3 Exits and entrances get an auxiliary lane (24-unit taper + 56-unit parallel lane),
+      a painted gore (chevrons), an attenuator at the nose, and a dashed lane line until the
+      final merge.                                                    test: gorechk.js
+  4.4 Overhead sign gantries are placed 42 samples before an exit; street lamps are not
+      placed within 22 samples of a gantry, so nothing hides the signs.
+  4.5 Piers stand only where no other deck passes lower at that spot, and never on road
+      asphalt.
+  4.6 Ramps land at a cross street at a T junction with a stop bar (ZONING 8.4).
+  4.7 Every ramp must be drivable end to end at normal speed.        test: rampdrive.js
+
+5. THE ROUTE 1 / ROUTE 21 INTERCHANGE
+-------------------------------------
+  Route 21 rises at its north end to meet the Route 1 curve (y = 8). Movements:
+  5.1 Route 21 north -> Route 1 WEST: left-side flyover over the Route 1 curve (peak y = 15),
+      merging into westbound Route 1 by Maple Ave.
+  5.2 Route 21 north -> Route 1 NORTH: a collector-distributor road along the east side of
+      Route 1. Traffic either merges onto Route 1 northbound or takes Exit 5 (Grand Blvd).
+  5.3 Route 1 SOUTHBOUND -> Route 21 south: Exit 4, a ramp that passes UNDER the Route 1
+      curve (y = 2.7, with Fourth Ave closed between Pine St and East Ring Rd to make room)
+      and joins Route 21's southbound carriageway.
+  5.4 Route 1 EASTBOUND -> Route 21 south: Exit 3, a ramp along the south side of the curve
+      that joins Route 21's southbound carriageway.
+  5.5 Traffic hand-offs: a ramp that starts at a highway's end is fed by that highway's
+      traffic (feeds); a ramp that ends at a highway's end hands its traffic to that highway
+      (toDual).                                                      test: traffic.js
+
+6. AIRPORT (modelled on LaGuardia / Newark)
+-------------------------------------------
+  6.1 Landside: a one-way loop (south on the terminal-side road, north on the outer road)
+      with curbside departures canopy, parking on both sides, access from Airport Rd.
+  6.2 Route 1 reaches the airport by a dedicated spur (Exit 9) that lands on the loop; a
+      return spur leaves the loop and joins Route 1 northbound.
+  6.3 Airside: terminal -> apron with gates (planes nose-in at jetways) -> parallel taxiway
+      -> runway. The runway (18/36) runs north-south with at least 20 units of grass between
+      its ends and any road; nothing on the airfield overhangs a road.
+  6.4 Arriving and departing planes use the runway centreline; they are at least 16 units up
+      by the time they pass over a road.
+  6.5 Parking lots: about one stall in three is occupied, and every aisle stays open from end
+      to end so a car can drive through.
+  6.6 The airfield is fenced; pedestrians never walk on X/T/Z tiles. test: pedtest.js
+
+7. BUILDINGS
+------------
+  7.1 Every storefront faces a street (ZONING 6.6).                  test: facecheck.js
+  7.2 Building footprints never cross a highway or ramp footprint.   test: clear.js
+  7.3 Multi-tile developments (stadium, projects, army base, shopping centre, Every Mart,
+      terminal) are built once from their block's top-left tile.
+
+8. CAMERA
+---------
+  8.1 The chase camera never rises into or above a deck that is over the player. Under a
+      bridge it drops below the deck and keeps looking at the player or vehicle
+      (camUnderDeck), so the view never turns into a grey slab.
+
+9. PERFORMANCE BUDGET
+---------------------
+  9.1 Static meshes are merged per material in 220-unit chunks (mergeStatic).
+  9.2 Repeated props (trees, houses, roofs, woods) are instanced in 240-unit chunks, each
+      with its own bounding sphere, so off-screen chunks are culled.
+  9.3 Pedestrians are hidden beyond 230 units and cars beyond 430 units of the camera.
+  9.4 Spatial grids are used for highway samples, colliders, buildings and cars; no
+      all-pairs loops in the frame update.
+  9.5 Target: under about 750 draw calls in any view, under about 3 ms of game logic per
+      frame (measured: about 2.2 ms).                         tests: prof.js, fps2.js
+
+10. MAP SCREEN
+--------------
+  10.1 The pause map zooms (wheel, +/-, pinch) from 100% to 800% around the cursor and pans
+       by dragging. 0 resets.
+  10.2 Hovering shows the street name (or "A & B" at an intersection, plus one-way
+       direction), the highway or ramp name over decks, or the land use.
+  10.3 At 180% and above, street and highway names are drawn along the roads.
