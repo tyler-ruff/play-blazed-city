@@ -3,29 +3,73 @@ To add to Blazed City:
 Audit the entire map, go line by line and block by block:
 
 # Highways
+- Create more variations of cars.
+- Add rail, rail junctions/switching, rail stations, rail depots, and rail maintence facilities to the map. Connect the airport to Blazed City to Magnolia and then to Ferringwood (south of the city, near the farmers market and county fair).
 
 # Airport
 
 
 # Map
-- Make direction of one way roads indicated on map, two way roads no direction needed, also vary the width of each road on the map based on the size of the road in game. Show drivable alley roads as well on map. 
-- Make the areas around the at grade highways with all the businesses appear grayish in color on the map. Build some more residential and such clustered around those areas as would be present in real life.
-- Name the strip around where the at grade highway is as it goes down to the harbor "North Chelsea" (above near connection with raised highway) and "South Chelsea" (below near the harbor).
-- Ensure there are alley ways. Attached is a picture of where such an alley way should be. It should be paved, sometimes itll have curbs, it wont look like a full road and will not have lane markings. There will usually be a dumpster, sometimes a loading dock and back entrances (service entrances) to the buildings.
-- Assign each building & lot of land an address (based on one of the streets it touches - preferably the front facing street), along with an address number (which incriments per each building on the street). Dump address log as a text file. Create an image zoning map with lot numbers and street names labeled, dump as a .pdf. 
+
 
 # Bugs
+
+
+# Banking
+
+# Multiplayer
+- The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
+
+# Gameplay
+- Create a "sit" mechanic. At a bench press a button to sit down.
+- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
+
+Prompted at 12/21/26 7:39am:
+
+# Highways
+- One way roads should have stop bars at the same location.
+- Shoulders should be wider in most places, at least enough to fit a car. Other places more wider. Some very rare places can be smaller.
+- The overhead signs on the highway are still not readable. Fix the bug where the horizontal pole is blocking the words.
+- The junction of route 21 and route 1/grand blvd needs to be worked on. The width of each entrance and exit ramps need to be expanded. Add a shoulder too, and there is a light pole in the middle of the west bound ramp. Also, it keeps turning me around on the ramp, I hit the edge and turn around its so frustrating, so make them wider and look a little more real and also make them more easy to navigate.
+- There needs to be signs for "The junction of route 21 and route 1/grand blvd". West bound needs to be signed "Route 1 West - Ferringwood", The north bound needs to be signed "Route 1 North" and the next line should read "Blazed City - Grand Boulevard, Airport". At the new split, sign "Route 1 North" to merge onto route 1 north and "Blazed City - Grand Boulevard, Airport" to reach the grand blvd exit ramp.
+- The maple ave ramp needs to have a sign at maple ave stating "Route 1 West - Ferringwood". Put a traffic signal at the end of that exit.
+- Remove the third ave bridge, split third into "West Third Ave" which ends at "Maple Avenue" and "East Third Avenue" which ends at "Elm Street". 
+- Remove the sixth ave bridge, split sixth into "West Sixth Ave" which ends at "Elm Street" and "East Sixth Avenue" which ends at "East Ring Road".
+- Remove the eigth ave bridge, split eigth into "West Eigth Ave" which ends at "Elm Street" and "East Sixth Avenue" which ends at "Pine Street".
+- Name the few remaining unnamed streets.
+- The bottom gray strip near the harbor is labeled "airfield".
+- Give each park a name.
+- The exit ramp for route 1 onto route 21 south bound should be signed "Route 21 - North Chelsea, South Chelsea, Harbor"
+- The land along side Route 21 is not open land, name and label it accordingly. Also, fix the parking lots of the businesses which line route 21, decrease density of the buildings a bit because its too crowded through that corridoor.
+- The maple ave exit ramp should be signed "Maple Ave - Blazed City, Magnolia".
+- Maple ave lane arrows should have straight as an option if traffic can also go straight.
+- County road 9 should have a traffic light and turning lanes when it meets west ring road. Speed limit for County Road 9 should be 45 instead of 35, until you reach town line road. Then it drops down to 35.
+- There should be a sign "Welcome to Beautiful Ferringwood, Kick back and unwind." at Town Line Rd and CR 9 entering ferringwood (facing the east), at route 1 facing the east when it passes over town line rd, and at ferry road facing the east when it intersects with town line road.
+- There should be a "Now Entering Magnolia" sign when reaching the intersection of CR 9 and West Ring road facing west.
+- There should be a "Now Entering Blazed City" sign when entering on Ferry Road (now Grand Blvd) and West Ring Road.
+- Build a Ferringwood town hall
+- Main street in ferringwood needs to have straight arrows as well if the traffic can go straight.
+- Ferry road should veer south to connect to "Grand Boulevard". If its easier, make it named "Grand Boulevard" throughout its span.
+- Route 1 connection to Main Street in ferringwood should have traffic signals at both exit ramps. Add a lane or two to support a queue.
+- Build a farmers market at Farm Road and main street in ferringwood on the parcel near the water, on the side nearest to "Town Line Road".
+- On the other side of Farm Road and main street, the side nearest to the edge of the map, build the "Ferringwood State Fair Grounds".
+- Get rid of the "spin when you hit an obstacle" mechanic.
+- In ferringwood at Town Line Road and Mill street, build a "Ferringwood Mill" which was in operation during the 1700s and 1800s. Now it is a tourist attraction and a historic protected building. Create a gift shop, mill building, blacksmith building, a couple bunk cabins where the workers slept, a grain silo, and the Ferris Cottage (a 1700s mansion where the Ferris aires lived).
+- Improve the airport arrivals/departures street. Smooth the curve it makes, create a taxi stand, add a bus terminal.
+- Fix the parking lots which exist under the highways. They need exits and entrances so the cars can get in and out. Also make those parking lots less dense and less frequent.
+
+# Bugs
+- The parking lots in ferringwood have no connection to the road.
+- Simetimes the player falls through the raised highway when they are sitting too long.
 
 # Banking
 - Add banks to the game. There should be a Woodrow Mutal bank corporate offices (a highrise located in the dense part of the down town area), Woodrow Mutual branch locations in the city (small compact) and in every district. Banking will become an important part of this game so make sure the banks are enter-able. Add a teller, atm, banking rep desks. Also write a bank account system where players can deposit and withdraw funds, add the code for bonds and stocks system too.
 - Add a Blazed Stock Exchange in the downtown. This will be a building (one building) which allows for stock trading and it needs a ticker, must be enterable, should have a trading floor (probably behind a lobby, but reference real stock exchange layouts).
 - Create a "Mazelow Reality". Mazelow Corporate headquarters in the down town area. Mazelow reality branches in Ferringwood, and Magnolia.
 
-# Multiplayer
-- The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
-
 # Gameplay
-- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
+- Create a "sit" mechanic. At a bench press a button to sit down. Press again to stand up.
+
 
 Prompted at 12/21/26 5:29am:
 - Add to the map. Create a west town, connected to the raised highway, that is a little bit of distance (not too close though) to the existing map that has suburbs, woods, small town shopping, an "Every Mart" - superstore/supermarket, a few shopping centers with light shops, and some local businesses (such as doctors office, tax office, pizza shop, etc). Also the west town will have farm land, and be called "Ferringwood"
@@ -44,7 +88,6 @@ Prompted at 12/21/26 5:29am:
 - Unblock the overhang signs on the raised highway, they are currently blocked by poles.
 - Remove the traffic lights that are just black dots next to the working traffic lights, or change them to left turn only lights (with their own seperate phase to allow protected left).
 - Ensure there are no turn lanes which provide a wrong way turn onto a one way (for instance at first ave and grand blvd there is a left turn lane in one direction going the wrong way. Change that to a striped yellow.
-
 
 
 Prompted at 12/21/26 2:03am:
