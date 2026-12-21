@@ -1,16 +1,41 @@
 To add to Blazed City:
 
 Audit the entire map, go line by line and block by block:
-- Store fronts should face the road only. Any store fronts no facing the road need to be rotated.
-- Buildings in the down town and commercial districts need to either be connected together (like row houses or NYC style buildings) and/or having alleys with ample road room for at least 1.5 or 1 car (plus sometimes sidewalks and dumpsters and loading docks), Add them randomly at certain large buildings especially.
+
+# Highways
+- Unblock the overhang signs on the raised highway, they are currently blocked by poles.
+
+# Airport
+- Move the airport spur so it connects with the airport in a more sensible way. Look at LaGaurdia and Newark airport for inspiration.
+- Give space for the runway, currently one runway is so close to the road planes hang over onto the road. Organize the airport like a real airport with a terminal, apron, planes connected to the terminal by jetways, and taxi-ways to the runway.
+- Make airport parking a little less populated and also ensure every parking isle is accessable in car.
+
+# Map
+- Add to the map. Create a west town, connected to the raised highway, that is a little bit of distance (not too close though) to the existing map that has suburbs, woods, small town shopping, an "Every Mart" - superstore/supermarket, a few shopping centers with light shops, and some local businesses (such as doctors office, tax office, pizza shop, etc). Also the west town will have farm land, and be called "Ferringwood"
+- Modify existing place names, "Downtown" needs to change to Blazed City. The area with the stadium will be called "Magnolia".
+- Connect the highways at the following junction (pictured). Preferably a flyover to go west (from the at-grade), a ramp to go north or exit at the next exit, and entrances from the south bound approach as well as the east bound approach.
 - Create rules systems and ordering systems for designing the world and map, dump them to text files so I can put them in the repo
-- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing".
 - Allow the pause menu map to be zoomed in on and the streets inspected so the user can see which street is called.
+
+# Bugs
+- I still see street lights in the middle of intersections.
+- Store fronts should face the road only. Any store fronts no facing the road need to be rotated.
 - Optimize the game so it is faster and runs better.
+- Fix the camera when the player goes under a bridge, it should not go all gray.
+
+# Banking
+- Add banks to the game. There should be a Woodrow Mutal bank corporate offices (a highrise located in the dense part of the down town area), Woodrow Mutual branch locations in the city (small compact) and in every district. Banking will become an important part of this game so make sure the banks are enter-able. Add a teller, atm, banking rep desks. Also write a bank account system where players can deposit and withdraw funds, add the code for bonds and stocks system too.
+- Add a Blazed Stock Exchange in the downtown. This will be a building (one building) which allows for stock trading and it needs a ticker, must be enterable, should have a trading floor (probably behind a lobby, but reference real stock exchange layouts).
+
+# Multiplayer
 - The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
+
+# Gameplay
+- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
 
 
 Prompted at 12/21/26 2:03am:
+- The frame rates are very low, can you optimize it so it runs better and faster
 - There's also a random thing flying across the entire map. Audit and fix this.
 - Audit the bus stop shelters, they should not clip into any street lights.
 - Fix the player position on the pause menu map, the orientation should match the direction the player is standing.
