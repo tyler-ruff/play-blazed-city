@@ -3,12 +3,6 @@
 <html lang="en"><head><meta charset="utf-8"><title>Blazed City</title>
 <meta name="claude:search" content="Blazed City is a small GTA-style open-world browser game. Walk, run, jump, shoot guns with a crosshair, steal cars, trucks and motorcycles, and drive a low-poly town with arterial roads, one-way streets, turn lanes, traffic lights and smooth elevated highways. Crimes raise a wanted level with stars and police chase you. You can be wasted or busted. Maps are text grids.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Blazed City">
-<link rel="manifest" href="/site.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#0f1418;--fg:#e8eef2;--ac:#ffb02e;--pn:rgba(15,20,24,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
@@ -2332,7 +2326,7 @@ const BLZ_IMG={mask:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG8AAACACAYAA
 /* ---------- v17b: Blazed Labs beaker logo in every Blazed ad, image ads, and hidden beakers around the map ---------- */
 const BLZ_COL={dark:'#2f3138',blue:'#254f70',green:'#1b673b',pink:'#e91e8a',gray:'#c3cad7',darkgray:'#81878f'};
 const BLZI={};let blzReady=0;
-for(const k in BLZ_IMG){const im=new Image();im.onload=()=>{blzReady++;blzRedraw()};im.src=BLZ_IMG[k];BLZI[k]=im}
+const BLZN=Object.keys(BLZ_IMG).length;for(const k in BLZ_IMG){const im=new Image();im.onload=im.onerror=()=>{if(++blzReady===BLZN)blzRedraw()};im.src=BLZ_IMG[k];BLZI[k]=im}
 const imgOk=k=>BLZI[k]&&BLZI[k].complete&&BLZI[k].naturalWidth>0;
 // brand logos: the beaker in each brand's colour (rainbow for Blazed Design)
 Object.assign(ADS.find(a=>a.k==='blz'),{logo:'dark'});
@@ -2389,6 +2383,16 @@ function postLoad15(){if(!L.xo)return;L.eggs=[];const egg=(n,x,z)=>L.eggs.push([
 // 9 on the bank vault door, and 10 on the stock exchange big board
 buildBank=(o=>function(s){o(s);const D2=s.hd||8,W2=s.hw||10,m=new V.Mesh(new V.PlaneGeometry(1.6,1.6),beakerTex('dark'));m.position.set(W2-3.2,2.2,-D2+.63);s.g.add(m)})(buildBank);
 buildExch=(o=>function(s){o(s);const D2=s.hd||14,W2=s.hw||18,m=new V.Mesh(new V.PlaneGeometry(1.4,1.4),beakerTex('rainbow'));m.position.set(W2*.75-1,7.3,-D2+.27);s.g.add(m)})(buildExch);
+
+// Resolution scaling without the start-up flicker: wait until loading has settled, react only to sustained
+// slowness, raise quality again only after a long calm spell, and redraw at once after a resize so the
+// browser never shows a cleared canvas.
+let resT0=performance.now(),resDown=0,resBad=0;
+function adaptRes(dt){const now=performance.now();if(now-resT0<9000||dt>.2)return;ftAcc+=dt;ftN++;if(ftAcc<3)return;const avg=ftAcc/ftN;ftAcc=0;ftN=0;let np=PR;
+ if(avg>1/36&&PR>.55){if(++resBad<2)return;resBad=0;np=Math.max(.55,PR*.85);resDown=now}else{resBad=0;if(avg<1/57&&PR<PRmax&&now-resDown>25000)np=Math.min(PRmax,PR*1.08)}
+ if(Math.abs(np-PR)>.01){PR=np;R.setPixelRatio(PR);size();R.render(S,cam)}}
+load=(o=>function(n){resT0=performance.now();ftAcc=0;ftN=0;o(n);try{R.compile(S,cam)}catch(e){}resT0=performance.now()})(load);
+addEventListener('resize',()=>{try{R.render(S,cam)}catch(e){}});
 fillSel();load('town');
 let lt=0;(function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,dt=Math.min(.05,raw);lt=t;if(!paused){if(typeof bucketCars==='function')bucketCars();update(dt)}R.render(S,cam);if(typeof adaptRes==='function'&&raw>0&&raw<1)adaptRes(raw)})(0);
 </script></body></html>
