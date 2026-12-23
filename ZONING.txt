@@ -1,7 +1,9 @@
 BLAZED CITY - ZONING RULES
 ==========================
 
-Scope: the "town" map (genTown3 in blockburg3.html). The map is a grid of 20-unit tiles.
+Scope: the "town" map (genTown3 + addFerringwood in blockburg3.html). The map is a grid of
+20-unit tiles. Columns 0-45 are the town of Ferringwood and the farm belt; Blazed City starts at
+column 46 (city column numbers below are city-relative, i.e. global column minus 46).
 A BLOCK is every non-road tile that can be reached from another without crossing a street.
 The rules below are enforced in code when the map is generated (see the "zoning enforcement"
 step in genTown3 and the mapFill() pass), so a new map built with these generators follows them.
@@ -26,6 +28,17 @@ step in genTown3 and the mapFill() pass), so a new map built with these generato
   K    Stadium ........................... K
   D    Water (river, harbor) ............. D
   .    Open land / filler ................ .   filled by mapFill() according to rule 9
+
+  Ferringwood (lower-case codes):
+  F-A  Farmland .......................... f   crop fields, barns, silos, hay bales, fences
+  F-W  Woods ............................. w   woodlots and suburban tree buffers
+  F-B  Local business .................... b   doctor, tax office, pizza, barber, diner...
+  F-C  Shopping centre ................... c   strip mall + front parking + pylon sign
+  F-E  Every Mart superstore ............. e   big box, enterable like a supermarket
+  Rail: r rail right-of-way and stations, y rail yard (depot + maintenance); j paving
+        filler under the Grand Blvd curve.
+  Landmarks: h Ferringwood Town Hall, m Farmers Market, g State Fair Grounds,
+             n Ferringwood Mill historic site; airport t taxi stand, u bus terminal.
 
 
 2. ONE PRIMARY USE PER BLOCK
@@ -77,6 +90,12 @@ step in genTown3 and the mapFill() pass), so a new map built with these generato
       street at both ends. Dumpsters and loading docks go in alleys, not on the sidewalk.
   6.4 Downtown and commercial sidewalks are 4.2 units wide; residential sidewalks 3.4.
   6.5 Highway commercial (C-3) is only along the at-grade Route 21 frontage.
+  6.6 A storefront faces a street, never a neighbour's wall. A commercial lot with no street
+      frontage gets no storefront: it becomes a pocket plaza or mid-block passage instead.
+  6.7 Commercial lots are paved with pavers, not left as bare grey slab. The gap beside a
+      building is a walkway with planters, benches or a tree - never on the street side.
+  6.8 A supermarket (G) must front a street. An interior G is moved to the nearest lot in
+      the same block that has frontage.
 
 
 7. INDUSTRIAL (I-1)
@@ -108,6 +127,8 @@ step in genTown3 and the mapFill() pass), so a new map built with these generato
   9.5 Rows 22-27 beside Route 1: ballfields and parks.
   9.6 Next to the airport (cols 37-43, rows 0-5): airport parking, unless a ramp is overhead.
   9.7 Anything else: park, or light industrial if no house is adjacent.
+  9.8 Ferringwood "." land (the strip under Route 1, rows 23-26) stays open: parks or nothing,
+      so the deck and the interchange ramps have room.
 
 
 10. STREETS
@@ -119,3 +140,46 @@ step in genTown3 and the mapFill() pass), so a new map built with these generato
   10.3 Pedestrians walk only on sidewalks and cross only at crosswalks, when no car is moving
        toward the crossing. Cars yield to pedestrians in front of them.
   10.4 Curbs line every street edge that meets a lot.
+
+
+11. FERRINGWOOD (west town)
+--------------------------
+  11.1 Ferringwood sits about 19 tiles (380 units) west of West Ring Rd, separated by the farm
+       belt (cols 34-45). It is linked to the city by Route 1 (Exit 1, a diamond at Main St)
+       and by two county roads (Ferry Rd, row 10 and County Rd 9, row 39).
+  11.2 Street grid: N-S Willow Ln (3), Birch Rd (9), Main St (16, the arterial),
+       Cedar Ln (23), Orchard Rd (29), Town Line Rd (33); E-W Hillside Ave (4), Ferry Rd (10),
+       Center St (16), Mill St (22), Church St (27), School St (33), County Rd 9 (39),
+       Farm Rd (45).
+  11.3 Block plan (west to east, north to south):
+         woods | houses ............ suburbs ............ houses | woods
+         woods | houses | Main St commercial | houses | woods
+         farms | shopping centre | Main St commercial | houses | woods
+         (Route 1 corridor - open)
+         farms | shopping centre | EVERY MART | shopping centre | houses | farms
+         farms | houses ... | park | farms
+         farms ................ woods ................ farms
+  11.4 Main St commercial: lots that front a street are local businesses (b) or small shops
+       (M); lots inside the block are shared rear parking (Q).
+  11.5 A house lot with no street frontage becomes woods (rule 4.1 still holds).
+  11.6 Shopping centres and Every Mart are built once per block from the block's top-left
+       tile; the building sits at the back and faces the busiest adjacent street (arterial
+       first), with the parking lot between the building and the street.
+  11.6a Landmarks: Town Hall at Main St & Center St; Farmers Market at Main St & Farm Rd on
+        the waterfront parcel toward Town Line Rd; State Fair Grounds across Main St on the
+        map-edge side; Ferringwood Mill (1742, historic, protected) at Town Line Rd & Mill St
+        with mill and water wheel, blacksmith, bunk cabins, silo, gift shop and the Ferris
+        Cottage. Main St commercial blocks have a mid-block alley that serves their parking.
+  11.6b Grand Blvd runs from Willow Ln through Ferringwood (formerly Ferry Rd), jogs south at
+        the farm belt and continues as the city's Grand Blvd at West Ring Rd.
+  11.7 Farms put barns and silos only on lots that touch a road, and fence the road edge.
+
+12. NAMED LAND
+--------------
+  12.1 Every park component has a name (the largest ones get named parks; the Ferringwood
+       green is Ferringwood Town Green). Filled open land is labelled by what was built on it:
+       Route 21 roadside businesses / light industry / landscaped buffer, under-highway
+       parking, marsh, tank farm, rail yard, ballfields, airport parking. Row 54 is Harbor docks.
+  12.2 Special buildings replace an ordinary lot that has street frontage: Woodrow Mutual HQ,
+       the Blazed Stock Exchange and Mazelow Realty HQ on downtown tower lots nearest the
+       centre; bank and realty branches on the commercial lot nearest each district centre.

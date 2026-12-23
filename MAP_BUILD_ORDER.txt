@@ -18,10 +18,15 @@ STAGE A - TILE GRID (pure data, runs once at page load)
   A6  Supermarkets without frontage slide to a frontage lot (Z-6.8).
   A7  Airport tiles: landside loop, parking, terminal, airfield, cargo strip (W-6).
   A8  Highway and ramp definitions (routes, junction, spurs) in city coordinates.
+  A8a Street cuts: Third/Sixth/Eighth Ave river bridges removed; Fourth Ave closed under
+      the interchange; dead-end stubs removed; land under the interchange set to open.
   A9  addFerringwood: build Ferringwood's columns 0-45 (street grid, block plan, farm belt),
       prepend them to every row, shift every city coordinate (spawn, river, highways, ramps,
       missions) by +46 columns, extend Route 1 west, add the Exit 1 diamond, attach the
-      Ferringwood street names.
+      Ferringwood street names, landmark tiles (h, m, g, n), Main St alleys, Grand Blvd jog,
+      County Rd 9 turn lanes, signal list, welcome/entering/speed sign positions.
+
+  A10 railify: mark rail right-of-way (r) along the line, station plazas, and the yard (y).
 
 STAGE B - LOAD (load('town'))
 -----------------------------
@@ -30,7 +35,8 @@ STAGE B - LOAD (load('town'))
       parents (gore ribbons, open parapets), then piers in a separate pass (W-4.5), then
       gantries and deck lamps (W-4.4).
   B3  Ground plane.
-  B4  Per tile, in row order:
+  B4  Per tile, in row order (special buildings are chosen on the first lot call: banks,
+      exchange, realty; then landmark tiles; then the ordinary builder):
         road tile  -> asphalt, markings, lane arrows / hatching (W-1.2, W-1.3), curb lamps (W-2.2)
         lot tile   -> pad and sidewalks, then the lot builder for its code (shop, house,
                       park, farm, woods, local business, shopping centre, Every Mart, ...)
@@ -38,17 +44,21 @@ STAGE B - LOAD (load('town'))
   B5  flushWoods: instanced trees for all woods tiles (W-9.2).
   B6  Airport airfield (apron, gates, taxiway, runway, tower, hangars, fence, plane traffic),
       harbor and fishing spots.
-  B7  mapFill: open-land uses (Z-9), roadside commercial on Route 21, billboards, outskirts
+  B7  mapFill: ... then the Grand Blvd curve and Blazed Rail (track beds, ties, rails,
+      bridge, fences, level crossings, platforms, station houses, yard, trains); open-land uses (Z-9), roadside commercial on Route 21, billboards, outskirts
       beyond the map edge.
   B8  Curbs, sign fix-ups, signal masts and heads (W-3).
   B9  Graphs: car lanes and junctions, ramp hand-offs (linkRamps), pedestrian graph.
   B10 Spawn cars, pedestrians, pickups, missions.
+  B10a postLoad: park names, signalized junctions and heads, ramp-end holds, split and
+      collector gantries, trailblazers, welcome/entering/speed signs, colliders regrid.
   B11 mergeStatic: merge static meshes per material per chunk (W-9.1). Anything that must stay
       separately updatable (signal lenses, animated objects) is kept out of the merge.
 
 STAGE C - EVERY FRAME
 ---------------------
   C1  Input, player, weapons, wanted level.
+  C1a Finance: market prices, interest, bond maturities, rent.
   C2  Signal phases (sigUpdate), cars (street AI, highway AI, hand-offs), pedestrians,
       helicopters, planes, effects.
   C3  Camera: chase position, then camUnderDeck (W-8.1), then store-interior clamp.
@@ -83,5 +93,11 @@ ADDING SOMETHING NEW - CHECKLIST
        traffic.js     highway hand-offs and stop lines
        heli.js        helicopter behaviour
        facecheck.js   storefronts face streets
+       gapchk.js      no holes in deck surfaces (fall-through)
+       camchk.js      camera stays under decks
+       railtest.js    trains run end to end, crossings activate and hold cars, no posts in
+                      a roadway, no poles through decks
+       polescan.js    no pole meshes inside any roadway
+       bank.js        banks, exchange and realty are enterable; deposit and bonds work
        prof.js        logic time per frame
        fps2.js        draw calls and frame rate (software renderer)

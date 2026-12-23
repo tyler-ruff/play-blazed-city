@@ -14,14 +14,26 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
   1.1 Road tile codes: R two-way street, A arterial (4 lanes, double yellow centre),
       E/W/N/S one-way in that direction, L service alley.
   1.2 Lane arrows are painted on the approach tile of an arterial intersection:
-      - inner lane: LEFT arrow only if a left turn is legal;
-      - outer lane: RIGHT arrow only if a right turn is legal, otherwise STRAIGHT.
+      - inner lane: LEFT (or LEFT+STRAIGHT when the road continues) if a left turn is legal;
+      - outer lane: RIGHT (or STRAIGHT+RIGHT when the road continues) if a right turn is
+        legal, otherwise STRAIGHT.
       A turn is legal when the target tile is a road and is not a one-way pointing back at
       the driver (turnOK).
   1.3 When a left turn would go the wrong way into a one-way, the median beside the inner
       lane is painted with yellow diagonal hatching instead of a turn bay, and the inner
       lane gets a straight arrow. (Example: First Ave at Grand Blvd.)
   1.4 Every intersection that is not signalized is an all-way stop (ZONING 10.1).
+  1.4a One-way streets get ONE stop bar across the full width, on the approach side only,
+       at the same distance from the junction as every other stop bar.
+  1.4b Every street has a name. A street cut in two (Third, Sixth and Eighth Ave at the river)
+       becomes West ... / East ... on each side of the gap.
+  1.4c A road that changes alignment does it with a smooth curve, not stacked 90-degree
+       corners (Grand Blvd between Ferringwood and the city is one S-curve with a 25 mph sign;
+       cars follow the curve).
+  1.4d Where four lanes drop to two (County Rd 9 west of the West Ring Rd turn lanes), the
+       double yellow tapers in, the outgoing right lane line bends into the merge with merge
+       arrows, a RIGHT LANE ENDS / MERGE LEFT sign stands upstream, and the incoming side
+       gains its extra lane with a dashed line.
   1.5 Dead ends are allowed only where a street meets water (Main St, Town Line Rd) or the
       map edge.
 
@@ -35,6 +47,11 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
       position with street-name signs.
   2.4 Utility poles and wires: towers never stand in a deck footprint; wires clear decks by
       at least 6 units.                                              test: clear.js
+  2.4a Sign posts stand BEHIND the panel (ground signs, speed signs, welcome boards), and
+       gantry posts stand on the barriers at the deck edges, stepping outward if another
+       roadway is there. No post may stand in any travelled way or shoulder.
+  2.4b Street lamps are not placed under a deck that would leave less than 9 units above the
+       curb.
   2.5 Signal masts are on the corner, arms reach over the lanes they control.
 
 3. SIGNALS
@@ -50,10 +67,20 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
   3.2 Every signal head is its own lit entity. No head may be a dummy: if a head is drawn,
       it changes with its phase (sigUpdate).
   3.3 The left-turn head hangs over the median-side lane and uses arrow lenses.
+  3.4 Street-to-street signals (Maple Ave exit, Exit 1 ramp ends, County Rd 9 at West Ring
+      Rd) run a 30-second cycle: major street green 14 s, yellow 2.5 s, all red 1 s, minor
+      approach (ramp or side road) green 9.5 s, yellow 2.5 s, all red. Ramp traffic holds at
+      the end of the ramp on red; the junction is not an all-way stop.
+  3.5 County Rd 9 is posted 45 mph between Town Line Rd and West Ring Rd (traffic runs about
+      30% faster there) and 35 mph inside Ferringwood. Its last 8 tiles before West Ring Rd
+      are four lanes with turn arrows.
 
 4. FREEWAYS (Route 1) AND EXPRESSWAYS (Route 21)
 ------------------------------------------------
-  4.1 Cross-section: centre median barrier, two carriageways, full shoulders, parapets.
+  4.1 Cross-section: centre median barrier, two carriageways, parapets. The outer shoulder
+      on Route 1 is 5.5 units (a stopped car fits with room to spare); the inner one is narrow.
+      Ramps are one lane (4.5) with a 3-unit shoulder on each side, 10.5 units edge to edge;
+      queue ramps that end at a signal carry two lanes.
       An elevated deck runs at y = 8 unless a junction needs another level.
   4.2 Vertical separation where two decks cross: at least 5.5 units between surfaces.
       Clearance over any street: at least 5.6 units.                 test: clear.js
@@ -61,7 +88,10 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
       a painted gore (chevrons), an attenuator at the nose, and a dashed lane line until the
       final merge.                                                    test: gorechk.js
   4.4 Overhead sign gantries are placed 42 samples before an exit; street lamps are not
-      placed within 22 samples of a gantry, so nothing hides the signs.
+      placed within 22 samples of a gantry, so nothing hides the signs. Gantry beams run
+      ABOVE and BEHIND the sign panels; no member crosses a legend.
+  4.4a A lamp or gantry post is never placed where another deck passes through the space it
+      would occupy (overDeck check).
   4.5 Piers stand only where no other deck passes lower at that spot, and never on road
       asphalt.
   4.6 Ramps land at a cross street at a T junction with a stop bar (ZONING 8.4).
@@ -70,12 +100,19 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
 5. THE ROUTE 1 / ROUTE 21 INTERCHANGE
 -------------------------------------
   Route 21 rises at its north end to meet the Route 1 curve (y = 8). Movements:
-  5.1 Route 21 north -> Route 1 WEST: left-side flyover over the Route 1 curve (peak y = 15),
-      merging into westbound Route 1 by Maple Ave.
+  5.0 Signs: on Route 21 northbound before the split, ROUTE 1 WEST / Ferringwood over the
+      left lane and ROUTE 1 NORTH / Blazed City / Grand Boulevard, Airport over the right lane.
+      On the collector: ROUTE 1 NORTH (merge left) and Blazed City / Grand Boulevard, Airport
+      (Exit 5). Route 1 exits 3 and 4: ROUTE 21 SOUTH / North Chelsea, South Chelsea / Harbor.
+      Exit 2: MAPLE AVE / Blazed City, Magnolia. The Maple Ave entrance has ground-mounted
+      ROUTE 1 WEST / Ferringwood trailblazers.
+  5.1 Route 21 north -> Route 1 WEST: left-side flyover over the Route 1 curve (peak y = 15.6),
+      merging into westbound Route 1 near Elm St.
   5.2 Route 21 north -> Route 1 NORTH: a collector-distributor road along the east side of
       Route 1. Traffic either merges onto Route 1 northbound or takes Exit 5 (Grand Blvd).
   5.3 Route 1 SOUTHBOUND -> Route 21 south: Exit 4, a ramp that passes UNDER the Route 1
-      curve (y = 2.7, with Fourth Ave closed between Pine St and East Ring Rd to make room)
+      curve (y = 2.1, with Fourth Ave closed between Pine St and East Ring Rd and the lots
+      under the interchange left open to make room)
       and joins Route 21's southbound carriageway.
   5.4 Route 1 EASTBOUND -> Route 21 south: Exit 3, a ramp along the south side of the curve
       that joins Route 21's southbound carriageway.
@@ -94,6 +131,8 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
       its ends and any road; nothing on the airfield overhangs a road.
   6.4 Arriving and departing planes use the runway centreline; they are at least 16 units up
       by the time they pass over a road.
+  6.4a Curbside: one-way loop (Terminal Loop) with a taxi stand north of the terminal and a
+       bus terminal south of it. The highway spurs ease onto and off the loop in long curves.
   6.5 Parking lots: about one stall in three is occupied, and every aisle stays open from end
       to end so a car can drive through.
   6.6 The airfield is fenced; pedestrians never walk on X/T/Z tiles. test: pedtest.js
@@ -105,11 +144,27 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
   7.3 Multi-tile developments (stadium, projects, army base, shopping centre, Every Mart,
       terminal) are built once from their block's top-left tile.
 
+7a. PARKING
+-----------
+  7a.1 Every parking lot has a driveway from a street or alley. Interior lots in a
+       commercial block are reached through a mid-block alley (Ferringwood Main St blocks).
+  7a.2 Under-highway lots: at most every other tile under a deck, only where a street is
+       beside it, with a gated driveway, one aisle and about a third of stalls filled.
+  7a.3 Roadside business lots on Route 21: aligned stalls with wheel stops and a driveway to
+       the frontage; businesses alternate with landscaped buffer strips.
+
 8. CAMERA
 ---------
   8.1 The chase camera never rises into or above a deck that is over the player. Under a
       bridge it drops below the deck and keeps looking at the player or vehicle
       (camUnderDeck), so the view never turns into a grey slab.
+
+8a. PHYSICS
+-----------
+  8a.1 A deck has ground everywhere inside its edges: the sample search widens with the
+       distance from the centreline, so the outside of a curve has no gaps (fall-through fix).
+  8a.2 Hitting a wall or obstacle in the player's car scrubs speed and slides along it; it
+       never turns the car around.
 
 9. PERFORMANCE BUDGET
 ---------------------
@@ -129,3 +184,50 @@ Units: 1 tile = 20 units. A deck "y" is height above the street in units.
   10.2 Hovering shows the street name (or "A & B" at an intersection, plus one-way
        direction), the highway or ramp name over decks, or the land use.
   10.3 At 180% and above, street and highway names are drawn along the roads.
+
+
+11. FINANCE
+-----------
+  11.1 Woodrow Mutual: corporate headquarters tower downtown and a branch in each district
+       (Blazed City, Magnolia, Harbor, Mazelow, Airport district, Ferringwood). Every branch
+       is enterable: teller line (deposit/withdraw, bonds), ATMs by the door (deposit/
+       withdraw), banker desks (account, bonds, stocks), vault door.
+  11.2 Checking account earns 0.2% per minute of play. Money in the bank is not lost when the
+       player is busted or wasted. Bonds are bought from checking and pay out automatically
+       at maturity (corporate and high-yield bonds can default).
+  11.3 Blazed Stock Exchange (one building downtown): lobby with security desk, trading floor
+       behind it with five trading posts, a big board and the bell balcony; scrolling ticker
+       on the facade and inside. Ten fictional listings move every 1.5 s, with news shocks.
+       Trades settle from checking.
+  11.4 Mazelow Realty: headquarters tower downtown, branches in Ferringwood and Magnolia.
+       Listings can be bought from checking; rent is paid into checking every 3 minutes;
+       properties sell back at 90%.
+  11.5 Finance state is kept in the viewer's browser storage (best effort).
+
+12. SITTING
+-----------
+  12.1 Press C next to any bench to sit; C again stands up. Movement is locked while seated.
+
+
+13. RAIL (Blazed Rail)
+---------------------
+  13.1 One double-track line at grade: Airport (inside the terminal loop) - west along the
+       row north of Grand Blvd - Blazed City Central (by Pine St) - south beside Pine St
+       - Magnolia (south of the stadium) - west along the row north of Harbor Dr, over the
+       river on a low bridge, through the farm belt - Ferringwood (by the Farmers Market and
+       the fair grounds).
+  13.2 The line has its own right-of-way tiles (r); nothing else is built on them. Highway
+       piers never stand on rail tiles; the line passes under Route 1 decks.
+  13.3 Every road the line crosses gets a level crossing: crossbucks, flashing lights, gate
+       arms on the right side of each approach, stop bars and rubber crossing panels. Gates
+       drop while a train is within about 70 units; cars stop at the bar.
+  13.4 Stations: side platforms (yellow edge line, canopy, benches you can sit on, name
+       signs) long enough for a 4-car train; Central, Magnolia and Ferringwood have station
+       houses facing a street. Airport and Ferringwood are terminals with bumpers and a
+       crossover.
+  13.5 Yard (farm belt, south of the line): a lead off the southern track, a ladder of four
+       turnouts with switch stands, the Blazed Rail Depot shed over three storage tracks
+       (one train parked inside) and the Maintenance Facility (service pits, overhead
+       crane, wash rack, maintenance railcar, spare rails and ties).
+  13.6 Two 4-car trains run end to end on separate tracks, stop at every station for 10 s
+       and reverse at the terminals. Anything on the tracks is struck.

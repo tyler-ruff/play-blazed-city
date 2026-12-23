@@ -10,12 +10,15 @@ Audit the entire map, go line by line and block by block:
 
 
 # Map
+- Change the interior color of the walls in Mazelow Reality HQ
 
 
 # Bugs
 
 
 # Banking
+
+
 
 # Multiplayer
 - The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
