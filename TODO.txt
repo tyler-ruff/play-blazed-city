@@ -3,29 +3,76 @@ To add to Blazed City:
 Audit the entire map, go line by line and block by block:
 
 # Highways
-- Create more variations of cars.
-- Add rail, rail junctions/switching, rail stations, rail depots, and rail maintence facilities to the map. Connect the airport to Blazed City to Magnolia and then to Ferringwood (south of the city, near the farmers market and county fair).
+
 
 # Airport
 
 
 # Map
-- Change the interior color of the walls in Mazelow Reality HQ
-
 
 # Bugs
-
 
 # Banking
 
 
 
 # Multiplayer
-- The current game is deployed as a static HTML file to Netlify, site: play.blazed.city. I will want to eventually add user accounts, save games, and a multiplayer feature with lobbies. How can I begin to structure this out, specifically using Netlify serverless functions, possibly Ably and/or Firebase Realtime (as auth will be through firebase too).
+
 
 # Gameplay
 - Create a "sit" mechanic. At a bench press a button to sit down.
 - Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
+
+
+Prompted ar 12/23/26 9:29pm:
+
+# Highways
+- Fix highway ramp exits and entrances. It should be smooth. Do not have ridgid edges poking out. Rember cars drive on this. its a road.
+- West Ring Road and County Road 9 intersection should have traffic lights.
+- There is too much traffic and too little queue on roue 21. 
+- We still need to extend the size of the ramps at route 21 and rt 1/grande blvd. Not only extend size but also increase realism.
+- Remove the stop signs at County Road 9 and West Ring Road. Make the traffic lights an overhead pole with traffic lights over the road rather than the traffic lights being positioned to the side.
+- Put parking lots and access roads near all train stations.
+- Fix the "Welcome to Ferringwood" sign on route 1 apparoaching ferringwood. The location should not be on the shoulder of the highway but set off somewhere where it can be viewed from the highway (like a bilboard, but use a different sign model than the bilboards).
+- Create more cars. Also create Super Cars, Muscle Cars, 
+
+# Airport
+
+
+# Map
+- Extend the map north.
+- There's not enough traffic on county road 9mm, also the road should connect to seventh ave at west ring road.  Also, it should be smoth like the curve on Grande Blvd.
+- Create a parking lot and access drive around the train maintence/depot in ferringwood.
+- Code up the train so it works. The stop bars for each road crossing should lower when the train approaches that crossing. Make sure there is a train that actually traverses the map periodically (create a train schedule) also make it so the player can purchase tickets and ride to any destination train station.
+- Create walking trails throughout the cities especially navigating where normal world walking paths would go. Like for instance, there should be walking paths between Woods on the north east of ferringwood, between ferringwood and north blazed city. 
+
+# Bugs
+- The vehicle handling should be worked on, for instance, when passing vehicles such as busses, the car slows and this is a bug and must be fixed.
+- Fix the state when vehicles pass under an overhead sign. Make it so they can see the payer or something? Just make it similar to GTA 5.
+- On first load, the game blinks multiple times. Fix this bug now.
+- Fix the glitching on the Minivan, it may be on some other vehicles as well.
+- There's a bit of a blinking glitch when going up grade onto a raised highway. Investigate and fix.
+
+
+
+Prompted at 12/22/26 9:29pm:
+
+# Highways
+- Create more variations of cars.
+- Add rail, rail junctions/switching, rail stations, rail depots, and rail maintence facilities to the map. Connect the airport to Blazed City to Magnolia and then to Ferringwood (south of the city, near the farmers market and county fair).
+- Make the bend on Grand Boulevard as it crosses between ferringwood and Blazed City more smooth.
+- Fix all signs (such as the signs telling you "to Ferringwood" near the Route 1 entrance so that the pole does not clip through the words>
+- Make the lane transition on County road 9 more smooth, make the extra lanes end and create a merge lane into the main lane.
+
+# Airport
+
+
+# Map
+- Change the interior color of the walls in Mazelow Reality HQ. Make them a color other than white.
+
+
+# Bugs
+- Fix the pole in the Grand Blvd exit ramp, it should not be in the middle of the ramp.
 
 Prompted at 12/21/26 7:39am:
 
