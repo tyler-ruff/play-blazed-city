@@ -3,7 +3,7 @@ To add to Blazed City:
 Audit the entire map, go line by line and block by block:
 
 # Highways
-
+- You've removed the merge lanes on county road 9. They should have merge lanes on either side. Also the County Road 9 curve is called the Grand Blvd curve, fix the naming.
 
 # Airport
 
@@ -11,6 +11,9 @@ Audit the entire map, go line by line and block by block:
 # Map
 
 # Bugs
+- There is a camera movement glitch which happens when sitting on bench. Fix this.
+- Fix the sidewalks on the northbound side of route 21.
+- Also fix the curbs on route 21, they extend too far into the road on cross streets such as market street.
 
 # Banking
 
