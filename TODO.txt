@@ -3,17 +3,81 @@ To add to Blazed City:
 Audit the entire map, go line by line and block by block:
 
 # Highways
+
+# Airport
+
+# Map
+
+# Bugs
+
+# Banking
+
+# Gameplay
+- Make sure the game is optimized so it loads fast and runs fast.
+
+# Multiplayer
+
+
+
+
+
+-----------------------------
+
+
+
+
+
+
+Prompted at 12/27/26 8:53pm:
+# Bugs
+- There is a bug where at some intersections, two opposing cars making lefts run into each other. Fix this behavior. 
+- The cars in driveways should sit on top of the drive way. They currently sink into the driveway.
+- The player should be able to walk on top of the train station platform, currently they sink into it.
+- The north exit of the airport needs to be more realistic. There needs to be a connection back to the local roads as well as a south bound connection to Route 1. Also fix the bug at the end of the northern side of the terminal loop where all the cars circle around and cannot exit.
+- Any water bordering a road needs to have some kind of boundry to prevent the water from spilling onto the road.
+- There is a bug where bilboards blink from far away. May have to tweak the draw distance of the bilboards?
+- NPCs should avoid walking through supposedly solid objects such as the player's cars or parked cars and walls.
+- Also, I tested the train system. I watched a train crossing until it blinked, train(s) should go around the map on the tracks, animate a/some train(s) which follow the route(s) established. Also, animate the cross-bars so they lower when a train approaches after blinking and raise after the train has left.
+- Remove stop signs right after the train tracks, replace them with mostly traffic lights but in some really rural areas put stop signs but assure they are before the train track crossing. Also ensure for traffic lights, the stop bar is before the train tracks. The goal is NOT to create a queue on top of the tracks.
+- Fix the above station name sign on rail stations, create supports so they are suspended by dual supports to the ceiling.
+- There is a glitch bug when riding the train. Twice every second, it glitches and twiches. Fix this glitch and animate a train so it looks like there is a train in third person (just like when riding in a car.) Also fix the direction arrow on the macro-map when on the train. It should be pointed in the orientation of the train as it traverses the tracks. The multiple cars of the train should flex around the track, like a real train.
+- The ferringwood train station has the ferringwood sign clipping through the train schedule sign.
+- Parking lot drive ways should have arrow both directions next to each other if the driveways are two ways. Big parking lots such as the airport may have some one-ways, but be mindful of the intersections. Could a car navigate this whole parking lot and park/back out and leave? Audit the parking lots.
+- There is a bug when looking straight at the train station platform from a ground level, you can see directly through the platform to the tracks. Fix this.
+
+# Gameplay
+- Make sure the game is optimized so it loads fast and runs fast.
+- Maybe at the pause menu, display the in-game time so the player knows what time it us, and update it as the in game clock advances.
+- Use the existing busses in the game, create a working bus system. Create a few bus routes to reach destinations all over the map. Build/upgrade some bus stop shelters to bus terminals (should be one at airport, one in Blazed City, one in Magnolia, one in North Ferringwood, and one in south Ferringwood. So make a schedule for the bus routes, make sure non-connected routes can be reached with transfers (through various terminuses), the existing busses driving on the map will service the routes (create more if more may be needed to fulfill the service). The player should be able to board a bus which stops at a bus stop, paying a small fee to go to their destination (if they dont have the funds, simply "kick" them off the bus), also they can purchase tickets inside the terminals which have buildings. The player should be able to use the bus system to get around the map without using a car.
+- There should be NPCs waiting at the bus stops. Make them get on when the bus stops. There should also be NPCs who get off when the bus stops (vary the amound depending on the density of the destination).
+- The top front of the windshield each bus should have a sign which displays "Not In Service" if the bus is not servicing a route and "[ROUTE NUMBER] - [DESTINATION NAME]" when servicing a route, model this after real busses, the status should change in-game real time if the bus' status changes. There should also be a parking lot of some busses at each terminus, vary the size of the lot depending on the size of the terminal (which also varies depending on the density of the area located itself).
+
+
+Prompted at 12/27/26 6:42pm:
+# Highways
 - You've removed the merge lanes on county road 9. They should have merge lanes on either side. Also the County Road 9 curve is called the Grand Blvd curve, fix the naming.
 
 # Airport
 
 
 # Map
+- On buildings, doors should not be in front of windows. Bilboards also shouldn't be blocking windows. Remove windows under the existing doors and bilboards.
+- Create more varation versions of traffic lights, use real world examples as inspiration. Scatter them across the map at larger and more populated intersections. Also, balance the traffic density a little better so its more populated in dense areas and less populated in sparse/rural areas.
 
 # Bugs
 - There is a camera movement glitch which happens when sitting on bench. Fix this.
 - Fix the sidewalks on the northbound side of route 21.
 - Also fix the curbs on route 21, they extend too far into the road on cross streets such as market street.
+- The benches at Blazed City Central are clipping through the platform. Make sure it is on top of the platform.
+- There's also a glitch on the main building at Blazed City Central. The sign has an artifact clipping through it, this needs to be fixed.
+- Fix the curbs on the Grand Blvd curve, they extend straight while the road curves and they cut into the road.
+- The park walking also need to be fixed. Look at ones like the one behind he Hermeticum Museum and near the Grand blvd curve. Also make sure no trees are on top of any walking path on the map.
+- The space under "Route 1" - Route 1 over open space, should have some kind of grass texture and not be plain gray.
+- There should not be random benches on the end of the farm land. They should be in parks or other public areas, not private land such as farm land.
+- Fix the baseball fields, there is a clipping glitch with the road.
+- Fix the roofs that look like they are upside down (such as the Ferringwood town hall and the old mill). They should look like real life roofs.
+- There probably shouldn't be yellow lines in the middle of the intersections of route 21. The blvd should look like real divided highways in places like Newark, NJ.
+
 
 # Banking
 
@@ -23,9 +87,7 @@ Audit the entire map, go line by line and block by block:
 
 
 # Gameplay
-- Create a "sit" mechanic. At a bench press a button to sit down.
-- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
-
+- Make sure the game is optimized so it loads fast and runs fast.
 
 Prompted ar 12/23/26 9:29pm:
 
@@ -55,6 +117,10 @@ Prompted ar 12/23/26 9:29pm:
 - On first load, the game blinks multiple times. Fix this bug now.
 - Fix the glitching on the Minivan, it may be on some other vehicles as well.
 - There's a bit of a blinking glitch when going up grade onto a raised highway. Investigate and fix.
+
+# Gameplay
+- Create a "sit" mechanic. At a bench press a button to sit down.
+- Create a safe house feature. The safe house is a building that the player owns and controls. They can enter it and save the game, wait out the police heat, and change their outfit. The player should spawn at their safe house, there needs to be multiple places designated as "potential safehouses" - such as house, apartment, luxury apartment, mansion. In the future there will be a mechanic to switch/buy new safe houses. But all players start at the "ratty apartment at The Mazelow Projects public housing". Eventually in multiplayer, all houses and residential properties will be available for sale.
 
 
 

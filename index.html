@@ -227,7 +227,7 @@ function roadTile(i,j,x,z){
   if(ow){ar(ow,5,'S',0);ar(ow,-5,'S',0)}}
  // objects only on curbs
  if(!it&&(i+j)%2===0&&!(typeof jogTile==='function'&&jogTile(i,j)))for(const [sx,sz] of[[1,0],[-1,0],[0,1],[0,-1]])if(!isRoad(i+sx,j+sz)&&!'Lj'.includes(ch(i+sx,j+sz))&&!deckOver(x+sx*10.5,z+sz*10.5,1.2,9.5))dprop(x+sx*10.5,z+sz*10.5,()=>lamp(W,x+sx*10.5,z+sz*10.5,sx,sz));
- if(it&&!(typeof sjAt==='function'&&sjAt(i,j)))for(const a of n){const rx=a[1],rz=-a[0];if(!isRoad(i+a[0]+rx,j+a[1]+rz))dprop(x+a[0]*14.6+rx*10.7,z+a[1]*14.6+rz*10.7,()=>stopSign(W,x+a[0]*14.6+rx*10.7,z+a[1]*14.6+rz*10.7,a[0],a[1]))}dprop(x,z,()=>roadExtras(i,j,x,z,n,it,c))}
+ if(it&&!(typeof sjAt==='function'&&sjAt(i,j)))for(const a of n){const rx=a[1],rz=-a[0],SD=typeof stopSignD==='function'?stopSignD(i,j,a):14.6;if(SD>20||!isRoad(i+a[0]+rx,j+a[1]+rz))dprop(x+a[0]*SD+rx*10.7,z+a[1]*SD+rz*10.7,()=>stopSign(W,x+a[0]*SD+rx*10.7,z+a[1]*SD+rz*10.7,a[0],a[1]))}dprop(x,z,()=>roadExtras(i,j,x,z,n,it,c))}
 function building(x,z){
  const h=rnd(14,46),w=16,t=pick(texs).clone();t.needsUpdate=true;t.repeat.set(1,h/16);
  const side=new V.MeshLambertMaterial({map:t}),roof=M(0x555a5e);
@@ -795,7 +795,7 @@ function load(name){curMap=name;
  // parked cars along BM/H blocks
  for(const [i,j] of roads){const c=ch(i,j);if(c!=='R'&&c!=='A')continue;const n=nb(i,j);if(n.length>=3)continue;if((i*17+j*13)%3!==0)continue;for(const [dx,dz] of n){const nc=ch(i+dx,j+dz);if(/[BMH]/.test(nc)&&Math.random()<.4){const px=cx(i)+dx*7.8-dz*rnd(-6,6),pz=cz(j)+dz*7.8+dx*rnd(-6,6);if(!onDeck(px,pz,1.2))decoCar(px,pz,Math.atan2(-dz,dx))}}}
  for(let k=0;k<L.peds;k++){const [i,j]=pick(walk);mkPed(i,j)}
- P.car=null;P.o.visible=true;P.x=cx(L.spawn[0])+7;P.z=cz(L.spawn[1])+7;P.y=P.vy=P.h=0;P.hp=100;P.heat=0;P.dead=0;P.o.g.rotation.x=0;$('msg').style.display='none';cyaw=0;jobReset();msInit();curbsAll();fixSigns();perfInit();W.traverse(o=>{if(!o.userData.anim){o.updateMatrix();o.matrixAutoUpdate=false}})}
+ P.car=null;P.o.visible=true;P.x=cx(L.spawn[0])+7;P.z=cz(L.spawn[1])+7;P.y=P.vy=P.h=0;P.hp=100;P.heat=0;P.dead=0;P.o.g.rotation.x=0;$('msg').style.display='none';cyaw=0;jobReset();msInit();curbsAll();fixSigns();perfInit();{const fz=o=>{if(o.userData.anim)return;o.updateMatrix();o.matrixAutoUpdate=false;for(const c of o.children)fz(c)};fz(W)}}
 
 /* ---------- lanes and traffic routing ---------- */
 function bfs(){const dm={};let q=[],pi=Math.round(P.x/T+L.w/2-.5),pj=Math.round(P.z/T+L.h/2-.5);
@@ -1179,7 +1179,7 @@ function mergedBoxes(list,mat){const pos=[],nor=[];for(const [w,h,d,x,y,z] of li
 const curbFace=M(0xc9c5bc);
 // one continuous curb along every road edge that meets a lot: outer face flush with the asphalt edge, covers the gap under raised lots
 function curbsAll(){const list=[],CW=.36,CH=.33;
- for(const [i,j] of L.roads)for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const c=ch(i+dx,j+dz);if(!c||isRoad(i+dx,j+dz)||c==='D'||c==='X'||c==='j'||(typeof jogTile==='function'&&jogTile(i,j)))continue;
+ for(const [i,j] of L.roads)for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const c=ch(i+dx,j+dz);if(!c||isRoad(i+dx,j+dz)||c==='D'||c==='X'||c==='j'||(typeof jogTile==='function'&&jogTile(i,j))||(c==='Q'&&typeof lotAxis==='function'&&lotAxis(i+dx,j+dz)===(dx?'x':'z')))continue;
   const x=cx(i)+dx*(T/2+CW/2),z=cz(j)+dz*(T/2+CW/2);if(deckLow(x,z,.5)<1)continue;
   const ext=k=>{const a=isRoad(i+dx+k*dz,j+dz+k*dx)?0:CW;return a}; // extend into the corner when the next lot along also has a curb
   const l0=T+ext(1)+ext(-1),sh=(ext(1)-ext(-1))/2;
@@ -1742,7 +1742,7 @@ function gridStep(c,dt){if(Math.hypot(c.wx-c.x,c.wz-c.z)<2.5)advance(c);
  c.h+=adiff(c.h,Math.atan2(c.wx-c.x,c.wz-c.z))*Math.min(1,dt*4);let tgt=c.max*(fastRd(c)?1.3:1);const chase=c.cop&&c.chase;
  if(aheadAny(c))tgt=0;
  if(!chase&&stState())for(const q of L.cs)if(c.n[0]===q.i&&c.n[1]===q.j){const D=Math.hypot(c.x-q.x,c.z-q.z);if(D>13.5&&D<34)tgt=0}
- if(!chase&&L.sj)for(const q of L.sj)if(c.n&&c.n[0]===q.i&&c.n[1]===q.j){const alongX=Math.abs(Math.sin(c.h))>Math.abs(Math.cos(c.h)),major=(q.major==='r')===alongX;
+ if(!chase&&!c.clr&&L.sj)for(const q of L.sj)if(c.n&&c.n[0]===q.i&&c.n[1]===q.j){const alongX=Math.abs(Math.sin(c.h))>Math.abs(Math.cos(c.h)),major=(q.major==='r')===alongX;
   if(!sjGo(q,major)){const D=Math.hypot(c.x-cx(q.i),c.z-cz(q.j));if(D>(q.t?11:13.5)&&D<34)tgt=0}}
  tgt=stopRule(c,tgt,dt);if(!chase)tgt=pedYield(c,tgt);
  c.v+=(tgt-c.v)*Math.min(1,dt*(tgt<c.v?3:2));c.x+=Math.sin(c.h)*c.v*dt;c.z+=Math.cos(c.h)*c.v*dt}
@@ -2219,8 +2219,9 @@ function railStep(dt){if(!RAIL)return;const flash=Math.floor(performance.now()/4
   if(t.v>2&&!P.in){const who=P.car||P;for(let k=0;k<4;k++){const cc=t.g.cars[k].position;const dx=who.x-cc.x,dz=who.z-cc.z,ang=t.g.cars[k].rotation.y,lx=dx*Math.cos(ang)-dz*Math.sin(ang),lz=dx*Math.sin(ang)+dz*Math.cos(ang);
     if(Math.abs(lx)<2.2+(P.car?1:0)&&Math.abs(lz)<8.4&&(P.y||0)<4){const nx=Math.cos(ang),nz=-Math.sin(ang),sg=lx>=0?1:-1;who.x+=nx*sg*4.5;who.z+=nz*sg*4.5;if(P.car){P.car.v*=-.2;hurt(15)}else hurt(45);toast('Hit by a train');break}}}}
  for(const x of RAIL.cross){let on=false;RAIL.trains.forEach((t,k)=>{const xs=x.ts?x.ts[k]:x.s,front=t.s+t.dir*7.5,rear=t.s-t.dir*54.9,lo=Math.min(front,rear)-8,hi=Math.max(front,rear)+8,ahead=(xs-front)*t.dir,moving=t.v>.5||(t.dw>0&&t.dw<3);
-   if(xs>lo&&xs<hi)on=true;else if(moving&&ahead>0&&ahead<95)on=true});x.on=on?1.5:Math.max(0,x.on-dt);
-  const down=x.on>0;for(const a of x.arms){const r=a.rotation.z,tg=down?0:Math.PI/2*.97;a.rotation.z=r+(tg-r)*Math.min(1,dt*2.5)}x.lamps.forEach((m,k)=>m.color.setHex(down&&((k%2)===flash)?0xff2a2a:0x3a0000))}}
+   if(xs>lo&&xs<hi)on=true;else if(moving&&ahead>0&&ahead<160)on=true});x.on=on?2:Math.max(0,x.on-dt);x.onT=x.on>0?(x.onT||0)+dt:0;
+  // lights flash first, the gates come down after ~3 s, and go back up once the train has cleared
+  const down=x.on>0,armDown=down&&x.onT>3;for(const a of x.arms){const r=a.rotation.z,tg=armDown?0:Math.PI/2*.97,sp=armDown?.9:1.3;a.rotation.z=r+Math.sign(tg-r)*Math.min(Math.abs(tg-r),dt*sp)}x.lamps.forEach((m,k)=>m.color.setHex(down&&((k%2)===flash)?0xff2a2a:0x3a0000))}}
 const railHold=c=>{if(!RAIL||!c.n)return false;const k=c.n[0]+','+c.n[1];if(!L.rx||!L.rx.has(k))return false;const x=RAIL.cross.find(q=>q.i===c.n[0]&&q.j===c.n[1]);if(!x||x.on<=0)return false;const D=Math.hypot(c.x-cx(c.n[0]),c.z-cz(c.n[1]));return D>12.5&&D<34};
 gridStep=(o=>function(c,dt){if(railHold(c)){c.v+=(0-c.v)*Math.min(1,dt*3);c.x+=Math.sin(c.h)*c.v*dt;c.z+=Math.cos(c.h)*c.v*dt;return}o(c,dt)})(gridStep);
 // standing on a platform
@@ -2575,7 +2576,7 @@ function drawBoards(){for(const b of BOARDS2){const q=b.c.getContext('2d');q.fil
    q.fillStyle='#8fa0b0';q.font='18px monospace';q.fillText('calling at '+[0,1,2,3].filter(s=>need>0?s>b.si:s<b.si).map(s=>L.rail.st[s][0].split(' ')[0]).join(', '),16,y+28);y+=76}
   q.fillStyle='#596673';q.font='16px monospace';q.fillText('Trains every '+RHEAD/60+' min from each terminal  ·  T: tickets',16,268);b.tx.needsUpdate=true}}
 function buildBoards(){BOARDS2.length=0;if(!RAIL||!L.rail)return;RAIL.plat.forEach((pl,n)=>{const p=pl.p,k=p.n>>1,x=p.x[k],z=p.z[k],nx=-p.tz[k],nz=p.tx[k],o=(pl.o0+pl.o1)/2;
-  let si=0,bd=1e9;L.rail.st.forEach((s,i)=>{const d=Math.hypot(cx(s[1])-x,cz(s[2])-z);if(d<bd){bd=d;si=i}});depBoard(x+nx*o+p.tx[k]*9,z+nz*o+p.tz[k]*9,Math.atan2(p.tx[k],p.tz[k]),si)});drawBoards()}
+  let si=0,bd=1e9;L.rail.st.forEach((s,i)=>{const d=Math.hypot(cx(s[1])-x,cz(s[2])-z);if(d<bd){bd=d;si=i}});depBoard(x+nx*o,z+nz*o,Math.atan2(p.tx[k],p.tz[k]),si)});drawBoards()}
 mapFill=(o=>function(){o();buildBoards()})(mapFill);
 /* ---- tickets and riding ---- */
 let RIDE=null,stHintT=0;
@@ -2856,6 +2857,117 @@ function dlBuild(){DLG={hw:HW,len:HW.length,n:HW.reduce((s,H)=>s+H.n,0),cells:ne
 function deckLow(x,z,m){if(!DLG||DLG.hw!==HW||DLG.len!==HW.length||DLG.n!==HW.reduce((s,H)=>s+H.n,0))dlBuild();let y=1e9;const R=DLG.wmax+m+4,a0=Math.floor((x-R)/16),a1=Math.floor((x+R)/16),b0=Math.floor((z-R)/16),b1=Math.floor((z+R)/16);
  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const l=DLG.cells.get(a+','+b);if(!l)continue;for(let n=0;n<l.length;n+=2){const H=l[n],k=l[n+1],q=H.s[k],dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>H.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(H.wk?H.wk[k]:H.hw)+m&&q.y<y)y=q.y}}return y}
 load=(o=>function(n){DLG=null;o(n)})(load);
+/* ---------- v20a: rail - platforms solid and walkable, hanging station signs, riding camera, map arrow ---------- */
+// platform deck lookup on a grid of every path sample (the old check skipped every other sample and needed you to already be up there)
+let PLG=null;
+function plBuild(){PLG=new Map();if(!RAIL)return;for(const pl of RAIL.plat){const p=pl.p;for(let k=0;k<p.n;k++){const key=Math.floor(p.x[k]/10)+','+Math.floor(p.z[k]/10);let l=PLG.get(key);if(!l)PLG.set(key,l=[]);l.push(pl,k)}}}
+function onPlatform(x,z){if(!PLG)plBuild();const a=Math.floor(x/10),b=Math.floor(z/10);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=PLG.get((a+i)+','+(b+j));if(!l)continue;
+  for(let n=0;n<l.length;n+=2){const pl=l[n],k=l[n+1],p=pl.p,dx=x-p.x[k],dz=z-p.z[k];const s0=k>0?Math.hypot(p.x[k]-p.x[k-1],p.z[k]-p.z[k-1]):2;if(Math.abs(dx*p.tx[k]+dz*p.tz[k])>Math.max(1.2,s0*.6))continue;const lat=-dx*p.tz[k]+dz*p.tx[k];if(lat>pl.o0&&lat<pl.o1)return true}}return false}
+groundY=(o=>function(x,z,y){const g=o(x,z,y);if(RAIL&&g<1.05&&(y===undefined||y>-.6)&&!(P.car&&Math.hypot(P.car.x-x,P.car.z-z)<3)&&onPlatform(x,z))return 1.05;return g})(groundY);
+// platforms are solid blocks: faces on both long sides and both ends, so you can't see through to the tracks
+const platSide=M(0xb9b3a6,{side:V.DoubleSide});
+function platWalls(sub,o0,o1){const lo=Math.min(o0,o1),hi=Math.max(o0,o1),wall=o=>{const pos=[],idx=[];for(let k=0;k<sub.n;k++){const nx=-sub.tz[k],nz=sub.tx[k],x=sub.x[k]+nx*o,z=sub.z[k]+nz*o;pos.push(x,0,z,x,1.05,z);if(k){const q=k*2;idx.push(q-2,q,q-1,q-1,q,q+1)}}
+  const g=new V.BufferGeometry();g.setAttribute('position',new V.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();W.add(new V.Mesh(g,platSide))};wall(lo);wall(hi);
+ for(const k of[0,sub.n-1]){const nx=-sub.tz[k],nz=sub.tx[k],w=hi-lo,cx2=sub.x[k]+nx*(lo+hi)/2,cz2=sub.z[k]+nz*(lo+hi)/2,e=bx(w,1.05,.3,platSide,cx2,.525,cz2);e.rotation.y=Math.atan2(-nz,nx);W.add(e)}}
+platform=(o=>function(p,s0,s1,side,name,canopy){const n0=W.children.length,np=RAIL.plat.length;o(p,s0,s1,side,name,canopy);const pl=RAIL.plat[np];if(pl)platWalls(pl.p,pl.o0,pl.o1);
+ // the station name boards hang from the canopy on two rods
+ if(canopy!==false)for(let k=n0;k<W.children.length;k++){const g=W.children[k];if(g.isMesh&&g.geometry&&g.geometry.type==='PlaneGeometry'&&Math.abs(g.position.y-3.6)<1e-6){const r=cyl(.035,.035,.62,dark,0,.72,0,5),r2=r.clone();r.position.x=-1.8;r2.position.x=1.8;g.add(r,r2,bx(4.2,.05,.12,dark,0,.42,0))}}
+ PLG=null})(platform);
+load=(o=>function(n){PLG=null;o(n)})(load);
+/* ---- riding the train: steady third-person camera behind the train, map arrow follows the train ---- */
+const RCAM={x:0,y:0,z:0,lx:0,ly:0,lz:0,init:false};
+function trainFwd(t){const a=t.g.cars[0].position,b=t.g.cars[1].position,dx=a.x-b.x,dz=a.z-b.z,m=Math.hypot(dx,dz)||1;return[dx/m,dz/m,a]}
+rideStep=(o=>function(dt){o(dt);if(!RIDE||!RIDE.on)return;const t=RAIL.trains[RIDE.k],[fx,fz,h]=trainFwd(t);P.h=Math.atan2(fx,fz)})(rideStep);
+update=(o=>function(dt){if(RIDE&&RIDE.on)RIDE.cx=undefined;o(dt);
+ if(RIDE&&RIDE.on){const t=RAIL.trains[RIDE.k],[fx,fz,h]=trainFwd(t),mid=t.g.cars[1].position;P.h=Math.atan2(fx,fz);
+  // orbit with the mouse like the car camera, default view from behind and above the leading car
+  const yaw=Math.atan2(fx,fz)+(typeof cyaw==='number'?cyaw*0:0),tx=h.x-fx*42+(-fz)*6,tz=h.z-fz*42+fx*6,ty=13,lx=h.x+fx*18,lz=h.z+fz*18;
+  if(!RCAM.init){Object.assign(RCAM,{x:tx,y:ty,z:tz,lx,ly:2.5,lz,init:true})}const k=1-Math.exp(-dt*4);RCAM.x+=(tx-RCAM.x)*k;RCAM.y+=(ty-RCAM.y)*k;RCAM.z+=(tz-RCAM.z)*k;RCAM.lx+=(lx-RCAM.lx)*k;RCAM.lz+=(lz-RCAM.lz)*k;
+  cam.position.set(RCAM.x,RCAM.y,RCAM.z);cam.lookAt(RCAM.lx,RCAM.ly,RCAM.lz)}else RCAM.init=false})(update);
+/* ---------- v20b: roads - opposing left turns, stop control at level crossings, airport loop exit, seawalls ---------- */
+// opposing left turns: aim each turning car just left of the junction centre, so the two turns pass in front of each other instead of side by side
+function lane(c){const d=c.d,e=c.dn||d,turn=d[0]*e[1]-d[1]*e[0],n=c.n,t=c.t;
+ const k=!isInt(n[0],n[1])?ch(n[0],n[1]):!isInt(t[0],t[1])?ch(t[0],t[1]):'R',ow=OW[k];
+ if(ow&&ow[0]===d[0]&&ow[1]===d[1])return turn>0?5:turn<0?-5:pick([-5,5]);
+ if(turn<0&&isInt(n[0],n[1]))return k==='A'?-1.2:-2.2;
+ if(k==='A')return turn>0?7.6:turn<0?4:pick([4,7.6]);
+ return 4}
+// left turners also wait for an oncoming car that is already in the junction or about to enter it
+const leftTurn=c=>{if(!c.d||!c.dn)return false;return c.d[0]*c.dn[1]-c.d[1]*c.dn[0]<0};
+gridStep=(o=>function(c,dt){if(c.n&&leftTurn(c)&&isInt(c.n[0],c.n[1])&&!(c.cop&&c.chase)){const X=cx(c.n[0]),Z=cz(c.n[1]),D=Math.hypot(c.x-X,c.z-Z);
+  if(D>9&&D<22){for(const q of cars){if(q===c||q.hw||!q.n||q.n[0]!==c.n[0]||q.n[1]!==c.n[1]||!q.d)continue;if(q.d[0]!==-c.d[0]||q.d[1]!==-c.d[1])continue;const Dq=Math.hypot(q.x-X,q.z-Z);
+    if(Dq<20&&Math.abs(q.v)>1.5&&!leftTurn(q)){c.v+=(0-c.v)*Math.min(1,dt*3);c.x+=Math.sin(c.h)*c.v*dt;c.z+=Math.cos(c.h)*c.v*dt;return}
+    if(leftTurn(q)&&Dq<12&&D>Dq){c.v+=(0-c.v)*Math.min(1,dt*3);c.x+=Math.sin(c.h)*c.v*dt;c.z+=Math.cos(c.h)*c.v*dt;return}}}}
+ o(c,dt)})(gridStep);
+
+/* ---- level crossings next to junctions: never queue on the tracks ---- */
+// a road tile the rail line passes straight through
+function railXT(i,j){if(!isRoad(i,j))return false;const r=(a,b)=>'ry'.includes(ch(a,b)||'-');return (r(i-1,j)&&r(i+1,j))||(r(i,j-1)&&r(i,j+1))}
+// junction J with a level crossing right next to it: [J, crossing tile, direction from J to the crossing]
+function xJunctions(){const out=[];for(let j=1;j<L.h-1;j++)for(let i=1;i<L.w-1;i++){if(!isRoad(i,j)||nb(i,j).length<3)continue;for(const d of[[1,0],[-1,0],[0,1],[0,-1]])if(railXT(i+d[0],j+d[1]))out.push({i,j,ci:i+d[0],cj:j+d[1],d})}return out}
+// city junctions beside a crossing get signals (picked first); deep-rural ones keep stop signs, moved back before the tracks
+pickSignalJunctions=(o=>function(){if(L.sjX)return L.sjX;const xs=xJunctions(),pre=[];L.xStop=[];
+ for(const x of xs){if(x.i<(L.xo||0)){L.xStop.push(x);continue}if(!pre.some(p=>p.i===x.i&&p.j===x.j))pre.push({i:x.i,j:x.j,major:x.d[0]?'c':'r',style:'mast',xing:1})}
+ const rest=o();L.sjX=pre.concat(rest.filter(r=>!pre.some(p=>Math.abs(p.i-r.i)+Math.abs(p.j-r.j)<3)));return L.sjX})(pickSignalJunctions);
+const xStopAt=(i,j,a)=>(L.xStop||[]).find(x=>x.i===i&&x.j===j&&x.d[0]===a[0]&&x.d[1]===a[1]);
+// cars heading into a crossing whose junction beyond is red (or about to be) wait before the tracks; nobody enters a crossing without room past it
+function aheadQueue(J,d){for(const q of cars){if(q.hw||!q.n)continue;const dx=q.x-cx(J[0]),dz=q.z-cz(J[1]);if(Math.hypot(dx,dz)<16&&Math.abs(q.v)<2)return true}return false}
+function xingHold(c,dt){if(!c.n||!c.t||(c.cop&&c.chase))return false;const n=c.n,d=[n[0]-c.t[0],n[1]-c.t[1]];if(!railXT(n[0],n[1]))return false;const J=[n[0]+d[0],n[1]+d[1]];if(!isRoad(J[0],J[1]))return false;
+ const D=Math.hypot(c.x-cx(n[0]),c.z-cz(n[1]));if(D<12.5||D>34)return false;
+ const q=(L.sj||[]).find(s=>s.i===J[0]&&s.j===J[1]);if(q){const alongX=d[0]!==0,major=(q.major==='r')===alongX;if(!sjGo(q,major))return true;
+   const t=(SIMT+(q.off||0))%SJC,left=major?14-t:27-t;if(left>=0&&left<5)return true}
+ if(isInt(J[0],J[1])&&(aheadQueue(J,d)||peds.some(p=>p.crossing&&p.down<=0&&Math.hypot(p.x-cx(J[0]),p.z-cz(J[1]))<24)))return true;
+ // rural stop sign before the tracks: full stop once, then cross and go straight through the junction
+ const xs=xStopAt(J[0],J[1],[-d[0],-d[1]]);if(xs&&c.xsK!==J[0]+','+J[1]){if(D<15.5&&Math.abs(c.v)<.6){c.xsT=(c.xsT||0)+dt;if(c.xsT>1.1){c.xsK=J[0]+','+J[1];c.stopK=J[0]+','+J[1];c.xsT=0;return false}}return true}
+ return false}
+gridStep=(o=>function(c,dt){c.clr=!!(c.t&&c.n&&railXT(c.t[0],c.t[1])&&isInt(c.n[0],c.n[1])&&Math.hypot(c.x-cx(c.t[0]),c.z-cz(c.t[1]))<9);if(xingHold(c,dt)){const X=cx(c.n[0]),Z=cz(c.n[1]),D=Math.hypot(c.x-X,c.z-Z),tg=Math.max(0,(D-13.5)*1.2);c.v+=(Math.min(c.v,tg)-c.v)*Math.min(1,dt*4);c.x+=Math.sin(c.h)*c.v*dt;c.z+=Math.cos(c.h)*c.v*dt;return}o(c,dt)})(gridStep);
+// stop sign placement: the approach from a crossing gets its sign before the tracks, not at the junction corner
+const stopSignD=(i,j,a)=>xStopAt(i,j,a)?31.5:14.6;
+
+/* ---- airport: the north end of the terminal loop exits west to Airport Rd (and on to Grand Blvd), not into a dead end ---- */
+{const m=MAPS.town,set=(i,j,c)=>{const r=m.rows[j].split('');r[i]=c;m.rows[j]=r.join('')};if(m.rows[5][94]==='N'&&m.rows[5][90]==='A'){for(const i of[91,92,93])set(i,5,'W')}}
+load=(o=>function(n){o(n);if(n!=='town')return;
+ textSign(cx(95.2),cz(6.6),Math.PI,['EXIT','\u2190 Airport Rd \u00b7 Grand Blvd','\u2191 Route 1 North'],'#1d6b3a','#ffffff',4.2,2.2,1.2);
+ textSign(cx(89.2),cz(4.4),Math.PI/2,['Route 1 South','via Grand Blvd \u2192 Maple Ave'],'#1d6b3a','#ffffff',3.6,1.6,1.0)})(load);
+
+/* ---- water beside a road gets a seawall with a railing ---- */
+function seawalls(){const wallM=M(0xa7a39a),capM=M(0xc9c5bc),railM=M(0x6c7378);let n=0;
+ for(const [i,j] of L.roads){if(L.riv&&L.riv.has(i+','+j))continue;for(const d of[[1,0],[-1,0],[0,1],[0,-1]]){if(ch(i+d[0],j+d[1])!=='D')continue;
+  const x=cx(i)+d[0]*10.35,z=cz(j)+d[1]*10.35,along=d[0]?[0,1]:[1,0],len=T+.7,w=bx(d[0]?.7:len,1.6,d[0]?len:.7,wallM,x,.1,z);W.add(w,bx(d[0]?.9:len,.14,d[0]?len:.9,capM,x,.97,z));
+  for(let s=-T/2;s<=T/2;s+=2.5){const px=x+along[0]*s,pz=z+along[1]*s;W.add(cyl(.05,.05,.9,railM,px,1.45,pz,4));col(px,pz,.55,1.9)}
+  W.add(bx(d[0]?.06:len,.08,d[0]?len:.06,railM,x,1.85,z),bx(d[0]?.06:len,.06,d[0]?len:.06,railM,x,1.45,z));n++}}L.seawalls=n}
+mapFill=(o=>function(){o();seawalls()})(mapFill);
+/* ---------- v20c: parked cars on their pads, pedestrians keep out of cars and walls, two-way parking aisles, steady billboards ---------- */
+// lots, plazas and driveways stand 0.25 m proud of the road; anything resting there (parked cars, people) stands on top
+const PADC='BMHPYGIJ';
+groundY=(o=>function(x,z,y){const g=o(x,z,y);if(g>.2)return g;const i=Math.round(x/T+L.w/2-.5),j=Math.round(z/T+L.h/2-.5),c=ch(i,j);if(!c||!PADC.includes(c)||isRoad(i,j))return g;
+ if(c==='H')return .3;return .26})(groundY);
+// parked cars settle onto that height once, at load
+load=(o=>function(n){o(n);for(const c of cars)if(!c.ai&&!c.hw&&!c.player){const g=groundY(c.x,c.z,c.y+2);if(g>c.y){c.y=g;c.vy=0;if(c.m)c.m.position.y=g}}})(load);
+/* ---- pedestrians step around cars and walls instead of through them ---- */
+function pedClear(p){for(const c of cars){if(Math.abs(c.x-p.x)>6||Math.abs(c.z-p.z)>6||c.y>1.5)continue;const s=Math.sin(c.h),k=Math.cos(c.h),dx=p.x-c.x,dz=p.z-c.z,f=dx*s+dz*k,sd=dx*k-dz*s,
+  hl=Math.max(1.4,c.r*.95)+.45,hw=(c.t==='bike'?.45:Math.min(1.35,.55*c.r+.05))+.45;if(Math.abs(f)<hl&&Math.abs(sd)<hw){
+  // push out through the nearer side
+  if(hl-Math.abs(f)<hw-Math.abs(sd)){const nf=Math.sign(f||1)*hl;p.x=c.x+s*nf+k*sd;p.z=c.z+k*nf-s*sd}else{const ns=Math.sign(sd||1)*hw;p.x=c.x+s*f+k*ns;p.z=c.z+k*f-s*ns}}}
+ pushOut(p,.45)}
+pedWalk=(o=>function(p,dt){o(p,dt);if(p.down>0||p.crossing)return;const x0=p.x,z0=p.z;pedClear(p);if(p.x!==x0||p.z!==z0){p.o.position.x=p.x;p.o.position.z=p.z}})(pedWalk);
+/* ---- parking lots: the aisle runs toward the street it opens on, arrows both ways, open kerb at the entrance ---- */
+// aisle direction for every lot tile: lots touching a street aim their aisle at it; the rest line up with a neighbour whose aisle already leads out
+function lotAxes(){const A=new Map(),Q=[];for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++)if(ch(i,j)==='Q')Q.push([i,j]);const st=(a,b)=>isRoad(a,b)||ch(a,b)==='L';
+ for(const [i,j] of Q){const x=st(i-1,j)||st(i+1,j),z=st(i,j-1)||st(i,j+1);if(x)A.set(i+','+j,'x');else if(z)A.set(i+','+j,'z')}
+ for(let it=0;it<30;it++){let ch2=false;for(const [i,j] of Q){const k=i+','+j;if(A.has(k))continue;for(const [dx,dz,ax] of[[1,0,'x'],[-1,0,'x'],[0,1,'z'],[0,-1,'z']])if(A.get((i+dx)+','+(j+dz))===ax){A.set(k,ax);ch2=true;break}}if(!ch2)break}
+ return A}
+function lotAxis(i,j){if(!L._lotAx||L._lotAxV!==L.rows)L._lotAx=lotAxes(),L._lotAxV=L.rows;return L._lotAx.get(i+','+j)||'x'}
+function parking(x,z){const i=Math.round(x/T+L.w/2-.5),j=Math.round(z/T+L.h/2-.5),ax=lotAxis(i,j),rot=ax==='x'?0:Math.PI/2,hs=(i*7+j*13)&3;W.add(flat(T,T,padM(0x2f3235),x,z,.04));
+ const P2=(u,v)=>ax==='x'?[x+u,z+v]:[x+v,z+u];
+ for(let k=-3;k<=3;k++)for(const sv of[-6.2,6.2]){const [px,pz]=P2(k*2.6,sv);W.add(flat(.18,5.6,wht,px,pz,.05,rot))}
+ // two-way aisle: one arrow each way, each on its own (right-hand) side
+ for(const [u,v,dirA] of[[-4.5,1.7,1],[4.5,-1.7,-1]]){const [px,pz]=P2(u,v);W.add(flat(1.8,3.2,arrow('S'),px,pz,.06,(ax==='x'?(dirA>0?-Math.PI/2:Math.PI/2):(dirA>0?Math.PI:0))))}
+ for(const sv of[-1,1])for(const su of[-6.5,-3.9,-1.3,1.3,3.9,6.5]){if(Math.random()>.38)continue;const [px,pz]=P2(su,sv*6.2);decoCar(px,pz,ax==='x'?(sv>0?Math.PI:0):(sv>0?-Math.PI/2:Math.PI/2))}
+ if(hs===0){const [px,pz]=P2(0,sz0(hs)*9.6);lamp(W,px,pz,ax==='x'?0:1,ax==='x'?1:0)}}
+// billboards: push ad faces clear of their frames and give them a depth bias so they stop shimmering at range
+adTex=(o=>function(ad,aspect){const m=o(ad,aspect);if(!m.polygonOffset){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-8}return m})(adTex);
+bigBoard=(o=>function(x,z,ad,w,h,face,base){const n0=W.children.length;const r=o(x,z,ad,w,h,face,base);const g=W.children[n0];if(g&&g.isGroup)for(const m of g.children)if(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.material&&m.material.map)m.position.z=.12;return r})(bigBoard);
 fillSel();load('town');
 let lt=0;(function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,dt=Math.min(.05,raw);lt=t;if(!paused){if(typeof bucketCars==='function')bucketCars();update(dt)}R.render(S,cam);if(typeof bootTick==='function')bootTick();if(typeof adaptRes==='function'&&raw>0&&raw<1)adaptRes(raw)})(0);
 </script></body></html>
