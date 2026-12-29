@@ -10,10 +10,12 @@ Audit the entire map, go line by line and block by block:
 
 # Bugs
 
+
 # Banking
 
 # Gameplay
 - Make sure the game is optimized so it loads fast and runs fast.
+
 
 # Multiplayer
 
@@ -26,6 +28,27 @@ Audit the entire map, go line by line and block by block:
 
 
 
+Prompted at 12/28/26 9:42pm:
+# Highways
+- Add tractor trailers/18 wheelers to the game. When you are driving one, designate a key to "unhook" the trailer. Also add some bobtail versions where just the tractor is driving without the trailer.
+- The traffic lights in ferringwood are weird, create a new traffic light model that is realistic for suburbs. Use a different model for uptown ferringwood. 
+
+# Map
+- Fix the existing bus terminals and taxi stand at the airport, it doesn't look realistic.
+
+# Bugs
+- NPCs are running into the parked cars on driveways and getting stuck. Make them go around the car but wait till the road is clear.
+- The ramp taking you northbound route 1 near the airport has a few issues.
+- The attached sign is really cool, create a post/pole below it which supports it.
+
+# Gameplay
+- Make sure the game is optimized so it loads fast and runs fast.
+- Use the existing busses in the game, create a working bus system. Create a few bus routes to reach destinations all over the map. Build/upgrade some bus stop shelters to bus terminals (should be one at airport, one in Blazed City, one in Magnolia, one in North Ferringwood, and one in south Ferringwood. So make a schedule for the bus routes, make sure non-connected routes can be reached with transfers (through various terminuses), the existing busses driving on the map will service the routes (create more if more may be needed to fulfill the service). The player should be able to board a bus which stops at a bus stop, paying a small fee to go to their destination (if they dont have the funds, simply "kick" them off the bus), also they can purchase tickets inside the terminals which have buildings. The player should be able to use the bus system to get around the map without using a car.
+- There should be NPCs waiting at the bus stops. Make them get on when the bus stops. There should also be NPCs who get off when the bus stops (vary the amound depending on the density of the destination).
+- The top front of the windshield each bus should have a sign which displays "Not In Service" if the bus is not servicing a route and "[ROUTE NUMBER] - [DESTINATION NAME]" when servicing a route, model this after real busses, the status should change in-game real time if the bus' status changes. There should also be a parking lot of some busses at each terminus, vary the size of the lot depending on the size of the terminal (which also varies depending on the density of the area located itself).
+
+
+# Multiplayer
 
 
 Prompted at 12/27/26 8:53pm:

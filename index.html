@@ -21,7 +21,7 @@ canvas#g{display:block;background:#9ec9e8}#boot{position:fixed;inset:0;z-index:9
 <canvas id="g"></canvas>
 <svg id="xh" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3v8M15 19v8M3 15h8M19 15h8" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="1.6" fill="#ff4d3d"/></svg>
 <div class="p" id="hud"><b>Blazed City</b><br><span id="sc">Knockouts: 0</span><br>Weapon: <span id="wp">Fists</span><br>Cash: $<span id="cs">0</span><div id="hb"><i id="hf"></i></div><div style="width:150px;height:6px;background:#333;border-radius:3px;margin-top:3px"><i id="af" style="display:block;height:100%;width:0%;background:#3d9bff;border-radius:3px"></i></div><div id="jb" style="color:#ffd23f;font-size:13px;margin-top:4px"></div><div id="rd" style="font-size:12px"></div><div id="st"></div></div>
-<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
+<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Buses: T at a stop boards the bus that is stopped there ($2), T on board requests your stop, T inside a bus terminal buys a day pass. Trucks: U unhooks or hooks up a trailer. Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
 <div class="p" id="pr"></div><div class="p" id="tt" style="left:50%;top:22%;transform:translateX(-50%);color:#7dff9a;font-size:18px;display:none"></div><div class="p" id="shopm" style="left:50%;top:30%;transform:translateX(-50%);display:none;font-size:15px;line-height:1.7"></div><div id="pause" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,18,.94);z-index:9;gap:8px"><div style="font-size:15px"><b style="color:#ffb02e">Map</b> &nbsp; scroll to zoom, drag to pan, hover for street names. Yellow: courier, green: race, pink: bounty, white: shops and terminal, blue: cops and fishing. Press M or Esc to resume.</div><canvas id="bigmap" style="max-width:94vw;max-height:80vh;border-radius:8px;border:2px solid #fff3"></canvas></div><div id="msg"></div>
 <canvas id="mm" width="180" height="180"></canvas>
 <select id="sel" aria-label="Map"></select>
@@ -107,7 +107,7 @@ function genTown3(){const ox=6,w=66,h=58,vc=[6,12,18,24,30,37,44,65],ccl={12:'S'
   {exit:1,d:1,at:[22.5,24.5],hw:5.25,l1:1,w1:2.15,no:3,name:'Route 21 South',sign:['ROUTE 21 SOUTH','North Chelsea, South Chelsea','Harbor'],tail:[[27.5,25.4,8],[28.6,25.6,8],[29.8,25.72,8],[30.9,25.78,8],[31.8,25.86,8],[32.55,26.02,8],[33.08,26.25,8],[33.38,26.52,8],[33.53,26.75,8],[33.555,26.9,8]]},
   {exit:1,d:-1,at:[34,-2],to:[32,6],no:7},
   {exit:1,d:1,at:[34,10.5],hw:5.6,name:'Airport',no:9,tail:[[35.6,4.8,7.7],[37,3.7,7.2],[38.8,3.4,7],[40.8,3.35,6.9],[42.4,3.4,6.6],[43.6,3.55,6.3],[44.6,3.9,5.8],[45.3,4.45,4.2],[45.75,5.1,2.4],[45.95,5.7,0.8],[46,6.2,0]]},
-  {exit:0,d:1,at:[34,-7.6],hw:5.6,name:'Airport',tail:[[48,4.6,0],[48,3.9,.9],[47.85,3.1,2.2],[47.45,2.4,3.6],[46.8,1.95,4.8],[45.9,1.72,5.8],[44.4,1.65,6.6],[42.8,1.6,7],[41,1.35,7.3],[39.4,.9,7.6],[37.8,.2,7.8],[36.6,-.7,8],[35.6,-1.7,8],[35.15,-2.4,8]]}],ms:{race:{start:[18,6],cps:[[24,6],[24,11],[18,11],[18,6],[24,6],[24,11],[18,11],[18,6]],time:75,pay:350},bounty:{start:[21,12]}}}}
+  {exit:0,d:1,at:[34,-7.6],hw:5.6,name:'Airport',l1:1,tail:[[48,4.6,0],[48,3.9,.9],[47.85,3.1,2.2],[47.45,2.4,3.6],[46.8,1.95,4.8],[45.9,1.72,5.8],[44.4,1.65,6.6],[42.8,1.6,7],[41,1.35,7.3],[39.4,.9,7.6],[37.8,.2,7.8],[36.6,-.7,8],[35.6,-1.7,8],[35.15,-2.4,8]]}],ms:{race:{start:[18,6],cps:[[24,6],[24,11],[18,11],[18,6],[24,6],[24,11],[18,11],[18,6]],time:75,pay:350},bounty:{start:[21,12]}}}}
 MAPS.town=railify(addFerringwood(genTown3()));
 const V=THREE,T=20,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -158,7 +158,7 @@ function vehModel0(t,col){
  else{g.add(bx(.3,.4,1.6,mc,0,.8,0),bx(.45,.35,.7,mc,0,1.2,.35),bx(.4,.12,.8,mb,0,1.05,-.4),bx(.9,.1,.1,mb,0,1.5,.85),bx(.1,.8,.1,mb,0,.95,.9),bx(.5,.8,.35,M(pick([0x3a8f5a,0xc9a02d,0x444444])),0,1.6,-.3),bx(.38,.38,.38,M(0x222222),0,2.2,-.25),bx(.3,.2,.1,M(0xffee99),0,1.2,1.1));wheel(0,1,.4,.2);wheel(0,-1,.4,.2)}
  g.wh=wh;S.add(g);return g}
 function mkVeh(t,col){const p=VT[t];return{t,m:vehModel(t,t==='taxi'?0xf2c10f:t==='bus'?pick([0x2f6fd0,0xd0312d,0x2c9f5a]):col),p,r:p.r,v:0,y:0,vy:0,ai:false,hw:null,max:rnd(8,13),id:cid++,player:false,owned:false,cop:false}}
-const vtype=()=>pick(['sedan','sedan','hatch','wagon','coupe','sports','muscle','convertible','suv','jeep','minivan','pickup','van','boxtruck','truck','limo','bike','taxi','bus','super','muscle2','classic','hyper','muscle2','super']),vcol=()=>pick([0xd0312d,0x2f6fd0,0xe8b923,0x2c9f5a,0xdddddd,0x6a3fb5,0xf07f1c,0x1b1d22,0x8a9099,0x1f2f5a,0x6a1f2a,0x2a8a8a,0xd8c9a0,0x9acd32,0xe07fa8,0xa0703a,0xf4f4f0]);
+const vtype=()=>pick(['sedan','sedan','hatch','wagon','coupe','sports','muscle','convertible','suv','jeep','minivan','pickup','van','boxtruck','truck','limo','bike','taxi','bus','super','muscle2','classic','hyper','muscle2','super','semi','semi','bobtail']),vcol=()=>pick([0xd0312d,0x2f6fd0,0xe8b923,0x2c9f5a,0xdddddd,0x6a3fb5,0xf07f1c,0x1b1d22,0x8a9099,0x1f2f5a,0x6a1f2a,0x2a8a8a,0xd8c9a0,0x9acd32,0xe07fa8,0xa0703a,0xf4f4f0]);
 
 /* ---------- street objects (all solid) ---------- */
 function lamp(W,x,z,sx,sz){const g=new V.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-sx,-sz);
@@ -442,7 +442,7 @@ const HN={x:0,z:0};let paused=false,mapBase=null,mis=null,helis=[],booms=[],fish
 const oneTex=(()=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d');x.fillStyle='#2b2e32';x.fillRect(0,0,64,64);x.fillStyle='#ddd';x.fillRect(2,0,2,64);x.fillRect(60,0,2,64);x.fillRect(31,0,2,32);
  const t=new V.CanvasTexture(k);t.wrapS=t.wrapT=V.RepeatWrapping;t.anisotropy=4;return t})();
 const oneMat=M(0xffffff,{map:oneTex,side:V.DoubleSide}),medMat=M(0xa9a9a3,{side:V.DoubleSide}),plainMat=M(0x2b2e32,{side:V.DoubleSide});
-const inBld=(x,z,r)=>blds.some(b=>x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r);
+const inBld=(x,z,r)=>{const B=blds,n=B.length;if(n<24)return B.some(b=>x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r);if(!B._g||B._n!==n||B._f!==B[0]||B._l!==B[n-1]){const g=new Map();for(const b of B)for(let a=Math.floor(b.x0/40);a<=Math.floor(b.x1/40);a++)for(let c=Math.floor(b.z0/40);c<=Math.floor(b.z1/40);c++){const k=a*4096+c;let l=g.get(k);if(!l)g.set(k,l=[]);l.push(b)}B._g=g;B._n=n;B._f=B[0];B._l=B[n-1]}const a0=Math.floor((x-r)/40),a1=Math.floor((x+r)/40),c0=Math.floor((z-r)/40),c1=Math.floor((z+r)/40);for(let a=a0;a<=a1;a++)for(let c=c0;c<=c1;c++){const l=B._g.get(a*4096+c);if(l)for(const b of l)if(x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)return true}return false};
 function runs(c,pred,fn){let a=-1;for(let k=0;k<=c;k++){const g=k<c&&pred(k);if(g&&a<0)a=k;if(!g&&a>=0){if(k-a>=2)fn(a,k);a=-1}}}
 function hwBase(def){const pts=def.w||def.p.map(([c,r,y])=>new V.Vector3(cx(c),y,cz(r))),cv=new V.CatmullRomCurve3(pts,false,'centripetal'),len=cv.getLength(),n=Math.round(len/2),sp=len/n,P3=cv.getSpacedPoints(n),s=[];
  for(let k=0;k<=n;k++){const a=P3[Math.max(0,k-1)],b=P3[Math.min(n,k+1)];let tx=b.x-a.x,tz=b.z-a.z;const m=Math.hypot(tx,tz);s.push({x:P3[k].x,z:P3[k].z,y:P3[k].y,tx:tx/m,tz:tz/m})}
@@ -1179,7 +1179,7 @@ function mergedBoxes(list,mat){const pos=[],nor=[];for(const [w,h,d,x,y,z] of li
 const curbFace=M(0xc9c5bc);
 // one continuous curb along every road edge that meets a lot: outer face flush with the asphalt edge, covers the gap under raised lots
 function curbsAll(){const list=[],CW=.36,CH=.33;
- for(const [i,j] of L.roads)for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const c=ch(i+dx,j+dz);if(!c||isRoad(i+dx,j+dz)||c==='D'||c==='X'||c==='j'||(typeof jogTile==='function'&&jogTile(i,j))||(c==='Q'&&typeof lotAxis==='function'&&lotAxis(i+dx,j+dz)===(dx?'x':'z')))continue;
+ for(const [i,j] of L.roads)for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const c=ch(i+dx,j+dz);if(!c||isRoad(i+dx,j+dz)||c==='D'||c==='X'||c==='j'||c==='u'||(typeof jogTile==='function'&&jogTile(i,j))||(c==='Q'&&typeof lotAxis==='function'&&lotAxis(i+dx,j+dz)===(dx?'x':'z')))continue;
   const x=cx(i)+dx*(T/2+CW/2),z=cz(j)+dz*(T/2+CW/2);if(deckLow(x,z,.5)<1)continue;
   const ext=k=>{const a=isRoad(i+dx+k*dz,j+dz+k*dx)?0:CW;return a}; // extend into the corner when the next lot along also has a curb
   const l0=T+ext(1)+ext(-1),sh=(ext(1)-ext(-1))/2;
@@ -1247,7 +1247,7 @@ function hwMove(c,dt){let h=c.hw,H=h.H;const ds=h.dir*c.v*dt/H.sp,prev=h.s;h.s+=
  const q=hwPos(H,h.s),off=h.dir*Math.min(h.lane,H.hw-1.7);c.x=q.x-q.tz*off;c.z=q.z+q.tx*off;c.y=q.y;c.h=Math.atan2(h.dir*q.tx,h.dir*q.tz)}
 // keep totals steady: trim far-away surplus cars (never in sight of the player)
 let trimT=0;function trimTraffic(dt){trimT-=dt;if(trimT>0)return;trimT=2;const main=HW.find(H=>H.fw);if(!main)return;
- const far=c=>!c.player&&!c.owned&&!c.cop&&Math.hypot(c.x-P.x,c.z-P.z)>160;
+ const far=c=>!c.rt&&!c.player&&!c.owned&&!c.cop&&Math.hypot(c.x-P.x,c.z-P.z)>160;
  const mc=cars.filter(c=>c.hw&&c.hw.H===main),gc=cars.filter(c=>c.ai&&!c.hw&&!c.cop),capM=Math.max(30,L.hwc+8),capG=Math.round(L.cars*1.4)+10;
  for(const [list,cap] of[[mc,capM],[gc,capG]]){let over=list.length-cap;for(const c of list){if(over<=0)break;if(far(c)){c.dead=true;c.quiet=true;over--}}}}
 /* ---------- v11c: pedestrians walk a sidewalk network, cross only at crosswalks when traffic is clear ---------- */
@@ -1664,7 +1664,7 @@ function mapZoom(f,ax,ay){const cv=$('bigmap'),vw=cv.width,vh=cv.height;ax=ax===
  addEventListener('keydown',e=>{if(!paused)return;if(e.key==='+'||e.key==='=')mapZoom(1.25);else if(e.key==='-'||e.key==='_')mapZoom(1/1.25);else if(e.key==='0'){MV.z=1;MV.x=null;drawBig()}});
  addEventListener('resize',()=>{if(paused){MV.x=null;drawBig()}})})();
 /* ---------- v14a: signs, signals, names, parking, physics fixes ---------- */
-let ALLH=[];const GPOST=[];function deckOver(x,z,lo,hi){for(const G of ALLH)for(let k=0;k<G.n;k++){const q=G.s[k];if(q.y<lo||q.y>hi)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>G.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(G.wk?G.wk[k]:G.hw)+1)return true}return false}const mW=(x,t)=>{const m=x.measureText(t);return m&&m.width!==undefined?m.width:t.length*(parseFloat(String(x.font||'20px').split('px')[0].split(' ').pop())||20)*.55};
+let ALLH=[];const GPOST=[];function deckOver(x,z,lo,hi){for(const G of ALLH)for(let k=0;k<G.n;k++){const q=G.s[k];if(q.y<lo||q.y>hi)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>G.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(G.wk?G.wk[k]:G.hw)+1)return true}return false}const MWC=new Map();const mW=(x,t)=>{const k=x.font+'\u0001'+t;let v=MWC.get(k);if(v!==undefined)return v;const m=x.measureText(t);v=m&&m.width!==undefined?m.width:t.length*(parseFloat(String(x.font||'20px').split('px')[0].split(' ').pop())||20)*.55;MWC.set(k,v);return v};
 // is another deck passing through the space a pole of height h at (x,z,y) would occupy?
 function overDeck(x,z,y,self,m){for(const G of ALLH){if(G===self)continue;for(let k=0;k<G.n;k++){const q=G.s[k];if(q.y<y-1.6||q.y>y+10)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>G.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(G.wk?G.wk[k]:G.hw)+(m||1))return true}}return false}
 // ---- green guide signs ----
@@ -2257,7 +2257,7 @@ function beaker(q,x,y,s,col,ac){q.save();q.translate(x,y);q.scale(s/100,s/100);q
 const ADTEX=[];
 function drawAd(t){const {ad,c}=t,q=c.getContext('2d'),W2=c.width,H2=c.height;q.fillStyle=ad.bg;q.fillRect(0,0,W2,H2);q.fillStyle=ad.ac;q.fillRect(0,H2-H2*.06,W2,H2*.06);
  let x0=W2*.05;if(ad.logo){const s=H2*.72;if(logoImg&&logoImg.complete&&logoImg.naturalWidth){const r=logoImg.naturalWidth/logoImg.naturalHeight;q.drawImage(logoImg,x0,(H2-s)/2-H2*.02,s*r,s);x0+=s*r+W2*.03}else{beaker(q,x0,(H2-s)/2-H2*.02,s,ad.fg,ad.ac);x0+=s+W2*.03}}
- const fit=(txt,max,fs,font)=>{q.font=font.replace('#',fs);while(mW(q,txt)>max&&fs>10){fs-=2;q.font=font.replace('#',fs)}return fs};const tw=W2-x0-W2*.04,cxT=ad.logo?x0:x0+tw/2;q.textAlign=ad.logo?'left':'center';q.textBaseline='alphabetic';q.fillStyle=ad.fg;
+ const fit=(txt,max,fs,font)=>{q.font=font.replace('#',fs);const w0=mW(q,txt);if(w0>max&&fs>10){fs=Math.max(10,Math.floor(fs*max/w0/2)*2+2);q.font=font.replace('#',fs);while(mW(q,txt)>max&&fs>10){fs-=2;q.font=font.replace('#',fs)}}return fs};const tw=W2-x0-W2*.04,cxT=ad.logo?x0:x0+tw/2;q.textAlign=ad.logo?'left':'center';q.textBaseline='alphabetic';q.fillStyle=ad.fg;
  const big=H2*(ad.line?.3:.38);fit(ad.name,tw,big,'bold #px system-ui,sans-serif');q.fillText(ad.name,cxT,H2*(ad.line?.42:.52));
  if(ad.line){q.fillStyle=ad.fg;fit(ad.line,tw,H2*.15,'italic #px Georgia,serif');q.fillText(ad.line,cxT,H2*.64)}
  if(ad.url){q.fillStyle=ad.ac;fit(ad.url,tw,H2*.12,'bold #px system-ui,sans-serif');q.fillText(ad.url,cxT,H2*.84)}
@@ -2292,7 +2292,7 @@ function urbanAds(){let roof=0,dig=0,wall=0;
   else if(b.h<16&&b.h>=6&&h<40){const w=Math.min(span,12),hh=w/2.6,g=new V.Group();g.position.set((b.x0+b.x1)/2+dx*(Math.abs(b.x1-b.x0)/2-2),b.h,(b.z0+b.z1)/2+dz*(Math.abs(b.z1-b.z0)/2-2));g.rotation.y=a;
    for(const s of[-1,1])g.add(bx(.25,2.2+hh,.25,dark,s*w*.4,(2.2+hh)/2,-.4),bx(.2,2.4,1.6,dark,s*w*.4,1.2,-1.1));g.add(bx(w+.3,.2,.8,dark,0,2,-.1));const p=new V.Mesh(new V.PlaneGeometry(w,hh),adTex(nextAd(),2.6));p.position.set(0,2.2+hh/2,0);g.add(p);
    const bk=new V.Mesh(new V.PlaneGeometry(w,hh),M(0x555a5e));bk.rotation.y=Math.PI;bk.position.set(0,2.2+hh/2,-.05);g.add(bk);W.add(g);roof++}
-  else if(c!=='B'&&h>=70&&h<84&&b.h>=5){const w=1.15,hh=2.3,lat=span/2-.85,lx=-dz*lat,lz=dx*lat;if(span<9)continue;const fb=bx(w+.3,hh+.3,.12,M(0x2a2a2a),px+lx+dx*.06,.25+1.2+hh/2,pz+lz+dz*.06);fb.rotation.y=a;W.add(fb);const p=new V.Mesh(new V.PlaneGeometry(w,hh),adTex(nextAd(),.5));p.position.set(px+lx+dx*.13,.25+1.2+hh/2,pz+lz+dz*.13);p.rotation.y=a;W.add(p);wall++}}
+  else if(c!=='B'&&h>=70&&h<84&&b.h>=5){const w=1.15,hh=2.3,lat=span/2-.85,lx=-dz*lat,lz=dx*lat;if(span<9)continue;const fb=bx(w+.3,hh+.3,.14,M(0x2a2a2a),px+lx+dx*.55,.25+1.2+hh/2,pz+lz+dz*.55);fb.rotation.y=a;W.add(fb);const p=new V.Mesh(new V.PlaneGeometry(w,hh),adTex(nextAd(),.5));p.position.set(px+lx+dx*.63,.25+1.2+hh/2,pz+lz+dz*.63);p.rotation.y=a;W.add(p);const pb=p.clone();pb.position.set(px+lx+dx*.47,.25+1.2+hh/2,pz+lz+dz*.47);pb.rotation.y=a+Math.PI;W.add(pb);W.add(cyl(.07,.07,1.25,M(0x2a2a2a),px+lx+dx*.55,.25+.62,pz+lz+dz*.55,8),cyl(.32,.36,.08,M(0x2a2a2a),px+lx+dx*.55,.29,pz+lz+dz*.55,10));col(px+lx+dx*.55,pz+lz+dz*.55,.5,3.6);wall++}}
  return{roof,dig,wall}}
 function digiStep(dt){digiT+=dt;if(digiT<6||!DIGI.length)return;digiT=0;const r=Math.floor(performance.now()/6000);for(const d of DIGI){const ad=ADS[(r+d.k)%ADS.length];d.m.material.map=adTex(ad,1.6).map;d.m.material.needsUpdate=true}}
 // ---- The Hermeticum Museum (west of West Ring Rd, north of Grand Blvd) ----
@@ -2347,7 +2347,7 @@ function drawLogo(q,kind,x,y,h){if(kind==='rainbow'&&imgOk('rainbow')){const im=
  if(imgOk('mask')){const im=BLZI.mask,w=h*im.naturalWidth/im.naturalHeight,c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const t=c.getContext('2d');t.drawImage(im,0,0,c.width,c.height);t.globalCompositeOperation='source-in';t.fillStyle=BLZ_COL[kind]||kind;t.fillRect(0,0,c.width,c.height);q.drawImage(c,x,y);return w}
  beaker(q,x,y,h,BLZ_COL[kind]||'#2f3138',kind==='rainbow'?'#7a4fb5':'#ff7a1a');return h}
 function drawAd(t){const {ad,c}=t,q=c.getContext('2d'),W2=c.width,H2=c.height;q.fillStyle=ad.bg;q.fillRect(0,0,W2,H2);
- const fit=(txt,max,fs,font)=>{q.font=font.replace('#',fs);while(mW(q,txt)>max&&fs>10){fs-=2;q.font=font.replace('#',fs)}return fs};
+ const fit=(txt,max,fs,font)=>{q.font=font.replace('#',fs);const w0=mW(q,txt);if(w0>max&&fs>10){fs=Math.max(10,Math.floor(fs*max/w0/2)*2+2);q.font=font.replace('#',fs);while(mW(q,txt)>max&&fs>10){fs-=2;q.font=font.replace('#',fs)}}return fs};
  if(ad.img){if(imgOk(ad.img)){const im=BLZI[ad.img],s=Math.max(W2/im.naturalWidth,H2/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;q.drawImage(im,(W2-iw)/2,(H2-ih)/2,iw,ih)}
   const tall=H2>W2,bh=H2*(tall?.26:.34);q.fillStyle='rgba(8,10,20,.62)';q.fillRect(0,H2-bh,W2,bh);let x0=W2*.04;const lh=bh*.7;if(ad.logo)x0+=drawLogo(q,ad.logo,x0,H2-bh+(bh-lh)/2,lh)+W2*.03;else if(!tall)x0+=drawLogo(q,'gray',x0,H2-bh+(bh-lh)/2,lh)+W2*.03;
   const tw=W2-x0-W2*.04;q.textAlign='left';q.fillStyle=ad.fg;fit(ad.name,tw,bh*.34,'bold #px system-ui,sans-serif');q.fillText(ad.name,x0,H2-bh+bh*.4);
@@ -2483,7 +2483,7 @@ let cr9T=0;function cr9Feed(dt){cr9T-=dt;if(cr9T>0)return;cr9T=2.5;trafficMix(tr
  const on=c=>c.n&&((c.n[1]===39&&c.n[0]>33&&c.n[0]<46)||L.cr9.ch.has(c.n[0]+','+c.n[1]));let n=0;for(const c of cars)if(!c.hw&&on(c))n++;if(n>=9)return;
  // borrow a far-away grid car and drop it at a County Rd 9 tile the player can't see
  const tiles=[];for(let i=35;i<=45;i++)tiles.push([i,39]);const free=tiles.filter(([i,j])=>Math.hypot(cx(i)-P.x,cz(j)-P.z)>140);if(!free.length)return;
- const c=cars.find(c=>!c.hw&&!c.player&&!c.owned&&!c.cop&&c.ai&&!c.left&&!on(c)&&Math.hypot(c.x-P.x,c.z-P.z)>180);if(!c)return;
+ const c=cars.find(c=>!c.rt&&!c.hw&&!c.player&&!c.owned&&!c.cop&&c.ai&&!c.left&&!on(c)&&Math.hypot(c.x-P.x,c.z-P.z)>180);if(!c)return;
  const [i,j]=pick(free),d=pick([[1,0],[-1,0]]);c.t=[i,j];c.d=d;c.n=[i+d[0],j];c.x=cx(i)-d[1]*4;c.z=cz(j)+d[0]*4;c.h=Math.atan2(d[0],d[1]);c.v=c.max*.8;plan(c);setWP(c)}
 load=(o=>function(n){o(n);trafficMix()})(load);
 update=(o=>function(dt){o(dt);cr9Feed(dt)})(update);
@@ -2831,15 +2831,15 @@ function mergeStatic(){if(typeof window!=="undefined"&&window.NOMERGE)return;con
   const k=[m.color.getHex(),m.emissive.getHex(),m.transparent,m.opacity,m.side,m.alphaTest,m.depthWrite].join('|');if(!canon.has(k))canon.set(k,m);return canon.get(k)};
  const NM=new V.Matrix3(),TV=new V.Vector3();
  // copy one draw range straight into the bin, transformed to world space (no temporary geometry)
- const put=(mm2,g,s,c,o,cxk)=>{let mat=mm2,uvx=null,vc=null;if(mm2&&mm2.vc){mat=mm2.vc;vc=mm2.col}else if(mm2&&mm2.mat){mat=mm2.mat;uvx=mm2}const key=mat.uuid+'|'+cxk;let b=bins.get(key);if(!b)bins.set(key,b={mat,p:[],n:[],u:[],c:vc?[]:null,cnt:0,sh:false});
+ const put=(mm2,g,s,c,o,cxk)=>{let mat=mm2,uvx=null,vc=null;if(mm2&&mm2.vc){mat=mm2.vc;vc=mm2.col}else if(mm2&&mm2.mat){mat=mm2.mat;uvx=mm2}const key=mat.uuid+'|'+cxk;let b=bins.get(key);if(!b)bins.set(key,b={mat,p:[],n:[],u:[],c:(vc||mat.vertexColors)?[]:null,cnt:0,sh:false});
   const e=o.matrixWorld.elements,ne=NM.getNormalMatrix(o.matrixWorld).elements,P3=g.attributes.position.array,N3=g.attributes.normal?g.attributes.normal.array:null,U2=g.attributes.uv?g.attributes.uv.array:null,I=g.index?g.index.array:null;
   const pa=new Float32Array(c*3),na=new Float32Array(c*3),ua=new Float32Array(c*2);
   for(let q=0;q<c;q++){const v=I?I[s+q]:s+q,x=P3[v*3],y=P3[v*3+1],z=P3[v*3+2];pa[q*3]=e[0]*x+e[4]*y+e[8]*z+e[12];pa[q*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];pa[q*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
    if(N3){const a=N3[v*3],bb=N3[v*3+1],cc=N3[v*3+2];let nx=ne[0]*a+ne[3]*bb+ne[6]*cc,ny=ne[1]*a+ne[4]*bb+ne[7]*cc,nz=ne[2]*a+ne[5]*bb+ne[8]*cc;const l=Math.hypot(nx,ny,nz)||1;na[q*3]=nx/l;na[q*3+1]=ny/l;na[q*3+2]=nz/l}
    if(U2){let u=U2[v*2],w=U2[v*2+1];if(uvx){u=u*uvx.rx+uvx.ox;w=w*uvx.ry+uvx.oy}ua[q*2]=u;ua[q*2+1]=w}}
   if(!N3){for(let q=0;q<c;q+=3){const ax=pa[q*3],ay=pa[q*3+1],az=pa[q*3+2],ux=pa[q*3+3]-ax,uy=pa[q*3+4]-ay,uz=pa[q*3+5]-az,vx=pa[q*3+6]-ax,vy=pa[q*3+7]-ay,vz=pa[q*3+8]-az;let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;for(let r=0;r<3;r++){na[(q+r)*3]=nx/l;na[(q+r)*3+1]=ny/l;na[(q+r)*3+2]=nz/l}}}
-  b.p.push(pa);b.n.push(na);b.u.push(ua);if(b.c){const ca=new Float32Array(c*3);for(let i=0;i<c;i++){ca[i*3]=vc.r;ca[i*3+1]=vc.g;ca[i*3+2]=vc.b}b.c.push(ca)}b.cnt+=c;b.sh=b.sh||o.castShadow};
- const visit=o=>{if(o.userData.anim||!o.visible)return;for(const c of o.children.slice())visit(c);
+  b.p.push(pa);b.n.push(na);b.u.push(ua);if(b.c){const ca=new Float32Array(c*3),C3=!vc&&g.attributes.color?g.attributes.color:null;for(let i=0;i<c;i++){if(C3){const v=I?I[s+i]:s+i;ca[i*3]=C3.getX(v);ca[i*3+1]=C3.getY(v);ca[i*3+2]=C3.getZ(v)}else if(vc){ca[i*3]=vc.r;ca[i*3+1]=vc.g;ca[i*3+2]=vc.b}else{ca[i*3]=ca[i*3+1]=ca[i*3+2]=1}}b.c.push(ca)}b.cnt+=c;b.sh=b.sh||o.castShadow};
+ const visit=o=>{if(o.userData.anim||o.userData.merged||!o.visible)return;for(const c of o.children.slice())visit(c);
   if(!o.isMesh||o.isInstancedMesh)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;const mats=Array.isArray(o.material)?o.material:[o.material];if(mats.some(m=>keep.has(m)))return;
   if(!g.boundingSphere)g.computeBoundingSphere();TV.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);const ck=Math.floor(TV.x/CH)+','+Math.floor(TV.z/CH),total=g.index?g.index.count:g.attributes.position.count;
   if(Array.isArray(o.material)){const grs=g.groups.length?g.groups:[{start:0,count:total,materialIndex:0}];for(const gr of grs)put(canonMat(o.material[gr.materialIndex]),g,gr.start,Math.min(gr.count,total-gr.start),o,ck)}
@@ -2968,6 +2968,270 @@ function parking(x,z){const i=Math.round(x/T+L.w/2-.5),j=Math.round(z/T+L.h/2-.5
 // billboards: push ad faces clear of their frames and give them a depth bias so they stop shimmering at range
 adTex=(o=>function(ad,aspect){const m=o(ad,aspect);if(!m.polygonOffset){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-8}return m})(adTex);
 bigBoard=(o=>function(x,z,ad,w,h,face,base){const n0=W.children.length;const r=o(x,z,ad,w,h,face,base);const g=W.children[n0];if(g&&g.isGroup)for(const m of g.children)if(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.material&&m.material.map)m.position.z=.12;return r})(bigBoard);
+/* ---------- v21a: Blazed Transit - bus terminals, routes, timetable, stops, riders, headsigns, fares ---------- */
+// five terminals ('u' blocks): the airport one already exists; four more go in by the rail stations and village centres
+{const m=MAPS.town,set=(i,j,c)=>{const r=m.rows[j].split('');r[i]=c;m.rows[j]=r.join('')},put=(i0,i1,j0,j1)=>{for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)set(i,j,'u')};
+ put(71,73,14,15);put(59,62,51,52);put(34,36,5,7);put(30,32,50,52)}
+const BT_DEF=[{c:[96,19],name:'Airport',short:'AIRPORT',size:2},{c:[72,14.5],name:'Blazed City Central',short:'BLAZED CITY',size:3},{c:[60.5,51.5],name:'Magnolia',short:'MAGNOLIA',size:2},
+ {c:[35,6],name:'North Ferringwood',short:'N FERRINGWOOD',size:1},{c:[31,51],name:'South Ferringwood',short:'S FERRINGWOOD',size:1}];
+const ROUTES=[{n:1,a:0,b:1,col:'#d0312d'},{n:2,a:1,b:2,col:'#2f6fd0'},{n:3,a:2,b:4,col:'#2c9f5a'},{n:4,a:4,b:3,col:'#e8a21b'},{n:5,a:3,b:1,col:'#8a4fd0'},{n:6,a:0,b:2,col:'#1aa6b7'}];
+const BUS_HEAD=240,BUS_FARE=2,PASS_COST=10,PASS_TIME=1200;
+let BT=[],BSTOPS=[],RB=[],RIDEB=null,PASS_UNTIL=0;
+/* ---- headsign: amber LED board above the windshield, and one on the curb side ---- */
+function hsDraw(h,text){if(h.text===text)return;h.text=text;const q=h.c.getContext('2d');q.fillStyle='#0b0b0b';q.fillRect(0,0,512,72);q.fillStyle='#ffb21a';q.textAlign='center';q.textBaseline='middle';
+ let fs=44;q.font='bold '+fs+'px monospace';while(typeof mW==='function'?mW(q,text)>490&&fs>18:false){fs-=2;q.font='bold '+fs+'px monospace'}q.fillText(text,256,38);h.tx.needsUpdate=true}
+vehModel=(o=>function(t,col){const g=o(t,col);if(t!=='bus')return g;const c=document.createElement('canvas');c.width=512;c.height=72;const tx=new V.CanvasTexture(c),mat=new V.MeshBasicMaterial({map:tx});
+ const f=new V.Mesh(new V.PlaneGeometry(2.3,.34),mat);f.position.set(0,2.98,4.80);const s=new V.Mesh(new V.PlaneGeometry(2.4,.34),mat);s.position.set(1.45,2.98,2.6);s.rotation.y=Math.PI/2;
+ g.add(f,s,bx(2.5,.46,.06,M(0x151515),0,2.98,4.735));g.userData.hs={c,tx,text:''};hsDraw(g.userData.hs,'NOT IN SERVICE');return g})(vehModel);
+/* ---- terminals ---- */
+function btOf(x,z){let b=null,bd=1e9;BT_DEF.forEach((d,k)=>{const e=Math.hypot(cx(d.c[0])-x,cz(d.c[1])-z);if(e<bd){bd=e;b=k}});return b}
+function busTerminal(i,j){const b=blockOf(i,j,'u'),B=blockBox(b),x=B.cx,z=B.cz,f=frontDir(b),a=Math.atan2(f[0],f[1]),id=btOf(x,z),D2=BT_DEF[id];
+ const hx=(f[0]?B.D:B.W)/2,hz=(f[0]?B.W:B.D)/2,g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;
+ W.add(flat(B.W,B.D,padM(0x34373b),x,z,.21));
+ // nose-out bus bays facing the street, a covered boarding island behind them
+ const bays=[],nb2=Math.max(2,Math.min(6,Math.floor((hx*2-6)/4.6))),bz=hz-6.8,iz=bz-6.6,iw=nb2*4.6+2;
+ g.add(bx(iw,.3,2.6,conc,0,.15,iz),bx(iw,.12,.22,M(0xf2c61b),0,.31,iz+1.2),bx(iw,.25,3.6,M(0x2a5a8a),0,4.3,iz));for(let k=0;k<=nb2;k++)g.add(cyl(.14,.14,4.1,dark,-iw/2+.8+k*((iw-1.6)/nb2),2.2,iz-.9,8));
+ for(let k=0;k<nb2;k++){const px=-(nb2-1)*2.3+k*4.6;bays.push(loc(x,z,a,px,bz).concat([a]));g.add(flat(.15,10,wht,px+2.3,bz,.06+.21-.25),flat(.15,10,wht,px-2.3,bz,.06+.21-.25));
+  const s=woodSign('BAY '+(k+1),1.4,.55,'#12355e','#fff');s.position.set(px,3.75,iz+1.82);g.add(s);if(k%2===0)g.add(bx(2.2,.1,.5,M(0x7a5230),px,.75,iz-.5))}
+ // ticket hall at the back
+ const hw=Math.min(26,hx*2-6),hd=Math.max(6,Math.min(12,iz-1.5-(-hz+1.5)-3)),hzc=-hz+hd/2+1.5,hxc=-hx+hw/2+2;
+ g.add(bx(hw,6,hd,M(0xd9d4c8),hxc,3,hzc),bx(hw+.6,.5,hd+.6,M(0x2a5a8a),hxc,6.25,hzc),bx(hw-4,3.4,.1,M(0x9ec5e8,{transparent:true,opacity:.6}),hxc,2.2,hzc+hd/2+.06),bx(3,3.2,.12,M(0x333333),hxc,1.6,hzc+hd/2+.1));
+ const sg=woodSign('BLAZED TRANSIT|'+D2.name.toUpperCase()+' TERMINAL',Math.min(hw-2,14),1.6,'#12355e','#ffffff');sg.position.set(hxc,5,hzc+hd/2+.12);g.add(sg);
+ solid(g,hxc,hzc,hw,hd,6.5,a,x,z);
+ // bus parking lot beside the hall, sized to the terminal
+ const lotN=[0,3,5,8][D2.size],lx0=hxc+hw/2+3;for(let k=0;k<lotN;k++){const px=Math.min(hx-2,lx0+3.2*(k%4)+1.6),pz=-hz+6+Math.floor(k/4)*11;if(px>hx-1.5)break;
+  const m=vehModel('bus',pick([0x2f6fd0,0xd0312d,0x2c9f5a,0xe8b923]));m.position.set(px,0,pz);g.add(m);const [wx,wz]=loc(x,z,a,px,pz);col(wx,wz,1.6,3.2);col(...loc(x,z,a,px,pz+3.5),1.6,3.2);col(...loc(x,z,a,px,pz-3.5),1.6,3.2);
+  for(const s of[-1,1])g.add(flat(.15,10,wht,px+s*1.6,pz,.06-.25+.21))}
+ // departure board under the canopy
+ const bc=document.createElement('canvas');bc.width=768;bc.height=384;const btx=new V.CanvasTexture(bc),bg=new V.Group();bg.userData.anim=true;const [bxw,bzw]=loc(x,z,a,Math.min(hx-2.5,iw/2+2),iz);bg.position.set(bxw,.25,bzw);bg.rotation.y=a;
+ bg.add(cyl(.1,.1,2.4,dark,0,1.2,0,6),bx(3.4,1.8,.16,M(0x111111),0,3.1,0));const bp=new V.Mesh(new V.PlaneGeometry(3.2,1.6),new V.MeshBasicMaterial({map:btx}));bp.position.set(0,3.1,.09);bg.add(bp);const bp2=bp.clone();bp2.position.z=-.09;bp2.rotation.y=Math.PI;bg.add(bp2);W.add(bg);
+ W.add(g);
+ // the road tile buses enter from: the frontage tile nearest the middle of the block
+ let ent=null,ed=1e9;for(let jj=b.j0;jj<=b.j1;jj++)for(let ii=b.i0;ii<=b.i1;ii++){const ri=ii+f[0],rj=jj+f[1];if(!isRoad(ri,rj)||ch(ri,rj)==='u')continue;const d=Math.hypot(cx(ii)-x,cz(jj)-z);if(d<ed){ed=d;ent=[ri,rj]}}
+ const hall=loc(x,z,a,hxc,hzc+hd/2+2.5);BT[id]={id,name:D2.name,short:D2.short,x,z,a,f,bays,busy:bays.map(()=>null),ent,hall:{x:hall[0],z:hall[1]},board:{c:bc,tx:btx}}}
+/* ---- route finding over the street grid (respects one-ways) ---- */
+function busPath(s,gT){if(!s||!gT)return null;const K=(i,j,d)=>(j*L.w+i)*4+d,D=[[1,0],[-1,0],[0,1],[0,-1]],dist=new Map(),prev=new Map(),open=[];
+ for(let d=0;d<4;d++){const ni=s[0]+D[d][0],nj=s[1]+D[d][1];if(!isRoad(ni,nj)||!mv(s[0],s[1]).some(q=>q[0]===D[d][0]&&q[1]===D[d][1]))continue;const k=K(ni,nj,d);dist.set(k,1);prev.set(k,-1);open.push([1,ni,nj,d])}
+ while(open.length){let bi=0;for(let n=1;n<open.length;n++)if(open[n][0]<open[bi][0])bi=n;const [g,i,j,d]=open.splice(bi,1)[0],k0=K(i,j,d);if(g>dist.get(k0))continue;
+  if(i===gT[0]&&j===gT[1]){const out=[[i,j]];let k=k0;while(prev.get(k)!==-1){k=prev.get(k);const q=Math.floor(k/4);out.push([q%L.w,Math.floor(q/L.w)])}out.push(s);return out.reverse()}
+  for(const m2 of mv(i,j)){const dd=D.findIndex(q=>q[0]===m2[0]&&q[1]===m2[1]);if(dd===(d^1))continue;const ni=i+m2[0],nj=j+m2[1];if(ch(ni,nj)==='u')continue;
+   const c=ch(ni,nj);let w=c==='A'?.75:1;if(isInt(ni,nj))w+=.35;if(dd!==d)w+=.6;if(typeof railXT==='function'&&railXT(ni,nj))w+=1.5;
+   const nk=K(ni,nj,dd),ng=g+w;if(ng<(dist.get(nk)??1e9)){dist.set(nk,ng);prev.set(nk,k0);open.push([ng,ni,nj,dd])}}}return null}
+/* ---- stops: straight tiles with a sidewalk on the right, every few blocks ---- */
+function stopName(i,j,d){const ax=d[0]?'r':'c',road=stName(ax,i,j)||placeName(i,j)||'Street';let cross='';for(let s=1;s<6&&!cross;s++)for(const sg of[1,-1]){const a=i+d[0]*s*sg,b=j+d[1]*s*sg;if(isInt(a,b)){const n=stName(ax==='r'?'c':'r',a,b);if(n&&n!==road){cross=n;break}}}return cross?road+' & '+cross:road}
+function placeStops(path){const out=[];let last=-99;for(let k=3;k<path.length-3;k++){const [i,j]=path[k],[pi,pj]=path[k-1],[ni,nj]=path[k+1],d=[ni-i,nj-j];if(d[0]!==i-pi||d[1]!==j-pj)continue;if(k-last<5)continue;
+  if(nb(i,j).length!==2||isInt(pi,pj)&&isInt(ni,nj))continue;if(typeof jogTile==='function'&&jogTile(i,j))continue;if(typeof railXT==='function'&&(railXT(i,j)||railXT(pi,pj)||railXT(ni,nj)))continue;if(L.riv&&L.riv.has(i+','+j))continue;
+  const r=[-d[1],d[0]],rc=ch(i+r[0],j+r[1]);if(!rc||isRoad(i+r[0],j+r[1])||'DrXyu'.includes(rc))continue;if(deckLow(cx(i),cz(j),2)<9)continue;
+  if(PN.length){const qx=cx(i)+r[0]*10.5,qz=cz(j)+r[1]*10.5,nk=nearestNode(qx,qz);if(nk<0||Math.hypot(PN[nk].x-qx,PN[nk].z-qz)>4.5)continue}
+  let st=BSTOPS.find(s=>s.i===i&&s.j===j&&s.r[0]===r[0]&&s.r[1]===r[1]);if(!st){st={i,j,r,d,name:stopName(i,j,d),x:cx(i)+r[0]*12.2,z:cz(j)+r[1]*12.2,bx:cx(i)+r[0]*4,bz:cz(j)+r[1]*4,routes:new Set(),wait:[],dense:dense(i,j)?2:i<(L.xo||0)?0:1};BSTOPS.push(st)}
+  out.push({k,st});last=k}return out}
+function stopShelter(st){const g=new V.Group();g.position.set(st.x,.27,st.z);g.rotation.y=Math.atan2(-st.r[0],-st.r[1]);
+ g.add(bx(3.6,.15,1.7,M(0x2a5a8a),0,2.75,-.2),bx(.12,2.7,.12,dark,-1.7,1.35,-.9),bx(.12,2.7,.12,dark,1.7,1.35,-.9),bx(.12,2.7,.12,dark,-1.7,1.35,.5),bx(3.4,2.1,.06,M(0x9ec5e8,{transparent:true,opacity:.45}),0,1.5,-.95),bx(2.6,.12,.55,M(0x7a5230),0,.6,-.6));
+ // route flag on its own pole at the curb
+ const nums=[...st.routes].sort((a,b)=>a-b).join(' \u00b7 ');const s=woodSign('BUS|'+nums,1.1,1.1,'#12355e','#ffffff');s.position.set(2.6,3.1,1.1);g.add(cyl(.05,.05,3.4,dark,2.6,1.7,1.1,6),s);
+ const nm=woodSign(st.name.slice(0,26),3.2,.45,'#0e2a4a','#ffffff');nm.position.set(0,3.05,.65);g.add(nm);W.add(g);col(st.x,st.z,1.2,3)}
+/* ---- route buses ---- */
+function routeTrips(){for(const r of ROUTES){const A=BT[r.a],B=BT[r.b];r.ok=false;if(!A||!B||!A.ent||!B.ent)continue;r.ab=busPath(A.ent,B.ent);r.ba=busPath(B.ent,A.ent);if(!r.ab||!r.ba)continue;
+  r.sab=placeStops(r.ab);r.sba=placeStops(r.ba);for(const s of r.sab.concat(r.sba))s.st.routes.add(r.n);r.ok=true;
+  const rt=(r.ab.length+r.ba.length)*T/8.5+(r.sab.length+r.sba.length)*9+60;r.need=Math.max(2,Math.min(4,Math.ceil(rt/BUS_HEAD)))}}
+function bayFree(t){const k=t.busy.findIndex(b=>!b);return k<0?0:k}
+function busHeadText(c){const R=c.rt;if(!R||!BT[R.to])return 'NOT IN SERVICE';const r=ROUTES[R.ri],to=BT[R.dir?r.a:r.b];return r.n+' - '+to.short}
+function setTrip(c,dir){const R=c.rt,r=ROUTES[R.ri];R.dir=dir;R.path=dir?r.ba:r.ab;R.stops=dir?r.sba:r.sab;R.si=0;R.k=1;R.from=dir?r.b:r.a;R.to=dir?r.a:r.b}
+function parkAt(c,t){const k=bayFree(t);t.busy[k]=c;const b=t.bays[k];c.rt.bay={t:t.id,k};c.rt.park={x0:c.x,z0:c.z,h0:c.h,x1:b[0],z1:b[1],h1:b[2],u:0};c.ai=false;c.v=0}
+function nextSlot(R,t){const r=ROUTES[R.ri],off=(r.n*37+(t===r.a?0:BUS_HEAD/2))%BUS_HEAD;let w=((off-SIMT)%BUS_HEAD+BUS_HEAD)%BUS_HEAD;if(w<25)w+=BUS_HEAD;return SIMT+w}
+function mkRouteBus(ri,dir,reuse){const r=ROUTES[ri];let c=reuse;if(!c){c=mkVeh('bus',pick([0x2f6fd0,0xd0312d,0x2c9f5a]));cars.push(c)}c.rt={ri,dir,on:false,pax:rnd(2,9)|0};c.max=10.5;c.ai=false;c.hw=null;
+ setTrip(c,dir);const t=BT[c.rt.from],k=bayFree(t);t.busy[k]=c;const b=t.bays[k];c.x=b[0];c.z=b[1];c.h=b[2];c.y=0;c.v=0;c.rt.bay={t:t.id,k};c.rt.dep=nextSlot(c.rt,c.rt.from)+(reuse?0:0);c.t=null;c.n=null;return c}
+function departBus(c){const R=c.rt,t=BT[R.from];if(R.bay)t.busy[R.bay.k]=null;R.bay=null;const P0=R.path[0],P1=R.path[1],d=[P1[0]-P0[0],P1[1]-P0[1]];
+ R.park={x0:c.x,z0:c.z,h0:c.h,x1:cx(P0[0])-d[1]*4,z1:cz(P0[1])+d[0]*4,h1:Math.atan2(d[0],d[1]),u:0,out:true}}
+function startDriving(c){const R=c.rt,P0=R.path[0],P1=R.path[1],d=[P1[0]-P0[0],P1[1]-P0[1]];c.t=[P0[0],P0[1]];c.d=d;c.n=[P1[0],P1[1]];R.k=1;R.on=true;c.ai=true;c.x=cx(P0[0])-d[1]*4;c.z=cz(P0[1])+d[0]*4;c.h=Math.atan2(d[0],d[1]);c.v=3;plan(c);setWP(c)}
+plan=(o=>function(c){const R=c.rt;if(!R||!R.on||c.player)return o(c);const P2=R.path;let k=R.k;while(k<P2.length&&!(P2[k][0]===c.n[0]&&P2[k][1]===c.n[1]))k++;
+ if(k>=P2.length){k=P2.findIndex(p=>p[0]===c.n[0]&&p[1]===c.n[1]);if(k<0)return o(c)}R.k=k;if(k+1<P2.length)c.dn=[P2[k+1][0]-P2[k][0],P2[k+1][1]-P2[k][1]];else o(c)})(plan);
+// bus logic each frame: pull in/out of bays, dwell at stops, end-of-line layover
+function busFrame(c,dt){const R=c.rt;if(!R||c.player||c.dead||!BT[R.from]||!BT[R.to])return;const hs=c.m&&c.m.userData.hs;
+ if(R.park){const p=R.park;p.u=Math.min(1,p.u+dt/4);const e=p.u*p.u*(3-2*p.u);c.x=p.x0+(p.x1-p.x0)*e;c.z=p.z0+(p.z1-p.z0)*e;c.h=p.h0+adiff(p.h0,p.h1)*e;c.v=0;c.ai=false;
+  if(p.u>=1){R.park=null;if(p.out)startDriving(c)}if(hs)hsDraw(hs,busHeadText(c));return}
+ if(!R.on){if(hs)hsDraw(hs,busHeadText(c));if(SIMT>=R.dep){busBoardAt(c,null);departBus(c)}return}
+ if(hs)hsDraw(hs,busHeadText(c));
+ // end of the line: pull into a bay, everyone off, then turn around on the timetable
+ const last=R.path[R.path.length-1];if(c.t&&c.t[0]===last[0]&&c.t[1]===last[1]&&Math.hypot(c.x-cx(last[0]),c.z-cz(last[1]))<9){R.on=false;const t=BT[R.to];busAlight(c,null,true);setTrip(c,R.dir^1);parkAt(c,t);R.dep=nextSlot(R,R.from);return}}
+// hold a bus at its stop: called from the grid step
+function busDwell(c,dt){const R=c.rt;if(!R||!R.on||c.player)return false;if(R.dw>0){R.dw-=dt;c.v=0;if(R.dw<=0){R.si++;R.dwDone=true}return true}
+ const s=R.stops[R.si];if(!s)return false;const ki=R.k-1;if(ki>s.k){R.si++;return false}if(ki!==s.k)return false;
+ const dx=s.st.bx-c.x,dz=s.st.bz-c.z,along=dx*Math.sin(c.h)+dz*Math.cos(c.h);if(along>2.2){c.v=Math.min(c.v,Math.max(1.2,along*1.1));return false}
+ c.v=0;const n=busAlight(c,s.st,false)+busBoardAt(c,s.st);R.dw=Math.max(5,3+n*1.1);return true}
+gridStep=(o=>function(c,dt){if(c.rt&&busDwell(c,dt))return;o(c,dt)})(gridStep);
+/* ---- riders: people waiting at stops board; people get off where it's busy ---- */
+function busBoardAt(c,st){if(!st)return 0;let n=0;if(st.waitN){n+=st.waitN;st.waitN=0}for(const w of st.wait){if(w.go)continue;w.go={c,u:0};n++}c.rt.pax=Math.min(40,c.rt.pax+n);return n}
+function busAlight(c,st,all){const R=c.rt;let n=all?R.pax:Math.min(R.pax,st?(st.dense===2?rnd(2,5):st.dense===1?rnd(0,3):rnd(0,1.6))|0:0);R.pax-=n;
+ const t0=all?BT[c.rt.to]||BT[c.rt.from]:null,door=st?[st.x+st.d[0]*rnd(-2,2),st.z+st.d[1]*rnd(-2,2)]:t0?[t0.hall.x,t0.hall.z]:[c.x-Math.cos(c.h)*3,c.z+Math.sin(c.h)*3];
+ for(let k=0;k<Math.min(n,6);k++){const before=peds.length;mkPed(Math.round(door[0]/T+L.w/2-.5),Math.round(door[1]/T+L.h/2-.5));const p=peds[before];if(p){p.x=door[0]+rnd(-1,1);p.z=door[1]+rnd(-1,1);p.tgt=undefined;{const k=nearestNode(p.x,p.z);if(k>=0){p.node=k;p.prev=-1}}p.o.position.set(p.x,0,p.z)}
+  const far=peds.find(q=>!q.rm&&Math.hypot(q.x-P.x,q.z-P.z)>150);if(far)far.rm=true}return n}
+let waitT=0;function stopsTick(dt){waitT-=dt;if(waitT<=0){waitT=6;for(const st of BSTOPS){const far=Math.hypot(st.x-P.x,st.z-P.z)>260;if(far){for(const w of st.wait)if(!w.go)S.remove(w.o);st.wait=st.wait.filter(w=>w.go);st.waitN=Math.min([1,3,5][st.dense],(st.waitN||0)+(Math.random()<.3?1:0));continue}
+  if(st.waitN){while(st.waitN>0&&st.wait.length<[1,3,5][st.dense]){st.waitN--;addWaiter(st)}}const cap=[1,3,5][st.dense];if(st.wait.length<cap&&Math.random()<[.15,.3,.5][st.dense])addWaiter(st)}}
+ function addWaiter(st){{const o=person(pick([0x3a8f5a,0xd0a02d,0x7a4fb0,0x4f8fd0,0xc9c9c9,0xb04f6a]),pick([0x333333,0x4a3b2a,0x2a4a6a]),pick([0xf1c9a5,0xc68c5f,0x8d5a3a]));
+  const lx=rnd(-1.6,1.6),w={o,x:st.x+st.d[0]*lx-st.r[0]*.2,z:st.z+st.d[1]*lx-st.r[1]*.2};o.position.set(w.x,.27,w.z);o.rotation.y=Math.atan2(-st.r[0],-st.r[1]);if(typeof slimPerson==='function')slimPerson(o);S.add(o);st.wait.push(w)}}
+ for(const st of BSTOPS)for(let k=st.wait.length-1;k>=0;k--){const w=st.wait[k];if(!w.go)continue;w.go.u+=dt/1.4;const c=w.go.c,tx=c.x+Math.sin(c.h)*3.2,tz=c.z+Math.cos(c.h)*3.2;
+  w.o.position.x+=(tx-w.o.position.x)*Math.min(1,dt*2.5);w.o.position.z+=(tz-w.o.position.z)*Math.min(1,dt*2.5);if(w.go.u>=1){S.remove(w.o);st.wait.splice(k,1)}}}
+/* ---- timetable boards at terminals ---- */
+function busETA(r,termId){let best=1e9;for(const c of RB){if(!c.rt||ROUTES[c.rt.ri]!==r)continue;const R=c.rt;if(!R.on&&R.from===termId)best=Math.min(best,Math.max(0,R.dep-SIMT))}return best}
+function mmss2(s){if(s>=1e8)return '--';s=Math.max(0,Math.round(s));return s<30?'Boarding':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let btT=0;function drawBusBoards(){for(const t of BT){if(!t||!t.board)continue;const q=t.board.c.getContext('2d');q.fillStyle='#0b0d10';q.fillRect(0,0,768,384);q.fillStyle='#ffb21a';q.font='bold 34px monospace';q.textAlign='left';
+  q.fillText('BLAZED TRANSIT  '+t.short,18,44);q.fillStyle='#8fa0b0';q.font='22px monospace';q.fillText('ROUTE  DESTINATION            DEPARTS',18,84);let y=126;
+  for(const r of ROUTES){if(!r.ok||(r.a!==t.id&&r.b!==t.id))continue;const to=BT[r.a===t.id?r.b:r.a];q.fillStyle=r.col;q.fillRect(18,y-26,54,34);q.fillStyle='#fff';q.font='bold 26px monospace';q.fillText(String(r.n),34,y);
+   q.fillText(to.short.slice(0,20),92,y);const e=busETA(r,t.id);q.fillStyle=e<30?'#3fe07a':'#ffb21a';q.textAlign='right';q.fillText(mmss2(e),748,y);q.textAlign='left';y+=50}
+  q.fillStyle='#596673';q.font='18px monospace';q.fillText('Fare $'+BUS_FARE+'  \u00b7  Day pass $'+PASS_COST+' inside  \u00b7  T to board / buy',18,370);t.board.tx.needsUpdate=true}}
+/* ---- the player: tickets, boarding, riding, getting off ---- */
+const busNear=()=>{if(P.car||P.in||RIDEB)return null;for(const c of RB){if(!c.rt||c.player)continue;const dwell=(c.rt.on&&c.rt.dw>0)||(!c.rt.on&&!c.rt.park&&c.rt.dep-SIMT<90);if(!dwell)continue;
+  const door=[c.x+Math.sin(c.h)*3.2-Math.cos(c.h)*1.9,c.z+Math.cos(c.h)*3.2+Math.sin(c.h)*1.9];if(Math.hypot(P.x-door[0],P.z-door[1])<7||Math.hypot(P.x-c.x,P.z-c.z)<6)return c}return null};
+const hallNear=()=>{if(P.car||P.in||RIDEB)return null;return BT.find(t=>t&&Math.hypot(P.x-t.hall.x,P.z-t.hall.z)<7)||null};
+function boardBus(c){const pass=SIMT<PASS_UNTIL;if(!pass){if(P.cash<BUS_FARE){toast("Not enough cash for the $"+BUS_FARE+" fare \u2014 the driver won't let you on.");return}P.cash-=BUS_FARE;$('cs').textContent=P.cash}
+ RIDEB={c,req:false,dir0:c.rt.dir};P.o.visible=false;c.rt.pax++;const R=c.rt,nx=R.on?R.stops[R.si]:R.stops[0];toast('Route '+ROUTES[R.ri].n+' to '+BT[R.to].name+(pass?' (pass)':' \u2014 $'+BUS_FARE+' paid')+'. Next stop: '+(nx?nx.st.name:BT[R.to].name)+'. Press T to request your stop.')}
+function leaveBus(where){const c=RIDEB.c;RIDEB=null;P.o.visible=true;P.hurt=0;if(c.rt)c.rt.pax=Math.max(0,c.rt.pax-1);const s=[-Math.cos(c.h),Math.sin(c.h)];
+ if(where){P.x=where.x+where.d[0]*2.5;P.z=where.z+where.d[1]*2.5}else{P.x=c.x+Math.sin(c.h)*3.2+s[0]*3.4;P.z=c.z+Math.cos(c.h)*3.2+s[1]*3.4}P.y=groundY(P.x,P.z,2);toast('Thanks for riding Blazed Transit.')}
+function busKey(){const c=busNear();if(c){boardBus(c);return true}const t=hallNear();if(t){if(SIMT<PASS_UNTIL){toast('Your day pass is good for another '+mmss2(PASS_UNTIL-SIMT)+'.');return true}
+  if(P.cash<PASS_COST){toast('A day pass is $'+PASS_COST+' \u2014 not enough cash.');return true}P.cash-=PASS_COST;$('cs').textContent=P.cash;PASS_UNTIL=SIMT+PASS_TIME;toast('Day pass bought: unlimited bus rides for 20 minutes.');return true}
+ const st=BSTOPS.find(s=>Math.hypot(P.x-s.x,P.z-s.z)<6);if(st){const lines=[...st.routes].map(n=>{const r=ROUTES.find(q=>q.n===n);return 'Route '+n})||[];toast(st.name+': '+lines.join(', ')+'. Wait here and press T when a bus stops.');return true}return false}
+addEventListener('keydown',e=>{if(e.repeat||paused||e.code!=='KeyT')return;if(RIDEB){const c=RIDEB.c,R=c.rt;if(R&&R.on&&R.dw>0){const s=R.stops[R.si];leaveBus(s?s.st:null)}else{RIDEB.req=!RIDEB.req;toast(RIDEB.req?'Stop requested \u2014 you will get off at the next stop.':'Stop request cancelled.')}e.stopImmediatePropagation();return}
+ if(busKey())e.stopImmediatePropagation()},true);
+nearStation=(o=>function(){if(busNear()||hallNear()||RIDEB)return -1;return o()})(nearStation);
+const BCAM={init:false,x:0,y:0,z:0};
+function rideBusFrame(dt){if(!RIDEB)return;const c=RIDEB.c;if(!c||c.dead||!c.rt||c.player){RIDEB=null;P.o.visible=true;return}const R=c.rt;P.x=c.x;P.z=c.z;P.y=1.4;P.vy=0;P.hurt=1;P.o.visible=false;P.h=c.h;
+ if(RIDEB.req&&R.on&&R.dw>0){const s=R.stops[R.si];leaveBus(s?s.st:null);return}
+ if(!R.on&&!R.park&&R.bay&&R.dir!==RIDEB.dir0){leaveBus(null);toast('End of the line: '+BT[R.from].name+'. Transfers from the bays here.');return}
+ const fx=Math.sin(c.h),fz=Math.cos(c.h),tx=c.x-fx*17,tz=c.z-fz*17,ty=7.5,k=1-Math.exp(-dt*4);if(!BCAM.init)Object.assign(BCAM,{x:tx,y:ty,z:tz,init:true});BCAM.x+=(tx-BCAM.x)*k;BCAM.y+=(ty-BCAM.y)*k;BCAM.z+=(tz-BCAM.z)*k;
+ cam.position.set(BCAM.x,BCAM.y,BCAM.z);cam.lookAt(c.x+fx*10,2.2,c.z+fz*10)}
+/* ---- wire it up ---- */
+function busSetup(){BSTOPS.length=0;RB.length=0;RIDEB=null;routeTrips();for(const st of BSTOPS)stopShelter(st);
+ // existing buses join the routes first; new ones are added only if a route needs them
+ const free=cars.filter(c=>c.p===VT.bus&&!c.hw&&!c.player);let fi=0;
+ ROUTES.forEach((r,ri)=>{if(!r.ok)return;for(let n=0;n<r.need;n++){const c=mkRouteBus(ri,n%2,free[fi++]||null);if(n>=2)c.rt.dep+=BUS_HEAD*Math.floor(n/2)/2;RB.push(c)}})}
+load=(o=>function(n){for(const st of BSTOPS)for(const w of st.wait)S.remove(w.o);BT=[];RB.length=0;BSTOPS.length=0;RIDEB=null;o(n);if(n==='town'&&BT.length)busSetup()})(load);
+update=(o=>function(dt){o(dt);for(const c of RB)busFrame(c,dt);stopsTick(dt);rideBusFrame(dt);btT-=dt;if(btT<=0){btT=2;drawBusBoards()}
+ // keep every route served: replace buses that were stolen or wrecked
+ if(RB.some(c=>c.dead||c.player)){for(let k=RB.length-1;k>=0;k--){const c=RB[k];if(c.dead||c.player){const ri=c.rt.ri,dir=c.rt.dir;if(c.rt.bay)BT[c.rt.bay.t].busy[c.rt.bay.k]=null;c.rt=null;RB.splice(k,1);RB.push(mkRouteBus(ri,dir,null))}}}})(update);
+// route lines on the pause map
+railMap=(o=>function(q,T2){o(q,T2);const sp=(i,j)=>[(i+.5)*T2,(j+.5)*T2];q.save();q.lineWidth=Math.max(1.2,T2*.1);for(const r of ROUTES){if(!r.ok)continue;q.strokeStyle=r.col;q.globalAlpha=.75;q.beginPath();r.ab.forEach((p,k)=>{const [x,y]=sp(p[0],p[1]);k?q.lineTo(x,y):q.moveTo(x,y)});q.stroke()}
+ q.globalAlpha=1;q.fillStyle='#ffffff';for(const st of BSTOPS){const [x,y]=sp(st.i+st.r[0]*.5,st.j+st.r[1]*.5);q.fillRect(x-1.5,y-1.5,3,3)}q.restore()})(railMap);
+TILE_NAME.u='Bus terminal';
+
+// route buses are never borrowed, rebalanced or trimmed by the traffic helpers
+function movable(c,far){return !c.rt&&!c.hw&&!c.player&&!c.owned&&!c.cop&&c.ai&&!c.left&&c.n&&!onCR9(c)&&c.p!==VT.bus&&Math.hypot(c.x-P.x,c.z-P.z)>far}
+// a car held by someone standing in the lane for a while: they step back onto the sidewalk (no more permanent standoffs)
+gridStep=(o=>function(c,dt){if(c.ai&&!(c.cop&&c.chase)&&Math.abs(c.v)<.3&&pedYield(c,1)===0){c.pyT=(c.pyT||0)+dt;if(c.pyT>4){c.pyT=0;const s=Math.sin(c.h),co=Math.cos(c.h);
+  for(const p of peds){if(p.down>0)continue;const rx=p.x-c.x,rz=p.z-c.z,f=rx*s+rz*co,sd=rx*co-rz*s;if(f>0&&f<c.r+9&&Math.abs(sd)<c.r*.6+1.6){const k=nearestNode(p.x+co*8*Math.sign(sd||1),p.z-s*8*Math.sign(sd||1));if(k>=0){p.x=PN[k].x;p.z=PN[k].z;p.tgt=k;p.node=k;p.crossing=false;p.o.position.set(p.x,0,p.z)}}}}}else c.pyT=0;o(c,dt)})(gridStep);
+/* ---------- v21b: tractor-trailers and bobtails, Ferringwood signal styles, airport taxi rank, airport ramp, poster stands, people around parked cars ---------- */
+/* ---- tractor-trailers ---- */
+Object.assign(VT,{semi:{r:3.6,vm:30,w:.5,st:1.5},bobtail:{r:3.6,vm:36,w:.5,st:1.7}});
+const TRL_CO=[['BLAZED LOGISTICS','#1d1f24','#ffffff'],['EVERY MART','#c8102e','#ffffff'],['PLUTINUS MAGNUS','#2a3d66','#e6c35c'],['WOODROW FREIGHT','#ffffff','#1f4fb0'],['RUFF MOVERS','#f2f2f2','#d0312d'],['','#d8d8d4','#333']];
+function tractorModel(col){const g=new V.Group(),mc=M(col),mg=M(0x1b2633),mb=M(0x141414),ch=M(0xc9ced2),wh=[];
+ const wheel=(x,z,r,wd)=>{const w=new V.Group();w.position.set(x,r,z);const c=cyl(r,r,wd,mb,0,0,0,12);c.rotation.z=Math.PI/2;const hub=cyl(r*.55,r*.55,wd+.02,ch,0,0,0,8);hub.rotation.z=Math.PI/2;w.add(c,hub);g.add(w);wh.push(w)};
+ g.add(bx(1.2,.35,7.2,mb,0,.85,-.2));                                     // frame rails
+ g.add(bx(2.3,1.3,2.2,mc,0,1.65,2.6),bx(2.0,.8,.08,ch,0,1.45,3.72));      // hood + grille
+ g.add(bx(2.5,2.4,1.9,mc,0,2.5,.65),bx(2.3,.9,.08,mg,0,2.95,1.62),bx(.06,.8,1.1,mg,1.26,2.95,.85),bx(.06,.8,1.1,mg,-1.26,2.95,.85)); // cab + glass
+ g.add(bx(2.5,2.9,1.7,mc,0,2.75,-1.1),bx(2.4,.6,1.6,mc,0,4.15,-.9));   // sleeper + roof fairing
+ for(const s of[-1,1])g.add(cyl(.12,.12,2.6,ch,s*1.05,3.3,-.15,8),cyl(.34,.34,1.4,ch,s*1.1,.95,.55,10).rotateX(Math.PI/2),bx(.06,.6,.06,ch,s*1.35,3.0,1.6),bx(.25,.35,.1,ch,s*1.45,3.2,1.6));
+ g.add(cyl(1.0,1.0,.12,M(0x2b2b2b),0,1.12,-2.3,14));                       // fifth wheel
+ g.add(bx(.45,.18,.08,M(0xffe9a8),.8,1.4,3.73),bx(.45,.18,.08,M(0xffe9a8),-.8,1.4,3.73));
+ wheel(1.12,2.75,.55,.38);wheel(-1.12,2.75,.55,.38);for(const z of[-1.6,-3.0])for(const s of[-1,1]){wheel(s*1.0,z,.55,.32);wheel(s*1.34,z,.55,.28)}
+ bakeColors(g,()=>false);g.wh=[];return g}
+function trailerModel(co){const g=new V.Group(),[name,bg,fg]=co,body=M(0xffffff),mb=M(0x141414),ch=M(0x9aa1a6);
+ g.add(bx(2.6,3.0,15.6,M(new V.Color(bg).getHex()),0,2.85,0),bx(2.62,.12,15.6,ch,0,4.36,0),bx(2.62,.12,15.6,ch,0,1.36,0),bx(1.0,.3,15,mb,0,1.15,0));
+ for(const s of[-1,1])g.add(bx(.05,.08,15.6,M(0xd02a2a),s*1.32,1.5,0));
+ g.add(bx(2.4,2.8,.06,ch,0,2.8,-7.82));for(const s of[-.6,.6])g.add(bx(.06,2.7,.04,mb,s,2.8,-7.86));                       // rear doors
+ for(const s of[-1,1])g.add(bx(.12,1.1,.12,ch,s*.9,.75,4.6),bx(.5,.08,.3,ch,s*.9,.2,4.6));                               // landing gear
+ for(const z of[-5.2,-6.5])for(const s of[-1,1])for(const o of[1.0,1.34]){const c=cyl(.52,.52,.3,mb,s*o,.52,z,12);c.rotation.z=Math.PI/2;g.add(c)}
+ if(name){const c=document.createElement('canvas');c.width=1024;c.height=200;const q=c.getContext('2d');q.fillStyle=bg;q.fillRect(0,0,1024,200);q.fillStyle=fg;q.font='bold 96px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(name,512,104);
+  const tx=new V.CanvasTexture(c),mat=new V.MeshBasicMaterial({map:tx});for(const s of[-1,1]){const p=new V.Mesh(new V.PlaneGeometry(13,2.5),mat);p.position.set(s*1.315,2.85,0);p.rotation.y=s*Math.PI/2;g.add(p)}}
+ bakeColors(g,()=>false);return g}
+vehModel=(o=>function(t,col){if(t==='semi'||t==='bobtail')return(()=>{const g=tractorModel(col);S.add(g);return g})();return o(t,col)})(vehModel);
+const TRAILERS=[];
+// fifth wheel sits 2.3 m behind the tractor's middle; the kingpin is 6.9 m ahead of the trailer's middle, its axles 5.9 m behind
+const KP=2.3,KT=6.9,TA=12.8;
+function attachTrailer(c,trl){if(!trl){trl={g:trailerModel(pick(TRL_CO)),th:c.h,ax:0,az:0};S.add(trl.g);TRAILERS.push(trl)}trl.on=c;trl.th=c.h;const kx=c.x-Math.sin(c.h)*KP,kz=c.z-Math.cos(c.h)*KP;trl.ax=kx-Math.sin(trl.th)*TA;trl.az=kz-Math.cos(trl.th)*TA;c.trl=trl;placeTrailer(trl,kx,kz,c.y||0);return trl}
+function placeTrailer(t,kx,kz,y){t.g.position.set(kx-Math.sin(t.th)*KT,y,kz-Math.cos(t.th)*KT);t.g.rotation.y=t.th}
+mkVeh=(o=>function(t,col){const c=o(t,col);if(t==='semi')attachTrailer(c);return c})(mkVeh);
+function trailerStep(){for(let n=TRAILERS.length-1;n>=0;n--){const t=TRAILERS[n],c=t.on;if(c){if(c.dead||!cars.includes(c)){S.remove(t.g);TRAILERS.splice(n,1);continue}
+  // the rear axle is dragged toward the kingpin (real off-tracking through corners)
+  if(!isFinite(c.x)||!isFinite(c.h))continue;const kx=c.x-Math.sin(c.h)*KP,kz=c.z-Math.cos(c.h)*KP;if(!isFinite(t.ax)||!isFinite(t.th)||Math.hypot(kx-t.ax,kz-t.az)>TA*2){t.th=c.h;t.ax=kx-Math.sin(c.h)*TA;t.az=kz-Math.cos(c.h)*TA}let dx=kx-t.ax,dz=kz-t.az;const d=Math.hypot(dx,dz)||1;t.ax=kx-dx/d*TA;t.az=kz-dz/d*TA;t.th=Math.atan2(dx,dz);placeTrailer(t,kx,kz,c.y||0)}}}
+// keeps traffic from driving into the back of a trailer
+const trlBox=t=>({x:t.g.position.x,z:t.g.position.z,h:t.th,r:8.2,t:'trl'});
+aheadAny=(o=>function(c){if(o(c))return true;if(!TRAILERS.length)return false;const s=Math.sin(c.h),co=Math.cos(c.h);for(const t of TRAILERS){if(t.on===c)continue;const p=t.g.position,rx=p.x-c.x,rz=p.z-c.z;if(Math.abs(rx)>40||Math.abs(rz)>40)continue;
+  const f=rx*s+rz*co,sd=rx*co-rz*s;if(f>0&&f<c.r+8.2+6&&Math.abs(sd)<2.6)return true}return false})(aheadAny);
+// highway gaps count the trailer behind a lead truck
+hwQueue=(o=>function(c,dt){const v0=c.v;o(c,dt);if(!TRAILERS.length)return;const h=c.hw;for(const t of TRAILERS){const L2=t.on;if(!L2||!L2.hw||L2===c||L2.hw.H!==h.H||L2.hw.dir!==h.dir||Math.abs(L2.hw.lane-h.lane)>1.8)continue;
+  const gap=(L2.hw.s-h.s)*h.dir*h.H.sp-15.6;if(gap>-6&&gap<40){const need=c.r+3;c.v=Math.min(c.v,Math.max(0,(gap-need)*1.2+(L2.v||0)*.6))}}})(hwQueue);
+// the player's car bounces off trailers
+function trailerHit(c){for(const t of TRAILERS){if(t.on===c)continue;const p=t.g.position,dx=c.x-p.x,dz=c.z-p.z;if(Math.abs(dx)>12||Math.abs(dz)>12)continue;const s=Math.sin(t.th),k=Math.cos(t.th),f=dx*s+dz*k,sd=dx*k-dz*s,hl=7.9+c.r*.6,hw=1.35+c.r*.45;
+  if(Math.abs(f)<hl&&Math.abs(sd)<hw){if(hl-Math.abs(f)<hw-Math.abs(sd)){const nf=Math.sign(f||1)*hl;c.x=p.x+s*nf+k*sd;c.z=p.z+k*nf-s*sd}else{const ns=Math.sign(sd||1)*hw;c.x=p.x+s*f+k*ns;c.z=p.z+k*f-s*ns}if(Math.abs(c.v)>8&&P.hurt<=0){hurt((Math.abs(c.v)-8)*.6);P.hurt=.5}c.v*=.4}}}
+// U unhooks the trailer, or hooks up when the fifth wheel is backed under a dropped one
+addEventListener('keydown',e=>{if(e.repeat||paused||e.code!=='KeyU')return;const c=P.car;if(!c||(c.p!==VT.semi&&c.p!==VT.bobtail))return;
+ if(c.trl){const t=c.trl;t.on=null;c.trl=null;c.p=VT.bobtail;toast('Trailer unhooked. Back the fifth wheel under it and press U to hook up again.');return}
+ const kx=c.x-Math.sin(c.h)*KP,kz=c.z-Math.cos(c.h)*KP;for(const t of TRAILERS){if(t.on)continue;const p=t.g.position,px=p.x+Math.sin(t.th)*KT,pz=p.z+Math.cos(t.th)*KT;
+  if(Math.hypot(px-kx,pz-kz)<2.6&&Math.abs(adiff(t.th,c.h))<.5){t.on=c;c.trl=t;c.p=VT.semi;const d=Math.hypot(kx-t.ax,kz-t.az);toast('Trailer hooked up.');return}}toast('No trailer to hook here: back the tractor in line with a dropped trailer.')});
+update=(o=>function(dt){o(dt);trailerStep();if(P.car&&TRAILERS.length)trailerHit(P.car)})(update);
+load=(o=>function(n){for(const t of TRAILERS)S.remove(t.g);TRAILERS.length=0;o(n)})(load);
+
+/* ---- Ferringwood signals: suburban mast arms out in the township, colonial lantern posts uptown ---- */
+const SBM={galv:M(0xa9b0b5),colo:M(0x1f3a2c),gold:M(0xb8913a),hous:M(0x1d1d1d),yel:M(0xe0b400)};
+sjHead=(o=>function(x,z,ax,az,q,major,reach){const st=q&&q.style;if(st!=='post'&&st!=='suburb'&&st!=='uptown')return o(x,z,ax,az,q,major,reach);
+ const up=(q.i!==undefined&&dense(q.i,q.j)),style=up?'uptown':'suburb';reach=reach||11.4;const g=new V.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-ax,-az);const arm=Math.max(4,reach-1.4),heads=reach>9?[-reach+2.6,-reach+6.8]:[-reach+2.4];
+ if(style==='suburb'){ // galvanised steel mast arm, cobra-head street light on top, ped heads and push button on the pole
+  g.add(cyl(.17,.24,7.2,SBM.galv,0,3.6,0,10),cyl(.3,.34,.4,SBM.galv,0,.2,0,10),bx(arm,.16,.16,SBM.galv,-arm/2,6.7,0));const ba=new V.Mesh(new V.CylinderGeometry(.035,.035,Math.hypot(arm*.4,1.3),4),SBM.galv);ba.position.set(-arm*.2,6.05,0);ba.rotation.z=Math.atan2(arm*.4,1.3);g.add(ba);
+  g.add(cyl(.06,.06,2.4,SBM.galv,0,8.3,0,6),bx(.12,.12,2.6,SBM.galv,0,9.3,-1.0),bx(.5,.18,.9,SBM.galv,0,9.2,-2.3),bx(.42,.04,.7,M(0xfff4d6,{emissive:0x443a20}),0,9.1,-2.3));
+  for(const hx of heads){g.add(bx(.06,.4,.06,SBM.galv,hx,6.45,0));head(g,hx,5.55,0,false,q,major,false)}
+  g.add(bx(.45,.9,.32,SBM.hous,.33,2.9,.1),bx(.36,.3,.04,M(0xf28a2a,{emissive:0x5a2a00}),.33,3.1,.27),bx(.36,.3,.04,M(0xf2f2f2,{emissive:0x333333}),.33,2.72,.27),bx(.16,.24,.1,SBM.yel,.0,1.15,.22));
+  if(typeof bladeMat==='function'){const nm=stName(q.major==='c'?(major?'c':'r'):(major?'r':'c'),q.i,q.j);if(nm){const p=new V.Mesh(new V.PlaneGeometry(2.3,.42),bladeMat(nm));p.position.set(-arm*.55,7.05,.02);g.add(p)}}}
+ else{ // uptown: dark green colonial post with gold bands, curved short arm, lantern, heads with backplates
+  g.add(cyl(.42,.5,.9,SBM.colo,0,.45,0,12),cyl(.15,.2,6.8,SBM.colo,0,4.0,0,12),cyl(.22,.22,.12,SBM.gold,0,1.0,0,12),cyl(.2,.2,.1,SBM.gold,0,5.0,0,12),bx(arm,.14,.14,SBM.colo,-arm/2,6.8,0));
+  for(let k=0;k<3;k++){const r=new V.Mesh(new V.TorusGeometry(.26,.035,4,10,Math.PI),SBM.colo);r.position.set(-.55-k*.6,6.52,0);g.add(r)}
+  g.add(cyl(.05,.05,.8,SBM.colo,0,7.8,0,6),cyl(.32,.2,.75,M(0xfff1c2,{emissive:0x4a3b18}),0,8.55,0,8),cyl(.4,.05,.35,SBM.colo,0,9.1,0,8));
+  for(const hx of heads){g.add(bx(.06,.35,.06,SBM.colo,hx,6.55,0));head(g,hx,5.7,0,false,q,major,true)}
+  g.add(bx(.4,.8,.3,SBM.colo,.3,2.8,.08),bx(.32,.26,.04,M(0xf28a2a,{emissive:0x5a2a00}),.3,2.95,.24),cyl(.12,.12,.08,SBM.gold,0,1.15,.2,8))}
+ W.add(g);col(x,z,.35,7.2)})(sjHead);
+
+/* ---- airport taxi rank: a curbside lane with a canopy, queue rails, dispatcher booth and taxis lined up ---- */
+function taxiStand(x,z,i,j){W.add(flat(T,T,padM(0x3a3d40),x,z,.2));const rd=[[-1,0],[1,0],[0,1],[0,-1]].find(d=>isRoad(i+d[0],j+d[1]))||[-1,0],a=Math.atan2(rd[0],rd[1]),g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;
+ // local +z faces the road: taxi lane along the frontage, passenger island behind it
+ g.add(flat(18,4.2,padM(0x2b2d31),0,6.6,.0),flat(18,.15,wht,0,4.4,.01),flat(18,.15,M(0xf2c61b),0,8.8,.01));
+ for(let k=0;k<4;k++){const m=vehModel('taxi',0xf2c10f);m.position.set(-6+k*4.4,0,6.6);m.rotation.y=Math.PI/2;g.add(m)}
+ g.add(bx(18,.3,3.2,conc,0,.15,2.4),bx(18,.25,4.2,M(0xf2c61b),0,4.0,2.3));for(let k=-8;k<=8;k+=4)g.add(cyl(.12,.12,3.8,dark,k,2.05,.9,8));
+ for(let k=-6;k<=4;k+=2){g.add(cyl(.05,.05,1.0,M(0xc0c4c8),k,.8,1.6,6),cyl(.05,.05,1.0,M(0xc0c4c8),k,.8,3.2,6))}g.add(bx(11,.06,.06,M(0xd02a2a),-1,1.25,1.6),bx(11,.06,.06,M(0xd02a2a),-1,1.25,3.2));
+ g.add(bx(2.0,2.6,1.8,M(0xe8e4da),7.4,1.6,2.2),bx(1.6,1.0,.06,M(0x9ec5e8,{transparent:true,opacity:.6}),7.4,2.0,3.12));
+ const s=woodSign('TAXI|Queue here',2.6,1.4,'#111111','#f2c61b');s.position.set(-7.6,4.9,2.3);g.add(s,cyl(.07,.07,1.0,dark,-7.6,4.45,2.3,6));
+ W.add(g);solid(g,7.4,2.2,2,1.8,2.8,a,x,z)}
+
+/* ---- the airport ramp to Route 1 North: one lane, and traffic from the terminal loop can actually use it ---- */
+// grid cars coming up the loop's north column sometimes take the ramp instead of turning off to Airport Rd
+gridStep=(o=>function(c,dt){if(c.ai&&!c.rt&&!c.player&&c.t&&c.t[0]===94&&c.t[1]===5&&c.d&&c.d[1]<0&&!c.toR){c.toR=Math.random()<.5?1:-1}
+ if(c.toR===1&&c.t&&c.t[0]===94&&c.t[1]===5&&Math.hypot(c.x-cx(94),c.z-cz(5))<5){const H=HW.find(h=>h.name==='Airport'&&h.s[0].y<1&&h.s[h.n-1].y>6);if(H){const clear=!cars.some(q=>q.hw&&q.hw.H===H&&q.hw.s<12);if(clear){c.ai=false;c.t=null;c.n=null;c.hw={H,s:1,dir:1,lane:0};c.max=rnd(12,16);c.toR=0;return}}}
+ if(c.t&&(c.t[0]!==94||c.t[1]>6))c.toR=0;o(c,dt)})(gridStep);
+
+/* ---- small wall posters get a proper stand: a post down to the sidewalk ---- */
+// (built where the poster is made, see urbanAds)
+
+/* ---- people meet a car parked across the sidewalk: wait for a gap in traffic, then walk around it ---- */
+function blockingCar(p,G){const dx=G.x-p.x,dz=G.z-p.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;for(const c of cars){if(c.ai||c.hw||c.player||Math.abs(c.v)>.3)continue;const rx=c.x-p.x,rz=c.z-p.z;if(Math.abs(rx)>7||Math.abs(rz)>7)continue;
+  for(let s=.6;s<Math.min(4,d);s+=.6){const qx=p.x+ux*s-c.x,qz=p.z+uz*s-c.z,sn=Math.sin(c.h),cs=Math.cos(c.h),f=qx*sn+qz*cs,sd=qx*cs-qz*sn;if(Math.abs(f)<Math.max(1.4,c.r*.95)+.3&&Math.abs(sd)<1.25)return c}}return null}
+function trafficNear(x,z){for(const c of cars){if(Math.abs(c.v)<1.5)continue;if(Math.abs(c.x-x)<22&&Math.abs(c.z-z)<22)return true}return Math.hypot(P.x-x,P.z-z)<10&&P.car&&Math.abs(P.car.v)>1.5}
+pedWalk=(o=>function(p,dt){if(p.down>0||!PN.length)return o(p,dt);
+ if(p.detour){const D=p.detour,dx=D.x-p.x,dz=D.z-p.z,d=Math.hypot(dx,dz);if(D.wait){if(!trafficNear(D.x,D.z))D.wait=false;else{p.o.position.set(p.x,0,p.z);return}}
+  if(d<.4){p.detour=D.next||null;return}const sp=p.sp*dt;p.x+=dx/d*Math.min(sp,d);p.z+=dz/d*Math.min(sp,d);p.o.position.set(p.x,0,p.z);p.o.rotation.y=Math.atan2(dx,dz);return}
+ const G=PN[p.tgt];if(G&&!p.crossing){const c=blockingCar(p,G);if(c){const sn=Math.sin(c.h),cs=Math.cos(c.h),hl=Math.max(1.4,c.r*.95)+1.1,
+   // go round the end of the car nearer the street (that is where the gap is), out and back in
+   ends=[[c.x+sn*hl,c.z+cs*hl],[c.x-sn*hl,c.z-cs*hl]].sort((a,b)=>(isRoad(Math.round(b[0]/T+L.w/2-.5),Math.round(b[1]/T+L.h/2-.5))?1:0)-(isRoad(Math.round(a[0]/T+L.w/2-.5),Math.round(a[1]/T+L.h/2-.5))?1:0)),e=ends[0],side=[cs,-sn],dir=Math.sign((G.x-c.x)*side[0]+(G.z-c.z)*side[1])||1,
+   a1={x:e[0]-side[0]*dir*1.6,z:e[1]-side[1]*dir*1.6},a2={x:e[0]+side[0]*dir*1.6,z:e[1]+side[1]*dir*1.6};
+  const onRd=pt=>isRoad(Math.round(pt.x/T+L.w/2-.5),Math.round(pt.z/T+L.h/2-.5));a1.wait=onRd(a1)||onRd(a2);a1.next=a2;p.detour=a1;return}}
+ o(p,dt)})(pedWalk);
+// a few township junctions on the through roads get signals too (suburban style)
+pickSignalJunctions=(o=>function(){if(L.sjX)return L.sjX;const r=o();for(const [i,j] of[[33,10],[33,22],[33,27],[23,27],[33,39],[16,33]]){if(!isRoad(i,j)||nb(i,j).length<3||r.some(q=>Math.abs(q.i-i)+Math.abs(q.j-j)<3))continue;
+  let rail=false;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if('ry'.includes(ch(i+a,j+b)||'-'))rail=true;if(rail)continue;r.push({i,j,major:i===33?'c':'r',style:'suburb'})}return L.sjX=r})(pickSignalJunctions);
+/* ---------- v21c: performance - merge what is built after the main merge ---------- */
+// signals (postLoad14), bus stop shelters and terminals (busSetup) are added after perfInit ran,
+// so each of their thousands of little meshes was its own draw call and its own per-frame matrix update.
+// A second merge pass folds them into the chunk batches, then everything static is frozen again.
+function lateMerge(){if(typeof window!=='undefined'&&window.NOMERGE)return;mergeStatic();
+ const fz=o=>{if(o.userData.anim)return;o.updateMatrix();o.matrixAutoUpdate=false;for(const c of o.children)fz(c)};for(const c of W.children)fz(c);W.updateMatrixWorld(true)}
+load=(o=>function(n){o(n);try{lateMerge()}catch(e){console.warn('lateMerge',e)}})(load);
 fillSel();load('town');
 let lt=0;(function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,dt=Math.min(.05,raw);lt=t;if(!paused){if(typeof bucketCars==='function')bucketCars();update(dt)}R.render(S,cam);if(typeof bootTick==='function')bootTick();if(typeof adaptRes==='function'&&raw>0&&raw<1)adaptRes(raw)})(0);
 </script></body></html>
