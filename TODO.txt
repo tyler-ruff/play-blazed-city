@@ -9,11 +9,12 @@ Audit the entire map, go line by line and block by block:
 # Map
 
 # Bugs
-
+- When you sit on a bench next to an NPC, you are too close, you should be on the other side of the bench. Also, if two NPCs happen to be sitting on a bench, don't allow the player to sit there.
 
 # Banking
 
 # Gameplay
+- Place the current version of Blazed City somewhere. Also create an "About" dialog. We need to show the Developer & Publisher. The developer is Blazed Development (blazed.xyz) and the publisher is Blazed Publishing (blazed.xyz). The game is copyright Blazed Labs LLC. MIT License. 100% Free & Open Source (blazedlabs.com).  
 - Make sure the game is optimized so it loads fast and runs fast.
 
 
@@ -26,6 +27,39 @@ Audit the entire map, go line by line and block by block:
 -----------------------------
 
 
+Prompted at 12/29/26 6:30pm:
+# Highways
+- The route 21 interchange at route 1 still looks weird. Use real examples of highway interchanges similar to that one, the start of the flyovers are too "skinny", the wall should extend further. As you can see in the picture, the fly-over asphalt does not touch route 21. 
+
+# Airport
+
+# Map
+- There shouldn't be so many trucks driving in residential neighborhoods, they should mostly be in commercial or industrial areas.
+- Route 1 north just goes no where... This creates terrible gameplay where the player gets "stuck" at the road block. We need (1) an escape exit for the blocked part of the road and/or (2) something to travel to north of the city.
+
+# Bugs
+- Move the wall in front of the airport bus terminal.
+- NPCs should also walk on top of train platforms, not through them.
+- The NPCs hanging out at the Mazelow projects are clustered too close together. NPCs should not "walk into" or merge into other NPCs. Create a script which keeps some personal distance from other NPCs to avoid this type of situation.
+- The NPCs at the bus stops are still too close, they need more personal space and should not be arm to arm touching one another.
+- Dumpsters should not be blocking entrances/exits from back alley parking lots in Ferringwood. While you're at it, tweak those alley ways slightly so they look (the road design/curb design/general layout of props) look more like Newark, NJ, the current alley design looks too much like a through street with the bright yellow dividing line.
+- Alleys should be slightly smaller, again look at real alleys in Newark, NJ.
+
+Prompted at 12/28/26 9:30pm:
+# Map
+- There shouldn't be so many trucks driving in residential neighborhoods, they should mostly be in commercial or industrial areas.
+
+# Bugs
+- There are too many people waiting at the bus stops, and they are clipping into each other. If there are too many people to fit under the bus shelter, make them wait next to the bus shelter.
+- There's a glitch on top of the bus, fix that.
+- The NPCs are still running into objects and getting stuck, make them avoid walking directly into solid objects.
+- Signs blink and glitch when really far away.
+- The exit from route 1 onto the airport loop passes too close over the road below it.
+- Put some NPCs hanging out in the plazas behind buildings, make some sit on benches.
+- There shouldn't be bus stops directly in front of a shop's doors.
+- When stopping at bus stops in two lane roads, the bus should choose the lane closest to the bus stop, not the one further from the bus stop.
+- Fix lane picking algorithm for NPC vehicles, they currently change lanes way too much for no reason.
+- Cars keep changing lanes into each other, some cars making lefts out of the right lane or rights out of the left lane. The only vehicle(s) that should do wide turns are long vehicles.
 
 
 Prompted at 12/28/26 9:42pm:
