@@ -1,6 +1,6 @@
 To add to Blazed City:
 
-Audit the entire map, go line by line and block by block:
+I have an idea, maybe Route 1 north instead of glitching out and dropping you on the map or messing with the 0 index, why not make that transport you to another map. Create another map which uses the same assets (and some new ones) as the current map, and crossing the boundry of y position 0 on the current map transports you to the "North+1" map. Give it a better name.
 
 # Highways
 
@@ -9,12 +9,10 @@ Audit the entire map, go line by line and block by block:
 # Map
 
 # Bugs
-- When you sit on a bench next to an NPC, you are too close, you should be on the other side of the bench. Also, if two NPCs happen to be sitting on a bench, don't allow the player to sit there.
 
 # Banking
 
 # Gameplay
-- Place the current version of Blazed City somewhere. Also create an "About" dialog. We need to show the Developer & Publisher. The developer is Blazed Development (blazed.xyz) and the publisher is Blazed Publishing (blazed.xyz). The game is copyright Blazed Labs LLC. MIT License. 100% Free & Open Source (blazedlabs.com).  
 - Make sure the game is optimized so it loads fast and runs fast.
 
 
@@ -26,6 +24,20 @@ Audit the entire map, go line by line and block by block:
 
 -----------------------------
 
+
+Prompted at 12/30/26 6:59pm:
+# Bugs
+- When you sit on a bench next to an NPC, you are too close, you should be on the other side of the bench. Also, if two NPCs happen to be sitting on a bench, don't allow the player to sit there.
+- There are signs on one ways facing the wrong way. Flip all signs on one ways that are facing the wrong way.
+- There's a small bug with some street name signs where the pole doesn't touch the ground. Extend the poles so they touch the ground if they currently don't.
+- In some alley ways, there are cars parked on top of the fence. Cars should not be parked on top of fences, same thing with trash cans/dumpsters. I'd say for the most part, get rid of the fences in the alley. But, use those fences because they are good, replace other fences that are just transparent blocks with the chainlink fence.
+- There's a small sliver of "Grand Blvd Curve" under route 1 crossing into ferringwood (on the west bound side), I think its the "welcome to ferringwood sign"? Just change the name on the map.
+- There are street lights under the overpasses which clip into the bridges. Fix the "underpass streetlight" models so they fit under the underpass.
+- Also, the underpass supports should not be on top of roads, parking spots, etc. Audit the underpass supports so they have a clearing around them.
+
+# Gameplay
+- Place the current version of Blazed City somewhere. Also create an "About" dialog. We need to show the Developer & Publisher. The developer is Blazed Development (blazed.xyz) and the publisher is Blazed Publishing (blazed.xyz). The game is copyright Blazed Labs LLC. MIT License. 100% Free & Open Source (blazedlabs.com).  
+- Make sure the game is optimized so it loads fast and runs fast.
 
 Prompted at 12/29/26 6:30pm:
 # Highways

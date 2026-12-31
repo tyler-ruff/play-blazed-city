@@ -21,7 +21,7 @@ canvas#g{display:block;background:#9ec9e8}#boot{position:fixed;inset:0;z-index:9
 <canvas id="g"></canvas>
 <svg id="xh" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3v8M15 19v8M3 15h8M19 15h8" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="1.6" fill="#ff4d3d"/></svg>
 <div class="p" id="hud"><b>Blazed City</b><br><span id="sc">Knockouts: 0</span><br>Weapon: <span id="wp">Fists</span><br>Cash: $<span id="cs">0</span><div id="hb"><i id="hf"></i></div><div style="width:150px;height:6px;background:#333;border-radius:3px;margin-top:3px"><i id="af" style="display:block;height:100%;width:0%;background:#3d9bff;border-radius:3px"></i></div><div id="jb" style="color:#ffd23f;font-size:13px;margin-top:4px"></div><div id="rd" style="font-size:12px"></div><div id="st"></div></div>
-<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Buses: T at a stop boards the bus that is stopped there ($2), T on board requests your stop, T inside a bus terminal buys a day pass. Trucks: U unhooks or hooks up a trailer. Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
+<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Buses: T at a stop boards the bus that is stopped there ($2), T on board requests your stop, T inside a bus terminal buys a day pass. Trucks: U unhooks or hooks up a trailer. I: About (version, credits, license). Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
 <div class="p" id="pr"></div><div class="p" id="tt" style="left:50%;top:22%;transform:translateX(-50%);color:#7dff9a;font-size:18px;display:none"></div><div class="p" id="shopm" style="left:50%;top:30%;transform:translateX(-50%);display:none;font-size:15px;line-height:1.7"></div><div id="pause" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,18,.94);z-index:9;gap:8px"><div style="font-size:15px"><b style="color:#ffb02e">Map</b> &nbsp; scroll to zoom, drag to pan, hover for street names. Yellow: courier, green: race, pink: bounty, white: shops and terminal, blue: cops and fishing. Press M or Esc to resume.</div><canvas id="bigmap" style="max-width:94vw;max-height:80vh;border-radius:8px;border:2px solid #fff3"></canvas></div><div id="msg"></div>
 <canvas id="mm" width="180" height="180"></canvas>
 <select id="sel" aria-label="Map"></select>
@@ -618,7 +618,7 @@ function roadExtras(i,j,x,z,n,it,c){
  if(it){for(const d of n){const ow2=OW[ch(i+d[0],j+d[1])];if(ow2){if(ow2[0]===-d[0]&&ow2[1]===-d[1]){const bx3=x+d[0]*14.6,bz3=z+d[1]*14.6;W.add(d[0]?flat(.5,19,wht,bx3,bz3,.06):flat(19,.5,wht,bx3,bz3,.06))}continue}const sx2=x+d[0]*14.6+5*d[1],sz2=z+d[1]*14.6-5*d[0];W.add(d[0]?flat(.5,9,wht,sx2,sz2,.06):flat(9,.5,wht,sx2,sz2,.06))}
   for(const [sx,sz] of[[1,1],[-1,1],[1,-1],[-1,-1]]){if(isRoad(i+sx,j+sz))continue;const px=x+sx*10.6,pz=z+sz*10.6,nc=stName('c',i,j),nr=stName('r',i,j);if(!free(px,pz)||!free(px+sx*3.4,pz)||!free(px,pz+sz*3.4))continue;
    if(nc||nr){const sa=sx===1&&sz===-1?[1,0]:sx===-1&&sz===1?[-1,0]:sx===1&&sz===1?[0,1]:[0,-1],hasStop=n.some(d=>d[0]===sa[0]&&d[1]===sa[1])&&!isRoad(i+sa[0]+sa[1],j+sa[1]-sa[0]);
-    let qx=px,qz=pz,y0=3.6;if(hasStop){qx=x+sa[0]*14.6+sa[1]*10.7;qz=z+sa[1]*14.6-sa[0]*10.7;y0=4.5;W.add(cyl(.07,.07,1.9,M(0x6a6a6a),qx,4.05,qz,6))}else{W.add(cyl(.07,.07,3.9,dark,px,1.95,pz,6));col(px,pz,.3,4)}
+    let qx=px,qz=pz,y0=3.6;if(hasStop){qx=x+sa[0]*14.6+sa[1]*10.7;qz=z+sa[1]*14.6-sa[0]*10.7;y0=4.5;W.add(cyl(.07,.07,5,M(0x6a6a6a),qx,2.5,qz,6));col(qx,qz,.25,5)}else{W.add(cyl(.07,.07,3.9,dark,px,1.95,pz,6));col(px,pz,.3,4)}
     const bl=(t,py,bx2,bz2,ry)=>{const b=new V.Mesh(new V.PlaneGeometry(3.4,.62),bladeMat(t));b.rotation.y=ry;b.position.set(bx2,py,bz2);W.add(b)};
     if(nr)bl(nr,y0+.6,qx+sx*1.7,qz,0);if(nc)bl(nc,y0,qx,qz+sz*1.7,Math.PI/2)}break}}
  else if(n.length===2&&n[0][0]+n[1][0]===0&&n[0][1]+n[1][1]===0&&(i*3+j*5)%13===0){const ax=n[0],sd=[[1,0],[-1,0],[0,1],[0,-1]].find(d=>d[0]*ax[0]+d[1]*ax[1]===0&&!isRoad(i+d[0],j+d[1]));
@@ -1043,8 +1043,8 @@ function buildAllHW(roads){JN=[];const L2=[];for(const def of L.hw||[])L2.push([
   H.gap=new Uint8Array(H.n);for(const cr of H.cross)for(let k=Math.max(0,cr.s-10);k<=Math.min(H.n-1,cr.s+10);k++)H.gap[k]=1;
   {const rs=def.rs||[0,1];H.s0=Math.floor((H.n-2)*rs[0]);H.s1=Math.floor((H.n-2)*rs[1])}buildHW(W,def,H);HW.push(H)}
  // piers: skip any spot where another, lower deck passes
- const lowerDeck=(x,z,y)=>{for(const G of HW)for(let k=0;k<G.n;k++){const q=G.s[k];if(q.y>y-2.5)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>G.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(G.wk?G.wk[k]:G.hw)+2.5)return true}return false};
- for(const H of HW){const s=H.s,w2=k=>H.wk?H.wk[k]:H.hw,dy=H.dyP||0;for(let k=10;k<H.n;k+=14){const q=s[k],hk=w2(k);if(q.y>2.5&&hk>1.5&&!nearRd(q.x,q.z)&&!nearRail(q.x,q.z)&&!nearWater(q.x,q.z)&&!inBld(q.x,q.z,3.5)&&!lowerDeck(q.x,q.z,q.y)){const cap=bx(hk*2-2,1,2.4,conc,q.x,q.y+dy-1.9,q.z);cap.rotation.y=Math.atan2(-q.tx,-q.tz);W.add(cyl(1.1,1.4,q.y-2.4,conc,q.x,(q.y-2.4)/2,q.z,12),cap);col(q.x,q.z,1.5,q.y-1.4)}}}
+ const lowerDeck=(x,z,y)=>lowerDeckG(x,z,y);
+ for(const H of HW){const s=H.s,w2=k=>H.wk?H.wk[k]:H.hw,dy=H.dyP||0;for(let k0=10;k0<H.n;k0+=14){const k=pierK(H,k0),q=s[k],hk=w2(k);if(q.y>2.5&&hk>1.5&&!pierBad(q.x,q.z)&&!nearRd(q.x,q.z)&&!nearRail(q.x,q.z)&&!nearWater(q.x,q.z)&&!inBld(q.x,q.z,3.5)&&!lowerDeck(q.x,q.z,q.y)){const cap=bx(hk*2-2,1,2.4,conc,q.x,q.y+dy-1.9,q.z);cap.rotation.y=Math.atan2(-q.tx,-q.tz);W.add(cyl(1.1,1.4,q.y-2.4,conc,q.x,(q.y-2.4)/2,q.z,12),cap);col(q.x,q.z,1.5,q.y-1.4)}}}
  // painted gores, crash cushions at the physical nose, overhead guide signs before each exit
  for(const [def,H] of L2){if(!H.one||!H.gG)continue;const G=H.gG,L0=G.mw+8.4,ok=k=>H.att[k]&&H.gGk[k]===G&&Math.abs(H.gl[k])>L0+.12;
   runs(H.n,ok,(a,b)=>{const pt=(kk,inner)=>{const k=kk+a,q=H.s[k];if(inner){const hk=H.wk?H.wk[k]:H.hw;return[q.x+q.tz*hk,q.y+.13+(def.dy||0),q.z-q.tx*hk]}const m=H.gm[k]>=0?H.gm[k]:0,g=G.s[m],o=Math.sign(H.gl[k])*L0;return[g.x-g.tz*o,g.y+.12,g.z+g.tx*o]};
@@ -3502,6 +3502,142 @@ truckFilter=(o=>function(c,opts){if(!(c.p===VT.truck||c.p===VT.boxtruck)||c.rt||
 // a truck that starts out on a residential street is moved to a commercial one at load
 load=(o=>function(n){o(n);try{const F=truckField();const biz=L.roads.filter(([i,j])=>F.dist[j*L.w+i]===0&&nb(i,j).length===2);for(const c of cars){if(c.hw||c.parked||c.player||!Array.isArray(c.t)||!c.ai||!isTruckAny(c))continue;const [i,j]=c.t;if(F.dist[j*L.w+i]<=0)continue;
   const tgt=pick(biz);if(!tgt)break;const d=nb(tgt[0],tgt[1])[0];c.t=[tgt[0],tgt[1]];c.d=d;c.x=cx(tgt[0])-d[1]*4;c.z=cz(tgt[1])+d[0]*4;c.h=Math.atan2(d[0],d[1]);c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.h;pickNext(c);setWP(c);if(c.trl){c.trl.ax=NaN}}}catch(e){console.warn('truck move',e)}})(load);
+/* ---------- v24a: benches, one-way signs, sign poles ---------- */
+// ---- sitting next to someone: take the free end of the bench; a bench with two people on it is full ----
+function benchSitters(b){const out=[];if(typeof HANGERS==='undefined')return out;const cs=Math.cos(b.a),sn=Math.sin(b.a);
+ for(const p of HANGERS){if(!p.hang||!p.hang.sit||p.rm||p.down>0)continue;const dx=p.x-b.x,dz=p.z-b.z;if(Math.hypot(dx,dz)>1.6)continue;out.push(dx*cs-dz*sn)}return out}
+function toggleSit(){if(P.sit){P.sit=null;P.sitOff=0;P.o.g.position.y=0;P.o.u.ll.rotation.x=P.o.u.rl.rotation.x=0;toast('You stand up');return}
+ if(P.car||P.in||P.dead)return;let best=null,bd=2.4;for(const b of BENCH){const d=Math.hypot(b.x-P.x,b.z-P.z);if(d<bd){bd=d;best=b}}if(!best)return toast('No bench nearby');
+ const occ=benchSitters(best);if(occ.length>=2)return toast('That bench is full');
+ P.sitOff=occ.length?(occ[0]>0?-.65:.65):0;P.sit=best;toast('Sitting. Press C to stand up')}
+sitPose=(o=>function(){o();const b=P.sit;if(!b||!P.sitOff)return;P.x+=Math.cos(b.a)*P.sitOff;P.z-=Math.sin(b.a)*P.sitOff;P.o.position.x=P.x;P.o.position.z=P.z})(sitPose);
+// hangers never sit down on the bench the player is using
+hangSpawn=(o=>function(x,z,h,sit){if(sit&&P.sit&&Math.hypot(P.sit.x-x,P.sit.z-z)<1.6)return null;return o(x,z,h,sit)})(hangSpawn);
+
+// ---- one-way streets: stop signs and signal heads must face the traffic that actually comes ----
+const SIGNREC=[];
+stopSign=(o=>function(W2,x,z,ax,az){const n=W2.children.length;o(W2,x,z,ax,az);for(let k=n;k<W2.children.length;k++)SIGNREC.push({g:W2.children[k],x,z,kind:'stop'})})(stopSign);
+signal=(o=>function(W2,x,z,ax,az,type){const n=W2.children.length;o(W2,x,z,ax,az,type);if(type==='st'||type==='sj')for(let k=n;k<W2.children.length;k++)SIGNREC.push({g:W2.children[k],x,z,kind:'sig'})})(signal);
+function fixOneWaySigns(){let flipped=0;for(const r of SIGNREC){const g=r.g;if(!g||!g.parent)continue;const fx=Math.sin(g.rotation.y),fz=Math.cos(g.rotation.y);
+  // the road this head governs runs parallel to the way it faces; take the nearest such road tile
+  const i0=Math.round(r.x/T+L.w/2-.5),j0=Math.round(r.z/T+L.h/2-.5);let best=null,bd=1e9;
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const i=i0+a,j=j0+b;if(!isRoad(i,j)||isInt(i,j))continue;const n=nb(i,j);const ax2=n.some(d=>d[0])?[1,0]:[0,1];if(Math.abs(ax2[0]*fx+ax2[1]*fz)<.7)continue;
+   const d=Math.abs((r.x-cx(i))*ax2[1]-(r.z-cz(j))*ax2[0])+.3*Math.hypot(r.x-cx(i),r.z-cz(j));if(d<bd){bd=d;best=[i,j]}}
+  if(!best)continue;const ow=OW[ch(best[0],best[1])];if(!ow)continue;
+  // traffic reads the face while driving toward it, i.e. against the face direction
+  if(ow[0]*fx+ow[1]*fz>.5){g.rotation.y+=Math.PI;g.updateMatrix();flipped++}}
+ SIGNREC.length=0;return flipped}
+
+load=(o=>function(n){SIGNREC.length=0;o(n)})(load);
+// ---- map: the little patch holding the Ferringwood monument sign beside Route 1 is labelled for what it is ----
+const MONU=[];monumentSign=(o=>function(x,z,a){MONU.push([x,z]);return o(x,z,a)})(monumentSign);
+function nameMonumentTiles(){L.landmark=L.landmark||{};for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){if(ch(i,j)!=='j')continue;const x=cx(i),z=cz(j);if(MONU.some(m=>Math.hypot(m[0]-x,m[1]-z)<34))L.landmark[i+','+j]='Welcome to Ferringwood sign'}}
+load=(o=>function(n){MONU.length=0;o(n);try{nameMonumentTiles();L._owFlip=fixOneWaySigns()}catch(e){console.warn('v24a',e)}})(load);
+perfInit=(o=>function(){try{L._owFlip0=fixOneWaySigns()}catch(e){}o()})(perfInit);
+// ---- stuck pedestrians: after 5 s without progress, head for a different node (a dead-end node or a wedge spot used to hold them forever) ----
+pedWalk=(o=>function(p,dt){o(p,dt);if(p.hang||p.down>0||p.crossing||(p.wait>0)||(p.detour&&p.detour.wait))return;
+ p.wk=(p.wk||0)+dt;if(p.wk<1)return;p.wk=0;const d=Math.hypot(p.x-(p.wx0??1e9),p.z-(p.wz0??1e9));p.wx0=p.x;p.wz0=p.z;if(d>.5){p.wst=0;return}p.wst=(p.wst||0)+1;if(p.wst<5)return;p.wst=0;
+ let best=-1,bd=1e9;for(let k=0;k<PN.length;k++){const N=PN[k];if(!N.ok||k===p.tgt||k===p.node||!N.e.length)continue;const dd=(N.x-p.x)**2+(N.z-p.z)**2;if(dd<bd&&dd>4){bd=dd;best=k}}
+ if(best>=0){p.node=best;p.tgt=best;p.prev=-1;p.detour=null}})(pedWalk);
+/* ---------- v24b: alleys without fence clashes; chain-link instead of see-through blocks ---------- */
+function alley(x,z,i,j){const ns=isRoad(i,j-1)||isRoad(i,j+1)||ch(i,j-1)==='L'||ch(i,j+1)==='L',ax=ns?[0,1]:[1,0],px=ns?[1,0]:[0,1];
+ const at=(a,l)=>[x+ax[0]*a+px[0]*l,z+ax[1]*a+px[1]*l],F=(w,l,m,a,o,y)=>{const [qx,qz]=at(a,o);W.add(ns?flat(w,l,m,qx,qz,y):flat(l,w,m,qx,qz,y))};
+ const hsh=(i*73856093^j*19349663)>>>0,r=k=>((hsh>>>k)&255)/255,AW=2.4;
+ const lotSide=s=>{const a=i+px[0]*s,b=j+px[1]*s;return ch(a,b)==='Q'||isRoad(a,b)};
+ for(const s of[-1,1])F(T/2-AW,T,lotSide(s)?padM(0x3c3f44):padM(0x8d8b84),0,s*(AW+(T/2-AW)/2),.25);
+ F(AW*2,T,padM(0x45484c),0,0,.255);F(.5,T,padM(0x5e605f),0,0,.262);
+ for(let k=0;k<3;k++){if(r(k*3)<.45)continue;F(.9+r(k*3+1)*1.6,1.4+r(k*3+2)*3,padM(0x3a3c40),-8+k*7,(r(k*5)-.5)*2.4,.258)}
+ const [mx0,mz0]=at((r(9)-.5)*10,0);W.add(flat(.8,.8,M(0x1b1b1b),mx0,mz0,.266));
+ // building side: dumpster + cans at one end, maybe a parked car at the other end; a fence only now and then, at the very back
+ let carDone=false;
+ for(const s of[-1,1]){if(lotSide(s))continue;const flip=r(12+s)<.5?1:-1;
+  if(r(13+s)<.7){const da=-6*flip,[dx2,dz2]=at(da,s*(AW+1.1));const d=bx(1.4,1.3,2.6,M(pick([0x2c6b3a,0x2f4f8f,0x555a5e])),dx2,.9,dz2),lid=bx(1.5,.12,2.7,dark,dx2,1.6,dz2);if(!ns){d.rotation.y=lid.rotation.y=Math.PI/2}W.add(d,lid);col(dx2,dz2,1.3,1.7);
+   for(let k=0;k<2;k++){const [cx2,cz2]=at(da+flip*(2.1+k*.8),s*(AW+.7));W.add(cyl(.32,.28,1,M(0x3d4a3d),cx2,.75,cz2,8));col(cx2,cz2,.35,1.1)}}
+  if(!carDone&&(i*5+j*3)%4===0){carDone=true;const [vx,vz]=at(5*flip,s*(AW+1.7));const v=mkVeh(pick(['pickup','suv','sedan']),vcol());v.x=vx;v.z=vz;v.h=ns?0:Math.PI/2;cars.push(v)}
+  if(r(17+s)<.18){const fo=s*(T/2-.6);const [fx,fz]=at(0,fo);const f=new V.Mesh(new V.PlaneGeometry(T,1.9),fenceM());f.position.set(fx,1.2,fz);f.rotation.y=ns?Math.PI/2:0;W.add(f);
+   for(let a=-T/2;a<=T/2+.01;a+=2.5){const [px2,pz2]=at(Math.min(a,T/2-.05),fo);W.add(cyl(.04,.04,2,M(0x8a8f94),px2,1.25,pz2,5))}}}
+ // wooden utility pole mid-block, on the building side, clear of the dumpster and car ends
+ if((i+j)%2===0){const s=lotSide(1)?-1:1,[ux,uz]=at(0,s*(AW+.35));W.add(cyl(.16,.2,9,M(0x5a4632),ux,4.75,uz,7),bx(.12,.12,1.6,dark,ux-px[0]*s*.8,8.2,uz-px[1]*s*.8),bx(.5,.18,.3,new V.MeshBasicMaterial({color:0xfff2b0}),ux-px[0]*s*1.6,8.1,uz-px[1]*s*1.6));col(ux,uz,.25,9)}
+ if(r(20)<.35){const s=lotSide(-1)?1:-1;if(!lotSide(s)){const [nx2,nz2]=at(2.4,s*(AW+.3));const sg=woodSign('NO PARKING|ANY TIME',.6,.8,'#ffffff','#c23b3b');sg.position.set(nx2,2.2,nz2);sg.rotation.y=ns?(s>0?-Math.PI/2:Math.PI/2):(s>0?Math.PI:0);W.add(sg,cyl(.04,.04,2.3,dark,nx2,1.15,nz2,5))}}}
+
+// ---- every see-through grey block fence becomes chain-link (with a top rail and posts drawn in) ----
+const CLM=new Map();let CLTEX=null;
+function chainTex(){if(CLTEX)return CLTEX;const c=document.createElement('canvas');c.width=128;c.height=128;const q=c.getContext('2d');q.clearRect(0,0,128,128);
+ q.strokeStyle='rgba(176,182,188,.95)';q.lineWidth=1.6;for(let k=-128;k<256;k+=9){q.beginPath();q.moveTo(k,6);q.lineTo(k+122,128);q.stroke();q.beginPath();q.moveTo(k+122,6);q.lineTo(k,128);q.stroke()}
+ q.fillStyle='#9aa0a6';q.fillRect(0,0,128,6);q.fillRect(0,0,6,128);CLTEX=c;return c}
+function chainMat(len,h){const key=Math.round(len*2)+'x'+Math.round(h*2);let m=CLM.get(key);if(m)return m;const t=new V.CanvasTexture(chainTex());t.wrapS=t.wrapT=V.RepeatWrapping;t.repeat.set(Math.max(1,Math.round(len/2.5)),Math.max(1,Math.round(h/2)));
+ m=new V.MeshLambertMaterial({map:t,transparent:true,alphaTest:.25,side:V.DoubleSide});CLM.set(key,m);return m}
+function chainLinkFences(){let n=0;const list=[];W.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry'||Array.isArray(o.material))return;const m=o.material;if(!m.transparent||m.map||!(m.opacity>.3&&m.opacity<.8))return;const c=m.color;if(!c||Math.abs(c.r-c.b)>.08||c.r<.45||c.r>.65)return;
+  const p=o.geometry.parameters,sx=p.width*o.scale.x,sy=p.height*o.scale.y,sz=p.depth*o.scale.z;if(sy<.8||Math.min(sx,sz)>.3||Math.max(sx,sz)<1)return;list.push([o,sx,sy,sz])});
+ for(const [o,sx,sy,sz] of list){const len=Math.max(sx,sz),pl=new V.Mesh(new V.PlaneGeometry(len,sy),chainMat(len,sy));pl.position.copy(o.position);pl.quaternion.copy(o.quaternion);if(sz>sx)pl.rotateY(Math.PI/2);o.parent.add(pl);o.parent.remove(o);n++}
+ return n}
+perfInit=(o=>function(){try{L._chain=chainLinkFences()}catch(e){console.warn('chain',e)}o()})(perfInit);
+/* ---------- v24c: underpasses - lights that fit, piers with clearance; version + About ---------- */
+// lowest deck surface above height y0 at (x,z) (ignores at-grade roadways)
+function deckOverY(x,z,m,y0){if(typeof DLG==='undefined'||!DLG||DLG.hw!==HW)deckLow(x,z,m);let y=1e9;const R=DLG.wmax+m+4,a0=Math.floor((x-R)/16),a1=Math.floor((x+R)/16),b0=Math.floor((z-R)/16),b1=Math.floor((z+R)/16);
+ for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const l=DLG.cells.get(a+','+b);if(!l)continue;for(let n=0;n<l.length;n+=2){const H=l[n],k=l[n+1],q=H.s[k];if(q.y<=y0)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>H.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(H.wk?H.wk[k]:H.hw)+m&&q.y<y)y=q.y}}return y}
+const isBulb=m=>m.material===bulbMat||(m.material&&m.material.isMeshBasicMaterial&&m.material.color&&m.material.color.getHex()===0xfff2b0);
+// street lights whose pole or head would hit a bridge become underpass lights: a fixture hung from the deck soffit
+function underpassLights(){W.updateMatrixWorld(true);const b=new V.Box3(),out=[];let n=0;
+ for(const o of W.children){let bulb=null;o.traverse(m=>{if(m.isMesh&&isBulb(m))bulb=m});if(!bulb)continue;b.setFromObject(o);if(b.min.y>.8||b.max.y-b.min.y>14)continue;
+  const v=new V.Vector3();bulb.getWorldPosition(v);const px=o.position.x,pz=o.position.z;const dy=Math.min(deckOverY(px,pz,1.5,2.2),deckOverY(v.x,v.z,1.5,2.2),deckOverY((px+v.x)/2,(pz+v.z)/2,1.5,2.2));if(dy>60)continue;const soffit=dy-1.45;if(b.max.y<soffit-.15)continue;out.push([o,v.x,v.z,soffit,px,pz])}
+ const hang=M(0x2b2f33);for(const [o,x,z,sf,px,pz] of out){W.remove(o);
+  // drop the old pole's collider
+  for(let k=cols.length-1;k>=0;k--){const c=cols[k];if(c.r<=.5&&c.h>=5&&Math.hypot(c.x-px,c.z-pz)<.3){cols.splice(k,1);break}}
+  const y=Math.max(3,sf);W.add(bx(.12,.5,.12,hang,x,y-.25,z),bx(.9,.22,.5,hang,x,y-.6,z),bx(.8,.05,.42,bulbMat,x,y-.73,z));n++}
+ return n}
+// piers under elevated decks keep a clearing: never on (or within ~3.5 m of) a street, a parking lot, an alley,
+// a curve roadway, rail, or a station; a pier that would land on one slides along the deck to a clear spot
+function pierBad(x,z){for(let a=0;a<9;a++){const r=a?3.6:0,an=a*Math.PI/4,xx=x+Math.cos(an)*r,zz=z+Math.sin(an)*r,i=Math.round(xx/T+L.w/2-.5),j=Math.round(zz/T+L.h/2-.5),c=ch(i,j);
+  if(isRoad(i,j)||'QLjryuS'.includes(c)&&c!=='')return true;if(typeof JOGT!=='undefined'&&JOGT&&JOGT.has&&JOGT.has(i+','+j))return true}return false}
+function pierK(H,k0){for(const d of[0,3,-3,5,-5,7,-7]){const k=k0+d;if(k<2||k>=H.n-2)continue;const q=H.s[k];if(!pierBad(q.x,q.z)&&!nearRd(q.x,q.z))return k}return k0}
+// columns standing in an under-highway parking lot get a painted safety island; stalls and cars keep clear of it
+function pierIslands(){W.updateMatrixWorld(true);const v=new V.Vector3(),list=[];const yel=M(0xf2c61b);
+ W.traverse(o=>{if(!o.isMesh||o.geometry.type!=='CylinderGeometry')return;const p=o.geometry.parameters;if(p.radiusBottom<.9||p.height<2.5)return;o.getWorldPosition(v);if(v.y-p.height/2>.6)return;
+  const i=Math.round(v.x/T+L.w/2-.5),j=Math.round(v.z/T+L.h/2-.5);if(!(L.fk&&L.fk[i+','+j]==='Under-highway parking'))return;list.push([v.x,v.z,p.radiusBottom])});
+ for(const [x,z,r] of list){W.add(cyl(r+1.2,r+1.3,.3,conc,x,.2,z,16),cyl(r+1.25,r+1.25,.04,yel,x,.37,z,16),cyl(r+1.0,r+1.0,.05,conc,x,.38,z,16));
+  for(let k=0;k<4;k++){const an=k*Math.PI/2+Math.PI/4,bx2=x+Math.cos(an)*(r+1.6),bz=z+Math.sin(an)*(r+1.6);W.add(cyl(.12,.12,1,yel,bx2,.6,bz,8));col(bx2,bz,.2,1.1)}}
+ // parked cars that ended up touching an island are removed
+ let rm=0;for(let k=cars.length-1;k>=0;k--){const c=cars[k];if(!c.parked)continue;if(list.some(([x,z,r])=>Math.hypot(c.x-x,c.z-z)<r+3.2)){S.remove(c.m);cars.splice(k,1);rm++}}
+ return list.length}
+load=(o=>function(n){o(n);try{L._upl2=underpassLights()}catch(e){}})(load);
+perfInit=(o=>function(){try{L._upl=underpassLights()}catch(e){console.warn('upl',e)}try{L._isl=pierIslands()}catch(e){console.warn('isl',e)}o()})(perfInit);
+
+/* ---- version + About ---- */
+const BC_VERSION='1.24.0',BC_BUILD='v24 · 2026-12-30';
+(function aboutUI(){const css=document.createElement('style');css.textContent=`#ver{position:fixed;top:50px;right:12px;z-index:8;background:var(--pn,rgba(20,26,32,.8));color:var(--fg,#eee);border:0;border-radius:8px;padding:4px 10px;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85}#ver:hover{opacity:1}
+#about{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(8,12,16,.78)}#about .card{background:#141a20;color:#e9eef2;border:1px solid #ffffff22;border-radius:14px;padding:22px 26px;max-width:440px;width:92vw;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0008}
+#about h2{margin:0 0 2px;font-size:22px;letter-spacing:.06em}#about .v{opacity:.7;margin-bottom:14px}#about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}#about dt{opacity:.65}#about dd{margin:0}#about a{color:#ffb02e;text-decoration:none}#about a:hover{text-decoration:underline}
+#about details{margin-top:8px;font-size:12px;opacity:.85}#about pre{white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;max-height:180px;overflow:auto;background:#0c1014;padding:8px;border-radius:8px}#about button{margin-top:14px;background:#ffb02e;color:#111;border:0;border-radius:8px;padding:7px 16px;font:600 13px system-ui;cursor:pointer}`;document.head.appendChild(css);
+ const b=document.createElement('button');b.id='ver';b.textContent='v'+BC_VERSION+' · About';b.title='About Blazed City (I)';document.body.appendChild(b);
+ const d=document.createElement('div');d.id='about';d.innerHTML=`<div class="card" role="dialog" aria-label="About Blazed City"><h2>BLAZED CITY</h2><div class="v">Version ${BC_VERSION} (${BC_BUILD})</div>
+ <dl><dt>Developer</dt><dd>Blazed Development · <a href="https://blazed.xyz" target="_blank" rel="noopener">blazed.xyz</a></dd><dt>Publisher</dt><dd>Blazed Publishing · <a href="https://blazed.xyz" target="_blank" rel="noopener">blazed.xyz</a></dd>
+ <dt>Copyright</dt><dd>© 2026 Blazed Labs LLC</dd><dt>License</dt><dd>MIT License</dd><dt>Source</dt><dd>100% Free &amp; Open Source · <a href="https://blazedlabs.com" target="_blank" rel="noopener">blazedlabs.com</a></dd></dl>
+ <details><summary>MIT License text</summary><pre>MIT License
+
+Copyright (c) 2026 Blazed Labs LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+ <button id="aboutX">Close</button></div>`;document.body.appendChild(d);
+ let was=false;const open=()=>{was=paused;paused=true;d.style.display='flex'},close=()=>{d.style.display='none';paused=was};
+ b.addEventListener('click',open);d.addEventListener('click',e=>{if(e.target===d||e.target.id==='aboutX')close()});
+ addEventListener('keydown',e=>{if(d.style.display==='flex'){if(e.code==='Escape'||e.code==='KeyI'){close();e.stopImmediatePropagation();e.preventDefault()}return}if(e.code==='KeyI'&&!e.repeat&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))open()},true);
+ const boot=document.getElementById('boot');if(boot)boot.innerHTML='<div style="text-align:center">BLAZED CITY<div style="font:500 13px system-ui;letter-spacing:.04em;opacity:.7;margin-top:6px">v'+BC_VERSION+' · Blazed Development</div></div>';
+ document.title='Blazed City v'+BC_VERSION})();
+
+/* ---- load speed: deck lookups through a spatial grid instead of scanning every highway sample ---- */
+const HGC=new WeakMap();
+function hGrid(list){const tot=list.reduce((s,H)=>s+H.n,0);let g=HGC.get(list);if(g&&g.tot===tot&&g.len===list.length)return g;g={tot,len:list.length,cells:new Map(),wmax:0};
+ for(const H of list){for(let k=0;k<H.n;k++){const q=H.s[k],w=(H.wk?H.wk[k]:H.hw)+H.sp+3;if(w>g.wmax)g.wmax=w;const a0=Math.floor((q.x-w)/16),a1=Math.floor((q.x+w)/16),b0=Math.floor((q.z-w)/16),b1=Math.floor((q.z+w)/16);
+  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const key=a*65536+b;let l=g.cells.get(key);if(!l)g.cells.set(key,l=[]);l.push(H,k)}}}HGC.set(list,g);return g}
+function hgAny(list,x,z,m,test){const g=hGrid(list),l=g.cells.get(Math.floor(x/16)*65536+Math.floor(z/16));if(!l)return false;
+ for(let n=0;n<l.length;n+=2){const H=l[n],k=l[n+1],q=H.s[k];if(!test(q))continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>H.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(H.wk?H.wk[k]:H.hw)+m)return true}return false}
+function deckOver(x,z,lo,hi){return hgAny(ALLH,x,z,1,q=>q.y>=lo&&q.y<=hi)}
+function lowerDeckG(x,z,y){return hgAny(HW,x,z,2.5,q=>q.y<=y-2.5)}
 /* ---------- v21c: performance - merge what is built after the main merge ---------- */
 // signals (postLoad14), bus stop shelters and terminals (busSetup) are added after perfInit ran,
 // so each of their thousands of little meshes was its own draw call and its own per-frame matrix update.
