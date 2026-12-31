@@ -1,7 +1,5 @@
 To add to Blazed City:
 
-I have an idea, maybe Route 1 north instead of glitching out and dropping you on the map or messing with the 0 index, why not make that transport you to another map. Create another map which uses the same assets (and some new ones) as the current map, and crossing the boundry of y position 0 on the current map transports you to the "North+1" map. Give it a better name.
-
 # Highways
 
 # Airport
@@ -24,6 +22,30 @@ I have an idea, maybe Route 1 north instead of glitching out and dropping you on
 
 -----------------------------
 
+
+Prompted at 12/31/26 4:50pm:
+# Bugs
+- There are trees clipping through the raised highway at route 1 north of the airport. remove the trees under the highway.
+- The first exit in pinecrest hills is completely glitching. Fix it. There's also a brown item which not only clips, but keeps the player from exiting the exit. Ensure there are no objects which will clip which are under the raised highway. The exit is also blocked with trees and inaccessable? Please fix this, it is unacceptable.
+- Fix the "M" big map so it shows the current map where the player is.
+
+
+Prompted at: 12/31/26 4:12pm:
+I have an idea, maybe Route 1 north instead of glitching out and dropping you on the map or messing with the 0 index, why not make that transport you to another map. Create another map which uses the same assets (and some new ones) as the current map, and crossing the boundry of y position 0 on the current map transports you to the "North+1" map. Give it a good name. Make it have a route 1 begining in the south of the map exactly where (on the x coordinate) the Blazed route 1 exits. Include that gas station/rest area you developed in the "inter space" between the two metro areas. The metro-ish area of the north map will be suburban just like ferringwood, but it will have more woods, a little less stores, different landmarks, etc. Also do this with the left ajacent tile and over there we will create another suburb/farming community. Also connect a few local roads near the airport, north blazed city, and west ferringwood to the new perimeter maps (once the player travels to the edge, it "teleports" them to the ajacent map, but try to make the transition look and feel seamless (by keeping consistentcy between the maps).
+
+# Highways
+- Add a blinker mechanic, all NPC cars should use their blinker when turning.
+
+# Map
+- The wall around ferringwood state fairground should be a chainlink fence, from now on make sure to use the chainlink fence from the last iteration instead of that transparent block, realism needs to be an objective.
+
+# Bugs
+- I saw an NPC trying to cross the road who froze in place. Fix this bug.
+- There was an instance where a bus ran directly into a car and they were glitching together. Make a mechanic where if that happens, one or both of the vehicles backs up and unknots themselves. They eventually recovered, I think it might be related to busses stopping at bus stops because this was on a bus route.
+- At the intersection of town line road and grand blvd in ferringwood, town line road is incorrectly labeled as "grand blvd".
+
+# Gameplay
+- Make sure the game is optimized so it loads fast and runs fast.
 
 Prompted at 12/30/26 6:59pm:
 # Bugs

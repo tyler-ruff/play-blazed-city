@@ -21,7 +21,7 @@ canvas#g{display:block;background:#9ec9e8}#boot{position:fixed;inset:0;z-index:9
 <canvas id="g"></canvas>
 <svg id="xh" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3v8M15 19v8M3 15h8M19 15h8" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="1.6" fill="#ff4d3d"/></svg>
 <div class="p" id="hud"><b>Blazed City</b><br><span id="sc">Knockouts: 0</span><br>Weapon: <span id="wp">Fists</span><br>Cash: $<span id="cs">0</span><div id="hb"><i id="hf"></i></div><div style="width:150px;height:6px;background:#333;border-radius:3px;margin-top:3px"><i id="af" style="display:block;height:100%;width:0%;background:#3d9bff;border-radius:3px"></i></div><div id="jb" style="color:#ffd23f;font-size:13px;margin-top:4px"></div><div id="rd" style="font-size:12px"></div><div id="st"></div></div>
-<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Buses: T at a stop boards the bus that is stopped there ($2), T on board requests your stop, T inside a bus terminal buys a day pass. Trucks: U unhooks or hooks up a trailer. I: About (version, credits, license). Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
+<div class="p" id="help">WASD move, Shift run, Space jump. Click to capture mouse, then click to punch or shoot (X also fires). 1 Fists, 2 Pistol, 3 SMG, 4 Shotgun, or mouse wheel. F gets in or out of a vehicle or enters a shop. Aim a gun at a clerk to rob the till. At a counter, B browses what the shop sells and number keys buy. R changes the car radio. M opens the full map and pauses the game. The airport terminal sells flights: buy a ticket, check your bag, then board at the gate. Walk into the yellow beam for a courier job, and grab glowing cubes for cash, health and armor. Driving: W/S gas and brake, A/D steer. Q/E turn camera. C sits on a bench. Buses: T at a stop boards the bus that is stopped there ($2), T on board requests your stop, T inside a bus terminal buys a day pass. Trucks: U unhooks or hooks up a trailer. I: About (version, credits, license). Travel: drive off the north edge (or up Route 1) to Pinecrest Hills, off the west edge (Grand Blvd, County Rd 9, Route 1) to Millbrook Township. Blazed Rail trains run Airport - Blazed City Central - Magnolia - Ferringwood; stay off the tracks when the crossing lights flash. At a Woodrow Mutual teller, ATM or banker's desk, B opens your bank account (deposits, bonds, stocks); trade stocks at the Blazed Stock Exchange and buy rental property at Mazelow Realty.</div>
 <div class="p" id="pr"></div><div class="p" id="tt" style="left:50%;top:22%;transform:translateX(-50%);color:#7dff9a;font-size:18px;display:none"></div><div class="p" id="shopm" style="left:50%;top:30%;transform:translateX(-50%);display:none;font-size:15px;line-height:1.7"></div><div id="pause" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,18,.94);z-index:9;gap:8px"><div style="font-size:15px"><b style="color:#ffb02e">Map</b> &nbsp; scroll to zoom, drag to pan, hover for street names. Yellow: courier, green: race, pink: bounty, white: shops and terminal, blue: cops and fishing. Press M or Esc to resume.</div><canvas id="bigmap" style="max-width:94vw;max-height:80vh;border-radius:8px;border:2px solid #fff3"></canvas></div><div id="msg"></div>
 <canvas id="mm" width="180" height="180"></canvas>
 <select id="sel" aria-label="Map"></select>
@@ -1836,7 +1836,7 @@ function farmersMarket(i,j){const b=blockOf(i,j,'m'),B=blockBox(b),x=B.cx,z=B.cz
  W.add(g);for(const pz of[top,top+16])blds.push({x0:x-(B.W-16)/2-.4,x1:x-(B.W-16)/2+.4,z0:z+pz-5,z1:z+pz+5,h:6});L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood Farmers Market'}
 // ---- state fair grounds: gate, Ferris wheel, carousel, midway tents, grandstand and dirt track, livestock barns ----
 function fairGrounds(i,j){const b=blockOf(i,j,'g'),B=blockBox(b),x=B.cx,z=B.cz,f=frontDir(b),a=Math.atan2(f[0],f[1]),g=new V.Group();g.position.set(x,.25,z);
- W.add(flat(B.W,B.D,M(0x8fb86a),x,z,.22));const W2=B.W/2,D2=B.D/2,fence=M(0xdedede);
+ W.add(flat(B.W,B.D,M(0x8fb86a),x,z,.22));const W2=B.W/2,D2=B.D/2,fence=Object.assign(new V.MeshLambertMaterial({color:0xdedede}),{userData:{fence:1}});
  for(const [px,pz,w,d] of[[0,-D2+1,B.W-2,.15],[0,D2-1,B.W-2,.15],[-W2+1,0,.15,B.D-2],[W2-1,0,.15,B.D-2]]){if(Math.abs(px)>1&&Math.sign(px)===Math.sign(f[0])&&!f[1]){for(const s of[-1,1])g.add(bx(.15,1.6,(B.D-30)/2,fence,px,.8,s*(B.D/4+7.5)));continue}if(Math.abs(pz)>1&&Math.sign(pz)===Math.sign(f[1])&&!f[0]){for(const s of[-1,1])g.add(bx((B.W-30)/2,1.6,.15,fence,s*(B.W/4+7.5),.8,pz));continue}g.add(bx(w,1.6,d,fence,px,.8,pz))}
  // entrance arch toward the street
  {const gx=f[0]*(W2-2),gz=f[1]*(D2-2),ga=new V.Group();ga.position.set(gx,0,gz);ga.rotation.y=a;ga.add(bx(.8,9,.8,M(0xc23b3b),-8,4.5,0),bx(.8,9,.8,M(0xc23b3b),8,4.5,0));const s=woodSign('FERRINGWOOD|STATE FAIR GROUNDS',15,3.2,'#c23b3b','#fff4c2');s.position.set(0,8.4,.45);ga.add(s);g.add(ga)}
@@ -3268,7 +3268,7 @@ function lane(c){const d=c.d,e=c.dn||d,turn=d[0]*e[1]-d[1]*e[0],n=c.n,t=c.t,nI=i
   else if(!tI&&!c.rt&&!isLong(c)&&!isInt(n[0]+d[0],n[1]+d[1])&&Math.random()<.02){const o=c.lk==='L'?'R':'L';if(laneClear(c,m,o))c.lk=o}}
  return LOFF[m][c.lk]}
 // turn choice respects the lane: a car in the right lane goes straight or right, one in the left lane straight or left
-function plan(c){let o=(chasing(c)?nb:mv)(c.n[0],c.n[1]).filter(d=>!(d[0]===-c.d[0]&&d[1]===-c.d[1]));if(!o.length)o=[[-c.d[0],-c.d[1]]];
+function plan(c){let o=(chasing(c)?nb:mv)(c.n[0],c.n[1]).filter(d=>!(d[0]===-c.d[0]&&d[1]===-c.d[1])&&c.n[0]+d[0]>=0&&c.n[1]+d[1]>=0&&c.n[0]+d[0]<L.w&&c.n[1]+d[1]<L.h);if(!o.length)o=[[-c.d[0],-c.d[1]]];
  if(o.length>1&&typeof truckFilter==='function')o=truckFilter(c,o);
  if(!chasing(c)&&o.length>1&&isInt(c.n[0],c.n[1])){const m=approachKind(c);if(m){if(!c.lk)c.lk=initSide(c,m);const d=c.d,f=o.filter(e=>{const tr=d[0]*e[1]-d[1]*e[0];return c.lk==='R'?tr>=0:tr<=0});if(f.length)o=f}}
  c.dn=choose(c,o,c.n)}
@@ -3567,9 +3567,11 @@ function chainTex(){if(CLTEX)return CLTEX;const c=document.createElement('canvas
  q.fillStyle='#9aa0a6';q.fillRect(0,0,128,6);q.fillRect(0,0,6,128);CLTEX=c;return c}
 function chainMat(len,h){const key=Math.round(len*2)+'x'+Math.round(h*2);let m=CLM.get(key);if(m)return m;const t=new V.CanvasTexture(chainTex());t.wrapS=t.wrapT=V.RepeatWrapping;t.repeat.set(Math.max(1,Math.round(len/2.5)),Math.max(1,Math.round(h/2)));
  m=new V.MeshLambertMaterial({map:t,transparent:true,alphaTest:.25,side:V.DoubleSide});CLM.set(key,m);return m}
-function chainLinkFences(){let n=0;const list=[];W.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry'||Array.isArray(o.material))return;const m=o.material;if(!m.transparent||m.map||!(m.opacity>.3&&m.opacity<.8))return;const c=m.color;if(!c||Math.abs(c.r-c.b)>.08||c.r<.45||c.r>.65)return;
+function chainLinkFences(){let n=0;const list=[];W.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry'||Array.isArray(o.material))return;const m=o.material,tag=m.userData&&m.userData.fence;if(!tag){if(!m.transparent||m.map||!(m.opacity>.3&&m.opacity<.8))return;const c=m.color;if(!c||Math.abs(c.r-c.b)>.08||c.r<.45||c.r>.65)return}
   const p=o.geometry.parameters,sx=p.width*o.scale.x,sy=p.height*o.scale.y,sz=p.depth*o.scale.z;if(sy<.8||Math.min(sx,sz)>.3||Math.max(sx,sz)<1)return;list.push([o,sx,sy,sz])});
- for(const [o,sx,sy,sz] of list){const len=Math.max(sx,sz),pl=new V.Mesh(new V.PlaneGeometry(len,sy),chainMat(len,sy));pl.position.copy(o.position);pl.quaternion.copy(o.quaternion);if(sz>sx)pl.rotateY(Math.PI/2);o.parent.add(pl);o.parent.remove(o);n++}
+ const dead=new Set(),pars=new Set();for(const [o,sx,sy,sz] of list){const len=Math.max(sx,sz),pl=new V.Mesh(new V.PlaneGeometry(len,sy),chainMat(len,sy));pl.position.copy(o.position);pl.quaternion.copy(o.quaternion);if(sz>sx)pl.rotateY(Math.PI/2);o.parent.add(pl);dead.add(o);pars.add(o.parent);n++}
+ // remove in one pass per parent (Object3D.remove is a linear search each time)
+ for(const p of pars){p.children=p.children.filter(c=>{if(dead.has(c)){c.parent=null;return false}return true})}
  return n}
 perfInit=(o=>function(){try{L._chain=chainLinkFences()}catch(e){console.warn('chain',e)}o()})(perfInit);
 /* ---------- v24c: underpasses - lights that fit, piers with clearance; version + About ---------- */
@@ -3604,7 +3606,7 @@ load=(o=>function(n){o(n);try{L._upl2=underpassLights()}catch(e){}})(load);
 perfInit=(o=>function(){try{L._upl=underpassLights()}catch(e){console.warn('upl',e)}try{L._isl=pierIslands()}catch(e){console.warn('isl',e)}o()})(perfInit);
 
 /* ---- version + About ---- */
-const BC_VERSION='1.24.0',BC_BUILD='v24 · 2026-12-30';
+const BC_VERSION='1.1.1',BC_BUILD='2026-12-31';
 (function aboutUI(){const css=document.createElement('style');css.textContent=`#ver{position:fixed;top:50px;right:12px;z-index:8;background:var(--pn,rgba(20,26,32,.8));color:var(--fg,#eee);border:0;border-radius:8px;padding:4px 10px;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85}#ver:hover{opacity:1}
 #about{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(8,12,16,.78)}#about .card{background:#141a20;color:#e9eef2;border:1px solid #ffffff22;border-radius:14px;padding:22px 26px;max-width:440px;width:92vw;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0008}
 #about h2{margin:0 0 2px;font-size:22px;letter-spacing:.06em}#about .v{opacity:.7;margin-bottom:14px}#about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}#about dt{opacity:.65}#about dd{margin:0}#about a{color:#ffb02e;text-decoration:none}#about a:hover{text-decoration:underline}
@@ -3638,6 +3640,313 @@ function hgAny(list,x,z,m,test){const g=hGrid(list),l=g.cells.get(Math.floor(x/1
  for(let n=0;n<l.length;n+=2){const H=l[n],k=l[n+1],q=H.s[k];if(!test(q))continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)>H.sp)continue;if(Math.abs(-dx*q.tz+dz*q.tx)<(H.wk?H.wk[k]:H.hw)+m)return true}return false}
 function deckOver(x,z,lo,hi){return hgAny(ALLH,x,z,1,q=>q.y>=lo&&q.y<=hi)}
 function lowerDeckG(x,z,y){return hgAny(HW,x,z,2.5,q=>q.y<=y-2.5)}
+/* ---------- v25a (1.1.0): the world grows - Pinecrest Hills to the north, Millbrook Township to the west ---------- */
+// Each neighbour map shares one row (or column) with Blazed City: Pinecrest's bottom row is a copy of Blazed City's top row
+// (North Ave and the ends of the Ferringwood streets), Millbrook's right-hand column is a copy of Blazed City's left-hand column.
+// Crossing the far edge of that shared strip loads the neighbour and puts you at the same spot on it, same heading, same speed,
+// same car. Streets that reach the edge carry on in the next map; Route 1 carries on at the same height and lane position.
+const WORLD={town:{n:'pinecrest',w:'millbrook'},pinecrest:{s:'town'},millbrook:{e:'town'}};
+const MAPTITLE={town:'Blazed City',pinecrest:'Pinecrest Hills',millbrook:'Millbrook Township'};
+const NEXT_ROWS={},R1Z_TOWN=-745;// on Route 1 the hand-over happens past the off-map airport interchange
+function gridOf(w,h,f){const g=[];for(let j=0;j<h;j++){const r=[];for(let i=0;i<w;i++)r.push(f);g.push(r)}return g}
+const gset=(g,i,j,c)=>{if(g[j]&&i>=0&&i<g[j].length)g[j][i]=c};
+function gRect(g,i0,j0,i1,j1,c,keep){for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if(keep&&/[RAENWS]/.test(g[j]?.[i]||''))continue;gset(g,i,j,c)}}
+function gRoadV(g,i,j0,j1,c){for(let j=Math.min(j0,j1);j<=Math.max(j0,j1);j++)gset(g,i,j,c||'R')}
+function gRoadH(g,j,i0,i1,c){for(let i=Math.min(i0,i1);i<=Math.max(i0,i1);i++)gset(g,i,j,c||'R')}
+const isRd=c=>/[RAENWS]/.test(c||'');
+// houses along every street frontage, woods (or farm) behind them
+function gFrontage(g,i0,j0,i1,j1,front,back){for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const c=g[j][i];if(c!=='?')continue;const fr=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>isRd(g[j+b]?.[i+a]));g[j][i]=fr?front:back}}
+function townDef(){return MAPS.town}
+function r1Def(p){const d=Object.assign({},townDef().hw[0]);d.p=p;return d}
+function townColName(i){const t=MAPS.town;if(t.fn&&t.fn.c&&t.fn.c[i])return t.fn.c[i];return (typeof STN!=='undefined'&&STN.c[i-(t.xo||0)])||''}
+
+/* ===== Pinecrest Hills: wooded suburb north of Blazed City ===== */
+function genPinecrest(){const w=112,h=52,g=gridOf(w,h,'?'),top=townDef().rows[0];
+ // bottom row = Blazed City's top row (shared strip)
+ for(let i=0;i<w;i++)g[h-1][i]=top[i];
+ // the woods-and-fields belt between the two towns (rows 29-38)
+ for(let j=29;j<=h-2;j++)for(let i=0;i<w;i++)g[j][i]=((i*7+j*13)%9<2)?'f':'w';
+ gRect(g,0,30,12,46,'f');gRect(g,40,31,50,44,'f');gRect(g,96,30,111,46,'f');gRect(g,66,40,76,47,'f');
+ // Ferringwood streets carry on north (same columns, same names), and two Blazed City avenues
+ const fvc=[3,9,16,23,29,33];for(const i of fvc)gRoadV(g,i,4,h-2,i===16?'A':'R');gRoadV(g,64,4,h-2,'A');gRoadV(g,90,4,h-2,'A');
+ // suburb grid (rows 0-28)
+ const rowsE=[4,10,16,22,28],extra=[40,46,52,58,70,76,86,96,104];
+ for(const j of rowsE)gRoadH(g,j,3,104,j===16||j===28?'A':'R');for(const i of extra)gRoadV(g,i,4,28,'R');
+ gRoadH(g,33,52,96,'R');gRoadV(g,52,28,33,'R');gRoadV(g,96,28,33,'R');// Hollow Rd through the belt, the travel plaza exit
+ gRoadH(g,0,9,33,'R');gRoadV(g,9,0,4,'R');gRoadV(g,33,0,4,'R');// Lake Rd loop up top
+ // fill the suburb blocks: houses on the street, woods behind
+ gFrontage(g,0,0,w-1,28,'H','w');
+ // Pinecrest Village (shops round Pinecrest Ave & Laurel Ave), a little shopping centre, the church, the water tower
+ for(let j=13;j<=19;j++)for(let i=53;i<=63;i++){const c=g[j][i];if(c==='H')g[j][i]=(i+j)%3?'M':'b';else if(c==='w')g[j][i]='Q'}
+ gRect(g,59,11,62,13,'c',1);gset(g,57,17,'k');gset(g,47,8,'q');
+ // Lake Pinecrest with its park, more woods to the north-west, a school field
+ gRect(g,17,5,22,9,'D',1);gRect(g,11,5,15,9,'P',1);gRect(g,24,5,28,9,'P',1);gRect(g,34,23,39,27,'P',1);gRect(g,0,0,2,28,'w',1);gRect(g,106,0,111,28,'w',1);
+ gRect(g,97,11,103,15,'w',1);
+ // Ferringwood Travel Plaza beside Route 1, reached from Hollow Rd
+ gRect(g,83,30,88,32,'p');
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[j][i]==='?')g[j][i]='w';
+ const rows=g.map(r=>r.join(''));
+ const R1=r1Def([[80,h+7,8],[80,h-1,8],[80,40,8],[80,30,8],[80,20,8],[80,10,8],[80,2,8],[80,-3.5,8]]);R1.name='Route 1';
+ const fn={c:{3:'Willow Ln',9:'Birch Rd',16:'Main St',23:'Cedar Ln',29:'Orchard Rd',33:'Town Line Rd',40:'Spruce Ln',46:'Fox Run',52:'Kestrel Way',58:'Laurel Ave',64:townColName(64)||'Ninth Ave',70:'Old Mill Rd',76:'Juniper Ct',86:'Aspen Way',90:townColName(90)||'Airport Rd',96:'Deer Path',104:'Summit Rd'},
+  r:{0:'Lake Rd',4:'Ridge Rd',10:'Lakeview Dr',16:'Pinecrest Ave',22:'Hemlock St',28:'Pinecrest Pkwy',33:'Hollow Rd',39:'North Ave'}};
+ return{title:'Pinecrest Hills',cars:44,hwc:12,peds:70,spawn:[64,17],rows,hw:[R1],xo:w,fn,special:{},
+  ramps:[{exit:1,d:1,at:[80,22.6],to:[82,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:1,at:[80,9.4],to:[82,16]},{exit:1,d:-1,at:[80,9.4],to:[78,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:-1,at:[80,22.6],to:[78,16]},
+   {exit:1,d:1,at:[80,39.6],to:[82,33],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel']},{exit:0,d:1,at:[80,26.4],to:[82,33]},{exit:1,d:-1,at:[80,26.4],to:[78,33],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel']},{exit:0,d:-1,at:[80,39.6],to:[78,33]}],
+  sjT:[[64,16,'c'],[16,16,'c'],[58,16,'c']],speed:[],guide:[],nbr:{s:'town'},kind:'pinecrest'}}
+
+/* ===== Millbrook Township: farms and a crossroads village west of Ferringwood ===== */
+function genMillbrook(){const w=56,h=58,g=gridOf(w,h,'?'),t=townDef();
+ for(let j=0;j<h;j++)g[j][w-1]=t.rows[j][0];// right-hand column = Blazed City's left-hand column
+ for(let j=0;j<h;j++)for(let i=0;i<w-1;i++)g[j][i]=j>=54?'D':((i*5+j*11)%13<3?'w':'f');
+ gRect(g,0,0,10,8,'w');gRect(g,40,0,54,6,'w');gRect(g,0,47,8,53,'w');
+ // Grand Blvd and County Rd 9 come in from Ferringwood; Route 1 crosses on its viaduct
+ gRoadH(g,10,0,w-2,'R');gRoadH(g,39,0,w-2,'R');
+ gRoadV(g,30,2,52,'A');gRoadV(g,12,4,50,'R');gRoadV(g,46,8,46,'R');gRoadH(g,17,4,52,'R');gRoadH(g,31,6,52,'R');gRoadH(g,46,10,50,'R');gRoadH(g,4,12,30,'R');
+ // the village at Millbrook Rd & Mill Creek Rd: shops, the church, the grange elevator, a few streets of houses
+ for(let j=29;j<=33;j++)for(let i=27;i<=33;i++){if(isRd(g[j][i]))continue;const fr=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>isRd(g[j+b]?.[i+a]));g[j][i]=fr?((i+j)%3?'b':'M'):'Q'}
+ gset(g,26,30,'k');gset(g,35,33,'x');
+ gRoadV(g,24,27,35,'R');gRoadV(g,36,27,35,'R');gRoadH(g,27,24,36,'R');gRoadH(g,35,24,36,'R');
+ gFrontage(g,20,25,40,37,'H','f');for(let j=25;j<=37;j++)for(let i=20;i<=40;i++)if(g[j][i]==='f'&&(i+j)%2)g[j][i]='w';
+ // farmhouses along the country roads
+ for(let j=0;j<h-4;j++)for(let i=0;i<w-1;i++){if(g[j][i]!=='f')continue;const fr=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>isRd(g[j+b]?.[i+a]));if(fr&&(i*3+j*7)%11===0)g[j][i]='H'}
+ gRect(g,14,40,19,44,'D',1);gRect(g,20,40,22,44,'P',1);// Millbrook Pond
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[j][i]==='?')g[j][i]='f';
+ const rows=g.map(r=>r.join(''));
+ const R1=r1Def([[60,24.5,8],[52,24.5,8],[40,24.5,8],[28,24.5,8],[16,24.5,8],[4,24.5,8],[-3.5,24.5,8]]);R1.name='Route 1';
+ const fn={c:{12:'Barn Rd',24:'Church St',30:'Millbrook Rd',36:'Elevator Rd',46:'Quarry Rd'},r:{4:'Ridge Line Rd',10:'Grand Blvd',17:'Harvest Rd',27:'School St',31:'Mill Creek Rd',35:'Grange Rd',39:'County Rd 9',46:'Pond Rd'}};
+ return{title:'Millbrook Township',cars:26,hwc:10,peds:40,spawn:[30,32],rows,hw:[R1],xo:w,fn,special:{},
+  ramps:[{exit:1,d:1,at:[36.6,24.5],to:[30,23],no:1,q:1,sign:['MILLBROOK RD','Millbrook']},{exit:0,d:1,at:[23.4,24.5],to:[30,23]},{exit:1,d:-1,at:[23.4,24.5],to:[30,26],no:1,q:1,sign:['MILLBROOK RD','Millbrook']},{exit:0,d:-1,at:[36.6,24.5],to:[30,26]}],
+  sjT:[[30,31,'c']],speed:[],guide:[],nbr:{e:'town'},kind:'millbrook'}}
+
+// Grand Blvd and County Rd 9 now run on to the township line (they used to stop at Willow Ln)
+{const t=MAPS.town;for(const j of[10,39]){const r=t.rows[j].split('');for(let i=0;i<3;i++)r[i]='R';t.rows[j]=r.join('')}
+ // virtual row above the map: the Ferringwood streets and two Blazed City avenues continue north (junctions draw open, not capped)
+ const v=new Array(t.rows[0].length).fill('.');for(const i of[3,9,23,29,33])v[i]='R';v[16]='A';v[64]='A';v[90]='A';t.rows[-1]=v.join('');t.title='Blazed City';t.nbr={n:'pinecrest',w:'millbrook'}}
+MAPS.pinecrest=genPinecrest();MAPS.millbrook=genMillbrook();
+// friendlier map menu
+function fillSel(){const s=$('sel');s.innerHTML='';for(const k in MAPS)s.add(new Option('Map: '+(MAPS[k].title||k),k));s.value=curMap||'town'}
+
+/* ---- AI traffic never drives off the map edge (virtual stubs are only for drawing the junction) ---- */
+load=(o=>function(n){o(n);try{edgeTidy()}catch(e){console.warn('edge',e)}})(load);
+function edgeTidy(){const X=L.w*T/2,Z=L.h*T/2;let k=0;for(const N of PN){if(N.x<-X+6||N.x>X-6||N.z<-Z+6||N.z>Z-6){N.ok=false;N.e=[];k++}}for(const N of PN)if(N.ok)N.e=N.e.filter(e=>PN[e.to]&&PN[e.to].ok);for(const p of peds){const G=PN[p.tgt],N0=PN[p.node];if((G&&!G.ok)||(N0&&!N0.ok)){p.rm=1;if(p.o)S.remove(p.o)}}
+ // short road stubs past the edge so a street that continues in the next map visibly continues
+ const stub=(x,z,len,ax)=>{const a=asph,sw=padM(0x9a9a96);if(ax==='z'){W.add(flat(15.6,len,a,x,z,.05),flat(2.2,len,sw,x-8.9,z,.27),flat(2.2,len,sw,x+8.9,z,.27))}else{W.add(flat(len,15.6,a,x,z,.05),flat(len,2.2,sw,x,z-8.9,.27),flat(len,2.2,sw,x,z+8.9,.27))}};
+ const vr=L.rows[-1];if(vr)for(let i=0;i<L.w;i++)if(isRd(vr[i]))stub(cx(i),-Z-30,60,'z');
+ if(L.kind==='pinecrest'){const tr=MAPS.town.rows[1];for(let i=0;i<L.w;i++)if(isRd(L.rows[L.h-1][i])&&isRd(tr[i]))stub(cx(i),Z+30,60,'z')}
+ if(L.kind==='millbrook'){for(let j=0;j<L.h;j++)if(isRd(L.rows[j][L.w-1])&&isRd(MAPS.town.rows[j][1]))stub(X+30,cz(j),60,'x')}
+ if(curMap==='town'){for(let j=0;j<L.h;j++)if(isRd(L.rows[j][0]))stub(-X-30,cz(j),60,'x')}
+ L._pnOff=k}
+
+/* ---- crossing an edge ---- */
+let XFER=null,xferCool=0;
+function r1Here(x,z,y){for(const H of HW){if(!H.fw)continue;for(let k=0;k<H.n;k+=2){const q=H.s[k];if(Math.abs(q.y-y)>2.2)continue;const dx=x-q.x,dz=z-q.z;if(Math.abs(dx*q.tx+dz*q.tz)<2.2&&Math.abs(-dx*q.tz+dz*q.tx)<H.hw+.5)return true}}return false}
+function edgeCheck(dt){if(XFER||P.dead||P.in||(typeof RIDEB!=='undefined'&&RIDEB)||(typeof RIDE!=='undefined'&&RIDE))return;xferCool-=dt;if(xferCool>0)return;const nb2=L.nbr;if(!nb2)return;
+ // the map keeps everything 3 m inside its edge, so the hand-over fires right at that limit
+ const o=P.car||P,x=o.x,z=o.z,y=(P.car?P.car.y:P.y)||0,X=L.w*T/2-3.05,Z=L.h*T/2-3.05,deck=y>2;
+ if(nb2.n){const off=nOff();if(deck){if(r1Here(x,z,y)&&z<R1Z_TOWN)return transfer(nb2.n,0,off)}else if(z<-Z)return transfer(nb2.n,0,off)}
+ if(nb2.s){const off=sOff();if(deck){if(r1Here(x,z,y)&&z-off>R1Z_TOWN+20)return transfer(nb2.s,0,-off)}else if(z>Z)return transfer(nb2.s,0,-off)}
+ if(nb2.w&&x<-X&&(!deck||r1Here(x,z,y)))return transfer(nb2.w,wOff(),0);
+ if(nb2.e&&x>X&&(!deck||r1Here(x,z,y)))return transfer(nb2.e,-eOff(),0)}
+// offsets between frames: Pinecrest's bottom row sits on Blazed City's top row, Millbrook's right column on Blazed City's left column
+const hOf=k=>MAPS[k].rows.length,wOf=k=>MAPS[k].rows[0].length;
+function nOff(){return (hOf('pinecrest')/2-1)*T+hOf('town')*T/2}
+function sOff(){return nOff()}
+function wOff(){return (wOf('millbrook')/2)*T+(wOf('town')/2-1)*T}
+function eOff(){return wOff()}
+function transfer(dest,dx,dz){const c=P.car;const st={hp:P.hp,heat:P.heat,cy:cyaw,x:(c||P).x+dx,z:(c||P).z+dz,y:c?c.y:P.y,h:c?c.h:P.h,v:c?c.v:0,
+  car:c?{t:Object.keys(VT).find(k=>VT[k]===c.p)||'sedan',col:c.col||0xd0312d,trl:!!c.trl,cop:!!c.copCar}:null,cam:cam.position.clone().add(new V.Vector3(dx,0,dz))};
+ XFER=st;const ov=xferOverlay(MAPTITLE[dest]||dest);ov.style.transition='opacity .18s';ov.style.opacity='1';
+ setTimeout(()=>{try{load(dest);restoreAfter(st)}catch(e){console.warn('transfer',e)}const s=$('sel');if(s)s.value=dest;requestAnimationFrame(()=>{ov.style.transition='opacity .6s';ov.style.opacity='0'});XFER=null;xferCool=1.2},200)}
+function restoreAfter(st){P.hp=st.hp;P.heat=st.heat;cyaw=st.cy;P.x=st.x;P.z=st.z;P.y=st.y;P.h=st.h;
+ if(st.car){const c=mkVeh(st.car.t,st.car.col);c.col=st.car.col;c.x=st.x;c.z=st.z;c.y=st.y;c.h=st.h;c.v=st.v;c.owned=true;c.player=true;c.ai=false;c.m.position.set(c.x,c.y,c.z);c.m.rotation.y=c.h;cars.push(c);P.car=c;P.o.visible=false;
+  if(st.car.trl&&typeof attachTrailer==='function'){attachTrailer(c)}}
+ else{P.o.position.set(P.x,P.y,P.z);P.o.visible=true}
+ cam.position.copy(st.cam);toast((MAPTITLE[curMap]||curMap)+(curMap==='town'?'':' · welcome'))}
+function xferOverlay(t){let o=document.getElementById('xfer');if(!o){o=document.createElement('div');o.id='xfer';o.style.cssText='position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(10,14,18,.88),rgba(4,6,8,.97));display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font:600 30px system-ui,sans-serif;letter-spacing:.12em';document.body.appendChild(o)}
+ o.innerHTML='<div>'+t.toUpperCase()+'</div><div style="font:500 13px system-ui;letter-spacing:.06em;opacity:.65;margin-top:8px">'+(t==='Blazed City'?'Welcome back':'Now entering')+'</div>';return o}
+mkVeh=(o=>function(t,col){const c=o(t,col);c.col=col;return c})(mkVeh);
+update=(o=>function(dt){o(dt);if(L&&L.nbr)edgeCheck(dt)})(update);
+
+/* ---- the travel plaza moves to Pinecrest (between the two towns); Blazed City's off-map Route 1 stub loses its plaza ---- */
+function travelPlaza(){}function uturnSigns(){}
+const PLZ={people:[]};
+function plazaTile(i,j){if(ch(i-1,j)==='p'||ch(i,j-1)==='p')return;let i1=i,j1=j;while(ch(i1+1,j)==='p')i1++;while(ch(i,j1+1)==='p')j1++;
+ const x0=cx(i)-T/2,x1=cx(i1)+T/2,z0=cz(j)-T/2,z1=cz(j1)+T/2,X=(x0+x1)/2,Z=(z0+z1)/2,LW=x1-x0,LD=z1-z0;const g=new V.Group();g.position.set(X,0,Z);W.add(g);
+ const asphM=M(0x3a3d42),line=M(0xe8e8e0),curbM=M(0xb8b8b0),grass=M(0x6f9f5f);g.add(flat(LW,LD,asphM,0,0,.07));
+ g.add(flat(LW,1.2,curbM,0,-LD/2+.6,.2),flat(1.2,LD,curbM,-LW/2+.6,0,.2),flat(1.2,LD,curbM,LW/2-.6,0,.2));// curbs on three sides, open to Hollow Rd
+ // food court + store along the back
+ const bw=36,bd=15,wallM=M(0xd9cbb2),roofM=M(0x5b5f66),glass=M(0x24364a);const b=new V.Group();b.position.set(-LW/2+bw/2+14,0,-LD/2+bd/2+3);g.add(b);
+ b.add(bx(bw,6,bd,wallM,0,3.07,0),bx(bw+1.2,.6,bd+1.2,roofM,0,6.3,0),bx(bw-4,2.6,.15,glass,0,1.9,bd/2+.05),bx(6,3.2,.2,M(0x6b4a2b),0,1.6,bd/2+.12),bx(bw+2,.35,4,roofM,0,4.2,bd/2+2));
+ {const s=woodSign('FERRINGWOOD TRAVEL PLAZA',16,1.6,'#12355e','#ffffff');s.position.set(0,7.5,bd/2+.2);b.add(s);const s2=woodSign('FOOD · FUEL · REST ROOMS',9,1,'#c23b3b','#ffffff');s2.position.set(0,5.2,bd/2+.3);b.add(s2)}
+ blds.push({x0:X+b.position.x-bw/2-.2,x1:X+b.position.x+bw/2+.2,z0:Z+b.position.z-bd/2-.2,z1:Z+b.position.z+bd/2+.2,h:6.6});
+ // fuel canopy and pumps toward the road
+ const fx=LW/2-24,fz=LD/2-16;g.add(bx(30,.8,14,M(0xf2f2ee),fx,5.6,fz),bx(30.2,.3,14.2,M(0xc23b3b),fx,5.15,fz));
+ for(const px of[-10,0,10])for(const pz of[-3.5,3.5]){g.add(bx(1.2,1.8,.8,M(0xe8e8e0),fx+px,.97,fz+pz),bx(1.25,.5,.85,M(0xc23b3b),fx+px,1.7,fz+pz),cyl(.18,.18,5,dark,fx+px+.9,2.6,fz+pz,6));col(X+fx+px,Z+fz+pz,.8,2)}
+ {const s=woodSign('FUEL',3.2,1,'#c23b3b','#ffffff');s.position.set(fx,5.6,fz+7.2);g.add(s)}
+ // car stalls in front of the building
+ for(let k=0;k<12;k++){const sx=-LW/2+6+k*3.1;g.add(flat(.12,5,line,sx,-LD/2+bd+8,.08));if(k<11&&Math.random()<.55)decoCar(X+sx+1.55,Z-LD/2+bd+8,Math.PI)}
+ // truck parking: diagonal stalls with parked rigs on the west side
+ for(let k=0;k<5;k++){const sz=-LD/2+6+k*9,sx=-LW/2+8;if(sz>LD/2-6)break;if(Math.random()<.8&&typeof trailerModel==='function'){const hh=Math.PI/2+.35;const wx=X+sx+16,wz=Z+sz+4;const t=vehModel('semi',pick([0xd0312d,0x2f6fd0,0xf4f4f4,0x2a2a2a,0x2f8f4f]));t.position.set(wx,0,wz);t.rotation.y=hh;W.add(t);
+   const tr={g:trailerModel(pick(TRL_CO)),th:hh,ax:0,az:0};placeTrailer(tr,wx-Math.sin(hh)*2.3,wz-Math.cos(hh)*2.3,0);W.add(tr.g);col(wx,wz,1.6,3.5);col(wx-Math.sin(hh)*9,wz-Math.cos(hh)*9,1.6,4);col(wx-Math.sin(hh)*15,wz-Math.cos(hh)*15,1.6,4)}}
+ for(const ux of[-LW/2+20,0,LW/2-20])for(const uz of[-LD/4,LD/4]){W.add(cyl(.14,.18,9,dark,X+ux,4.5,Z+uz,8),new V.Mesh(new V.SphereGeometry(.4,8,6),bulbMat).translateX(X+ux).translateY(9).translateZ(Z+uz));col(X+ux,Z+uz,.3,9)}
+ for(let k=0;k<4;k++)bench(X+LW/2-10-k*4,Z-LD/2+3,0);
+ PLZ.people=[];for(let k=0;k<6;k++){const o=person(pick([0x3a8f5a,0xd0a02d,0x7a4fb0,0x4f8fd0,0xc9c9c9]),pick([0x333333,0x2a4a6a]),pick([0xf1c9a5,0xc68c5f,0x8d5a3a]));o.position.set(X+b.position.x-12+k*4.6,.07,Z+b.position.z+bd/2+3.5);o.rotation.y=(k%2?Math.PI:0)+rnd(-.5,.5);if(typeof slimPerson==='function')slimPerson(o);S.add(o);PLZ.people.push(o)}
+ L.landmark=L.landmark||{};for(let a=i;a<=i1;a++)for(let b2=j;b2<=j1;b2++)L.landmark[a+','+b2]='Ferringwood Travel Plaza'}
+// Pinecrest landmarks: the white church and the water tower; Millbrook's grain elevator
+function churchTile(i,j){const x=cx(i),z=cz(j),g=new V.Group();g.position.set(x,.25,z);W.add(g);W.add(flat(T,T,padM(0x7fae66),x,z,.24));const wM=M(0xf2efe6),rM=M(0x4a3b33);
+ g.add(bx(9,6,15,wM,0,3,1),bx(9.6,.5,15.6,rM,0,6.2,1));const roof=new V.Mesh(new V.CylinderGeometry(0,6.6,3.6,4),rM);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,1.65);roof.position.set(0,8.2,1);g.add(roof);
+ g.add(bx(3.4,10,3.4,wM,0,5,-7.4));const sp=new V.Mesh(new V.ConeGeometry(2.2,6,4),rM);sp.rotation.y=Math.PI/4;sp.position.set(0,13,-7.4);g.add(sp,bx(.15,1.6,.15,M(0xd9c27a),0,16.6,-7.4),bx(.9,.15,.15,M(0xd9c27a),0,16.4,-7.4));
+ blds.push({x0:x-5,x1:x+5,z0:z-9.5,z1:z+8.5,h:8});L.landmark=L.landmark||{};L.landmark[i+','+j]=L.kind==='millbrook'?'Millbrook Grange Church':'Pinecrest Community Church'}
+function waterTower(i,j){const x=cx(i),z=cz(j);W.add(flat(T,T,padM(0x76ad62),x,z,.24));const lg=M(0x8c949c),tk=M(0xdfe6ea);for(const [a,b] of[[-3,-3],[3,-3],[-3,3],[3,3]]){W.add(cyl(.25,.3,18,lg,x+a,9,z+b,6));col(x+a,z+b,.4,18)}
+ W.add(cyl(6,6,6,tk,x,21,z,20),new V.Mesh(new V.ConeGeometry(6.3,2.4,20),tk).translateX(x).translateY(25.2).translateZ(z));const s=woodSign('PINECREST HILLS',8,1.4,'#1d5a3a','#ffffff');s.position.set(x,21,z+6.05);W.add(s);
+ L.landmark=L.landmark||{};L.landmark[i+','+j]='Pinecrest water tower'}
+function grainElevator(i,j){const x=cx(i),z=cz(j);W.add(flat(T,T,padM(0x9a958a),x,z,.24));const cM=M(0xcfc9bb),mM=M(0x9aa1a6);for(let k=0;k<3;k++){W.add(cyl(2.6,2.6,22,cM,x-5+k*5.2,11,z-2,14),new V.Mesh(new V.ConeGeometry(2.7,1.6,14),mM).translateX(x-5+k*5.2).translateY(22.8).translateZ(z-2))}
+ W.add(bx(4,30,4,cM,x+7,15,z+3),bx(4.4,2.6,4.4,mM,x+7,31.3,z+3));const s=woodSign('MILLBROOK GRAIN CO-OP',10,1.4,'#7a2f22','#ffffff');s.position.set(x,15,z+.65);W.add(s);blds.push({x0:x-8,x1:x+9,z0:z-5,z1:z+5.5,h:30});
+ L.landmark=L.landmark||{};L.landmark[i+','+j]='Millbrook grain elevator'}
+lot15=(o=>function(c,i,j,x,z){if(c==='p'){plazaTile(i,j);return true}if(c==='k'){churchTile(i,j);return true}if(c==='q'){waterTower(i,j);return true}if(c==='x'){grainElevator(i,j);return true}return o(c,i,j,x,z)})(lot15);
+Object.assign(TILE_NAME,{p:'Ferringwood Travel Plaza',k:'Church',q:'Water tower',x:'Grain elevator'});
+load=(o=>function(n){for(const p of PLZ.people)S.remove(p);PLZ.people=[];o(n);try{mapSigns()}catch(e){console.warn('mapSigns',e)}})(load);
+// welcome signs at the town lines, and the end of Route 1 in Pinecrest / Millbrook
+function mapSigns(){const k=L.kind;if(!k)return;const sign=(x,z,a,lines,bg,fg,w2,h2)=>{const g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;const s=woodSign(lines,w2||4.4,h2||2.4,bg,fg);s.position.set(0,2.2,0);g.add(s,cyl(.08,.08,2.2,dark,-(w2||4.4)/2+.3,1.1,0,6),cyl(.08,.08,2.2,dark,(w2||4.4)/2-.3,1.1,0,6));W.add(g);col(x,z,.4,3)};
+ const H=HW.find(H=>H.fw);
+ if(k==='pinecrest'){for(const i of[16,64,90])sign(cx(i)+12,cz(L.h-6),Math.PI,'WELCOME TO|PINECREST HILLS|Est. 1871','#1d5a3a','#ffffff');sign(cx(29)+12,cz(29),Math.PI,'PINECREST|HILLS','#1d5a3a','#ffffff',3.4,1.8)}
+ if(k==='millbrook'){for(const j of[10,39])sign(cx(52),cz(j)-12,-Math.PI/2,'MILLBROOK|TOWNSHIP|Farmland Preservation Area','#6b4a2b','#ffffff')}
+ // the far end of Route 1 here: turnaround signs (median opening already cut by the freeway builder)
+ if(H&&H.turnK){const kk=H.turnK[0]||0,dir=1;
+  const sg=(kq,o,face,lines,bg,fg)=>{const q=H.s[kq];if(!q)return;const x=q.x-q.tz*o,z=q.z+q.tx*o,g=new V.Group();g.position.set(x,q.y+.08,z);g.rotation.y=Math.atan2(q.tx*face,q.tz*face)+Math.PI;const s=woodSign(lines,2.4,2,bg,fg);s.position.set(0,2.6,0);g.add(s,cyl(.06,.06,2.6,dark,0,1.3,0,6));W.add(g)};
+  sg(kk-dir*9,0,dir,'U-TURN|ALL VEHICLES','#ffffff','#111111');sg(kk-dir*80,H.hw+1.2,dir,'ROAD CLOSED|AHEAD|USE TURNAROUND','#ff7a1a','#111111');sg(kk-dir*80,-H.hw-1.2,dir,'ROAD CLOSED|AHEAD|USE TURNAROUND','#ff7a1a','#111111')}}
+// neighbour maps: buses and rail are Blazed City systems; skip their town-specific setup elsewhere
+if(typeof busSetup==='function')busSetup=(o=>function(){if(curMap!=='town'){if(typeof BT!=='undefined')BT.length=0;if(typeof BSTOPS!=='undefined')BSTOPS.length=0;if(typeof RB!=='undefined')RB.length=0;return}return o.apply(this,arguments)})(busSetup);
+/* ---------- v25b: blinkers, unknotting, frozen crossers, labels, chain-link fairground, 1.1.0 ---------- */
+// lists that belong to the map being left are emptied before the next one is built
+load=(o=>function(n){for(const k of['BOARDS2','BOARDS'])try{const a=eval(k);if(Array.isArray(a))a.length=0}catch(e){}o(n)})(load);
+// ---- Town Line Rd keeps its name where it crosses Grand Blvd ----
+stName=(o=>function(ax,i,j){if(ax==='c'&&L&&L.fn&&L.fn.c&&L.fn.c[i]&&i<(L.xo||0)&&L.gb&&L.gb.has(i+','+j)&&i!==44)return L.fn.c[i];return o(ax,i,j)})(stName);
+
+// ---- turn signals: every NPC car blinks before it turns or changes lane ----
+const BLK_M=new V.MeshBasicMaterial({color:0xffa31a}),BLK_G=new V.BoxGeometry(.22,.18,.12);
+vehModel=(o=>function(t,col){const g=o(t,col),p=VT[t];if(!p||t==='bike'||t==='tank')return g;const r=p.r,w=r>3?1.22:r>2.35?1.02:.92,y=r>3?1.05:.78,L2=[],R2=[];
+ for(const [s,arr] of[[1,L2],[-1,R2]])for(const z of[r-.12,-(r-.12)]){const m=new V.Mesh(BLK_G,BLK_M);m.position.set(s*w,y,z);m.visible=false;g.add(m);arr.push(m)}
+ g.userData.bl={L:L2,R:R2};return g})(vehModel);
+let blkT=0;
+function blinkers(dt){blkT+=dt;const on=(blkT*1.6)%1<.55,cp=cam.position;
+ for(const c of cars){const bl=c.m&&c.m.userData.bl;if(!bl)continue;let side=null;
+  if(c.ai&&!c.parked&&!c.player){if(c._lk!==c.lk){if(c._lk&&c.lk)c.lkB={s:c.lk,t:2.6};c._lk=c.lk}
+   if(c.lkB&&c.lkB.t>0){c.lkB.t-=dt;side=c.lkB.s}
+   if(!c.hw&&c.n&&c.d&&c.dn&&isInt(c.n[0],c.n[1])){const tr=c.d[0]*c.dn[1]-c.d[1]*c.dn[0];const dn=Math.hypot(cx(c.n[0])-c.x,cz(c.n[1])-c.z);if(tr&&dn<34){side=tr>0?'R':'L';c.tB={s:side,t:1.4}}}
+   if(!side&&c.tB&&c.tB.t>0){c.tB.t-=dt;side=c.tB.s}
+   if(c.hw&&c.hw.blk){side=c.hw.blk}}
+  const far=Math.abs(c.x-cp.x)+Math.abs(c.z-cp.z)>260;
+  const sL=!far&&on&&side==='L',sR=!far&&on&&side==='R';if(bl.on!==((sL?1:0)|(sR?2:0))){bl.on=(sL?1:0)|(sR?2:0);for(const m of bl.L)m.visible=sL;for(const m of bl.R)m.visible=sR}}}
+update=(o=>function(dt){o(dt);blinkers(dt)})(update);
+
+// ---- vehicles that end up inside each other back off and unknot ----
+const KNOT=new Map();
+function vCircles(c){const r=c.r||2.2,w=r>3?1.25:1,f=[Math.sin(c.h),Math.cos(c.h)],out=[];for(const s of[-(r-w),0,r-w])out.push([c.x+f[0]*s,c.z+f[1]*s,w]);return out}
+function knotCheck(dt){const list=cars.filter(c=>c.ai&&!c.parked&&!c.hw&&!c.player&&c.m),grid=new Map();for(const c of list){const k=Math.floor(c.x/12)*8192+Math.floor(c.z/12);let l=grid.get(k);if(!l)grid.set(k,l=[]);l.push(c)}
+ const seen=new Set();for(const a of list){const ka=Math.floor(a.x/12),kb=Math.floor(a.z/12);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=grid.get((ka+i)*8192+kb+j);if(!l)continue;for(const b of l){if(b.id<=a.id)continue;const key=a.id+':'+b.id;
+   if(Math.hypot(a.x-b.x,a.z-b.z)>(a.r||2.2)+(b.r||2.2))continue;let hit=false;const A=vCircles(a),B=vCircles(b);for(const p of A){for(const q of B)if(Math.hypot(p[0]-q[0],p[1]-q[1])<(p[2]+q[2])*.85){hit=true;break}if(hit)break}
+   if(!hit)continue;seen.add(key);const t=(KNOT.get(key)||0)+dt;KNOT.set(key,t);if(t<1)continue;KNOT.set(key,0);
+   // who backs off: the smaller vehicle, or the one driving into the other
+   const longA=isLong(a),longB=isLong(b),fa=(b.x-a.x)*Math.sin(a.h)+(b.z-a.z)*Math.cos(a.h),fb=(a.x-b.x)*Math.sin(b.h)+(a.z-b.z)*Math.cos(b.h);
+   let back=longA&&!longB?b:longB&&!longA?a:fa>fb?a:b;if(fa>0&&fb>0&&!(longA^longB)){a.unk=1.2;b.unk=1.2}else back.unk=1.6}}}
+ for(const k of KNOT.keys())if(!seen.has(k))KNOT.delete(k)}
+gridStep=(o=>function(c,dt){if(c.unk>0){c.unk-=dt;const s=2.4*dt;c.x-=Math.sin(c.h)*s;c.z-=Math.cos(c.h)*s;c.v=-2.4;c.m.position.x=c.x;c.m.position.z=c.z;if(c.unk<=0)c.v=0;return}return o(c,dt)})(gridStep);
+let knotAcc=0;update=(o=>function(dt){o(dt);knotAcc+=dt;if(knotAcc>=.1){try{knotCheck(knotAcc)}catch(e){}knotAcc=0}})(update);
+
+// ---- a pedestrian never freezes mid-crossing (or forever at the curb) ----
+pedWalk=(o=>function(p,dt){o(p,dt);if(p.hang||p.down>0)return;const onRoad=(()=>{const i=Math.round(p.x/T+L.w/2-.5),j=Math.round(p.z/T+L.h/2-.5);return isRoad(i,j)&&Math.abs(p.x-cx(i))<9.4&&Math.abs(p.z-cz(j))<9.4})();
+ if(!onRoad&&!(p.wait>0)){p.fz=0;return}p.fzT=(p.fzT||0)+dt;if(p.fzT<1)return;p.fzT=0;const d=Math.hypot(p.x-(p.fx0??1e9),p.z-(p.fz0??1e9));p.fx0=p.x;p.fz0=p.z;if(d>.3){p.fz=0;return}p.fz=(p.fz||0)+1;
+ if(onRoad&&p.fz>=5){const G=PN[p.tgt];p.wait=0;if(G){p.x=G.x+(p.ox||0);p.z=G.z+(p.oz||0);p.o.position.x=p.x;p.o.position.z=p.z}p.crossing=false;p.fz=0}
+ else if(!onRoad&&p.fz>=45){p.wait=0;p.fz=0}})(pedWalk);
+/* ---------- v25c: what you see past the edge is the neighbouring map ---------- */
+// Past each edge we draw a light "ghost" of the neighbour's first 16 rows/columns (streets, woods, farms, houses, shops, water),
+// built from the neighbour's own tile plan, so the view across the line matches what you drive into.
+// Blazed City's old invented outskirts (north suburbs, west marsh) are dropped; the east warehouses stay.
+function outskirts(){const X1=L.w*T/2,Z0=-L.h*T/2,sea=cz(54)-10,trees=[],ware=[];const free=(x,z)=>deckLow(x,z,8)>1e8;
+ for(let x=X1+20;x<X1+236;x+=34)for(let z=Z0-230;z<sea;z+=34){const px=x+rnd(-4,4),pz=z+rnd(-4,4);if(!free(px,pz))continue;if(Math.random()<.6)ware.push([px,4,pz,0,rnd(16,26),rnd(6,10),rnd(14,24)]);else trees.push([px,0,pz])}
+ inst(new V.BoxGeometry(1,1,1),M(0x9aa3ab),ware.map(w=>[w[0],w[5]/2,w[2],0,w[4],w[5],w[6]]));inst(new V.CylinderGeometry(.3,.4,3,6),M(0x6b4a2b),trees.map(t=>[t[0],1.5,t[2]]));inst(new V.SphereGeometry(2.4,7,5),M(0x2f7d3b),trees.map(t=>[t[0],4.6,t[2],0,1,1.1,1]))}
+// one draw call per kind: flats carry per-instance colour, trees and houses are single vertex-coloured meshes
+function vcGeo(parts){const pos=[],nor=[],col=[];for(const [g0,c,tx,ty,tz,ry] of parts){const g=g0.index?g0.toNonIndexed():g0.clone();if(ry)g.rotateY(ry);g.translate(tx,ty,tz);const p=g.attributes.position.array,n=g.attributes.normal.array;const cc=new V.Color(c);for(let k=0;k<p.length;k+=3){pos.push(p[k],p[k+1],p[k+2]);nor.push(n[k],n[k+1],n[k+2]);col.push(cc.r,cc.g,cc.b)}}
+ const g=new V.BufferGeometry();g.setAttribute('position',new V.Float32BufferAttribute(pos,3));g.setAttribute('normal',new V.Float32BufferAttribute(nor,3));g.setAttribute('color',new V.Float32BufferAttribute(col,3));return g}
+let GHG=null;function ghostGeos(){if(GHG)return GHG;GHG={tile:new V.BoxGeometry(1,1,1),
+ tree:vcGeo([[new V.CylinderGeometry(.3,.4,3,6),0x6b4a2b,0,1.5,0],[new V.ConeGeometry(2.6,7,6),0x2f6b35,0,6,0]]),
+ house:vcGeo([[new V.BoxGeometry(8,5,9),0xd9cbb0,0,2.5,0],[new V.ConeGeometry(6,2.8,4),0x6b3b2e,0,6.4,0,Math.PI/4]]),
+ bld:vcGeo([[new V.BoxGeometry(14,1,14),0x8d939a,0,.5,0]]),vc:new V.MeshLambertMaterial({vertexColors:true}),flat:new V.MeshLambertMaterial({color:0xffffff})};return GHG}
+function ghostMesh(geo,mat,list,colors){if(!list.length)return;const m=new V.InstancedMesh(geo,mat,list.length),o=new V.Object3D(),c=new V.Color();
+ list.forEach((e,k)=>{o.position.set(e[0],e[1],e[2]);o.rotation.set(0,e[3]||0,0);o.scale.set(e[4]||1,e[5]||1,e[6]||1);o.updateMatrix();m.setMatrixAt(k,o.matrix);if(colors){c.setHex(colors[k]);m.setColorAt(k,c)}});
+ m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.userData.anim=1;m.matrixAutoUpdate=false;m.updateMatrix();W.add(m)}
+function ghostNeighbors(){const nbr=L.nbr;if(!nbr)return 0;const D=16,flats=[],fcol=[],house=[],tree=[],bld=[];let n=0;
+ const flat2=(col,x,z)=>{flats.push([x,.035,z,0,T,.02,T]);fcol.push(col)};
+ const tile=(c,x,z)=>{if(deckLow(x,z,6)<20&&/[RAENWS]/.test(c))return;n++;const r=((x*13.37+z*7.91)%1+1)%1;
+  if(/[RAENWS]/.test(c)){flat2(0x2c2f33,x,z);return}
+  if(c==='w'){flat2(0x3f6b34,x,z);for(let k=0;k<3;k++)tree.push([x+((r*97+k*41)%16)-8,0,z+((r*53+k*67)%16)-8,0,1,.85+((k*.37+r)%.5),1]);return}
+  if(c==='f'){flat2(((x/T+z/T)&1)?0xa9bf63:0x9db456,x,z);return}
+  if(c==='D'){flat2(0x2a6f9e,x,z);return}
+  if(c==='P'){flat2(0x6aa55a,x,z);tree.push([x+4,0,z-3,0,.8,.7,.8]);return}
+  if(c==='H'||c==='h'){flat2(0x76ad62,x,z);house.push([x,0,z,0,1,.8+r*.4,1]);return}
+  if('MbBceGIJKYk'.includes(c)){flat2(0x9a9a96,x,z);bld.push([x,0,z,0,1,c==='B'?18+r*20:c==='I'?7:6+r*6,1]);return}
+  if('QpLTXgmnouty'.includes(c)){flat2(0x5a5d62,x,z);return}
+  flat2(0x6f9f5f,x,z)};
+ const P2=MAPS.pinecrest,M2=MAPS.millbrook,TW=MAPS.town;
+ if(nbr.n&&P2){const hp=P2.rows.length,wp=P2.rows[0].length,off=nOff();for(let j=hp-2;j>=hp-1-D;j--)for(let i=0;i<wp;i++)tile(P2.rows[j][i],(i-wp/2+.5)*T,(j-hp/2+.5)*T-off)}
+ if(nbr.w&&M2){const wm=M2.rows[0].length,hm=M2.rows.length,off=wOff();for(let i=wm-2;i>=wm-1-D;i--)for(let j=0;j<hm;j++)tile(M2.rows[j][i],(i-wm/2+.5)*T-off,(j-hm/2+.5)*T)}
+ if(nbr.s&&TW){const ht=TW.rows.length,wt=TW.rows[0].length,off=sOff();for(let j=1;j<=D;j++)for(let i=0;i<wt;i++)tile(TW.rows[j][i],(i-wt/2+.5)*T,(j-ht/2+.5)*T+off)}
+ if(nbr.e&&TW){const ht=TW.rows.length,wt=TW.rows[0].length,off=eOff();for(let i=1;i<=D;i++)for(let j=0;j<ht;j++)tile(TW.rows[j][i],(i-wt/2+.5)*T+off,(j-ht/2+.5)*T)}
+ const G=ghostGeos();ghostMesh(G.tile,G.flat,flats,fcol);ghostMesh(G.tree,G.vc,tree);ghostMesh(G.house,G.vc,house);ghostMesh(G.bld,G.vc,bld);return n}
+load=(o=>function(n){o(n);try{L._ghost=ghostNeighbors()}catch(e){console.warn('ghost',e)}const s=$('sel');if(s)s.value=curMap})(load);
+// the neighbour maps keep fewer cars parked in driveways (lighter to load and to run)
+load=(o=>function(n){o(n);if(!L.kind)return;let k=0;for(let i=cars.length-1;i>=0;i--){const c=cars[i];if(c.ai||c.hw||c.player||c.parked)continue;if((k++)%2===0){S.remove(c.m);cars.splice(i,1)}}})(load);
+/* ---------- 1.1.1: nothing under the raised highway, Pinecrest's first exit, the M map follows you ---------- */
+// ---- neighbour maps: every tile a highway or ramp passes over (or lands on) is cleared before anything is built ----
+// The decks are worked out from the same definitions the builder uses, before the tile loop, so woods, houses,
+// farm fences and the rest are never placed there in the first place.
+function underDeckTiles(){const out=new Set();if(!L.hw||!L.hw.length)return out;const L2=[];for(const def of L.hw)L2.push(hwBase(def));const main=L2[0];
+ for(const r of L.ramps||[]){try{const def=r.tail?genSpur(main,r):genRamp(main,r);L2.push(hwBase(def))}catch(e){}}
+ for(const H of L2)for(let k=0;k<H.n;k++){const q=H.s[k],w=(H.wk?H.wk[k]:H.hw)+4;for(let o=-w;o<=w;o+=4){const x=q.x-q.tz*o,z=q.z+q.tx*o,i=Math.round(x/T+L.w/2-.5),j=Math.round(z/T+L.h/2-.5);if(i>=0&&j>=0&&i<L.w&&j<L.h)out.add(i+','+j)}}return out}
+function clearUnderDecks(){if(!L.kind||L._cleared)return;const U=underDeckTiles();let n=0;for(const key of U){const [i,j]=key.split(',').map(Number);const c=ch(i,j);if(!c||isRoad(i,j)||c==='z'||c==='p'||j===L.h-1||i===L.w-1)continue;const r=L.rows[j];L.rows[j]=r.slice(0,i)+'z'+r.slice(i+1);n++}L._cleared=n}
+preTiles=(o=>function(){try{clearUnderDecks()}catch(e){console.warn('underdeck',e)}o()})(preTiles);
+// 'z': mown grass under the highway, nothing tall
+lot15=(o=>function(c,i,j,x,z){if(c==='z'){W.add(flat(T,T,M(0x6e9a58),x,z,.03));return true}return o(c,i,j,x,z)})(lot15);
+Object.assign(TILE_NAME,{z:'Under the highway'});
+
+// ---- any map: whatever still reaches up into a deck is taken out (trees, props, ghost scenery) ----
+const DK=new V.Box3(),DKV=new V.Vector3(),DKM=new V.Matrix4();
+function deckClash(x,z,bot,top,m){const d=deckOverY(x,z,m,bot+.6);return d<1e8&&top>d-1.5&&bot<d-1.6}
+function clearUnderDeckObjects(){W.updateMatrixWorld(true);let inst=0,objs=0;const kill=[];
+ for(const o of W.children){if((o.userData.anim&&!o.isInstancedMesh)||o.userData.keepUnder)continue;
+  if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;let ch2=false;
+   for(let k=0;k<o.count;k++){o.getMatrixAt(k,DKM);DKV.setFromMatrixPosition(DKM);const sy=DKM.elements[5];if(Math.abs(sy)<1e-6)continue;const bot=DKV.y+bb.min.y*sy,top=DKV.y+bb.max.y*sy;if(top<3)continue;
+    const r=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)*.5*Math.abs(DKM.elements[0]);if(deckClash(DKV.x,DKV.z,bot,top,Math.min(r,3))){DKM.makeScale(0,0,0);o.setMatrixAt(k,DKM);ch2=true;inst++}}
+   if(ch2)o.instanceMatrix.needsUpdate=true;continue}
+  DK.setFromObject(o);if(DK.isEmpty())continue;const sx=DK.max.x-DK.min.x,sz=DK.max.z-DK.min.z;if(sx>14||sz>14||DK.min.y>1.5||DK.max.y<3)continue;
+  const x=(DK.min.x+DK.max.x)/2,z=(DK.min.z+DK.max.z)/2;if(deckClash(x,z,DK.min.y,DK.max.y,Math.min(Math.max(sx,sz)/2,3)))kill.push([o,DK.clone()])}
+ if(kill.length){const dead=new Set(kill.map(k=>k[0]));W.children=W.children.filter(c=>{if(dead.has(c)){c.parent=null;return false}return true});
+  for(const [,b] of kill){for(let k=cols.length-1;k>=0;k--){const c=cols[k];if(c.x>b.min.x-.3&&c.x<b.max.x+.3&&c.z>b.min.z-.3&&c.z<b.max.z+.3&&c.h<b.max.y+1)cols.splice(k,1)}
+   for(let k=blds.length-1;k>=0;k--){const q=blds[k];if(q.x0>=b.min.x-.5&&q.x1<=b.max.x+.5&&q.z0>=b.min.z-.5&&q.z1<=b.max.z+.5)blds.splice(k,1)}}objs=kill.length}
+ return{inst,objs}}
+perfInit=(o=>function(){try{L._ud1=clearUnderDeckObjects()}catch(e){console.warn('ud1',e)}o()})(perfInit);
+load=(o=>function(n){o(n);try{L._ud2=clearUnderDeckObjects();buildGrids()}catch(e){console.warn('ud2',e)}})(load);
+
+// ---- leaving Blazed City: its rail and bus systems stay behind ----
+load=(o=>function(n){const m=MAPS[n];if(m&&!m.rail){RAIL=null}o(n)})(load);
+railMap=(o=>function(q,T2){if(curMap==='town')return o(q,T2);const sv=(typeof ROUTES!=='undefined')?ROUTES.map(r=>r.ok):[];try{if(sv.length)ROUTES.forEach(r=>r.ok=false);o(q,T2)}catch(e){}finally{if(sv.length)ROUTES.forEach((r,k)=>r.ok=sv[k])}})(railMap);
+// the M map: title, district labels and neighbours for whichever map you are on
+// the M map: neighbour maps get their own base (tiles, highways, trails, their own labels); Blazed City keeps its own
+const COL2K={B:'#8c8f94',M:'#a3a9bd',H:'#b5c58f',I:'#7d7273',P:'#3f8a4a',Y:'#4aa3c0',Q:'#555a60',D:'#2a6f9e',G:'#e0a35a',f:'#9fb35a',w:'#2f5f33',b:'#c7a98a',c:'#b0a5c8',e:'#5f86d6',z:'#6e9a58',p:'#d9b25a',k:'#f2efe6',q:'#9ec3d6',x:'#cfc9bb'};
+function bigMapKind(){const T2=14,c=document.createElement('canvas');c.width=L.w*T2;c.height=L.h*T2;const q=c.getContext('2d');q.fillStyle='#4f8a45';q.fillRect(0,0,c.width,c.height);
+ for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){const k=ch(i,j);q.fillStyle=isRoad(i,j)?(k==='A'?'#aab0b8':'#6c7178'):COL2K[k]||'#5c8f4a';q.fillRect(i*T2,j*T2,T2+.5,T2+.5)}
+ try{if(typeof railMap==='function')railMap(q,14)}catch(e){}q.lineJoin='round';q.lineCap='round';for(const H of HW){q.strokeStyle=H.one?'#c9a24a':'#e6dc8a';q.lineWidth=H.one?3:6;q.beginPath();H.s.forEach((p,k)=>{const X=(p.x/T+L.w/2)*T2,Y=(p.z/T+L.h/2)*T2;k?q.lineTo(X,Y):q.moveTo(X,Y)});q.stroke()}
+ mapBase=c;if(typeof MV!=='undefined'){MV.lab=null;MV.x=null;MV.z=1}}
+bigMap=(o=>function(){if(L.kind)bigMapKind();else o();
+ if(!mapBase)return;const q=mapBase.getContext('2d'),T2=14;q.save();q.font='bold 22px system-ui,sans-serif';q.textAlign='center';q.fillStyle='rgba(255,255,255,.92)';q.strokeStyle='rgba(0,0,0,.55)';q.lineWidth=4;
+ const lab=(t,i,j)=>{const x=(i+.5)*T2,y=(j+.5)*T2;q.strokeText(t,x,y);q.fillText(t,x,y)};
+ if(L.kind==='pinecrest'){lab('PINECREST HILLS',58,8);lab('PINECREST VILLAGE',58,20.6);lab('THE WOODS',30,40);lab('TRAVEL PLAZA',86,34.6);q.font='bold 15px system-ui';lab('▼ to Blazed City',64,L.h-2.5)}
+ if(L.kind==='millbrook'){lab('MILLBROOK TOWNSHIP',28,6);lab('MILLBROOK VILLAGE',30,36.5);lab('FARMLAND',14,22);q.font='bold 15px system-ui';lab('Ferringwood ▶',L.w-6,12)}
+ if(curMap==='town'){q.font='bold 15px system-ui';lab('▲ Pinecrest Hills',64,1.6);lab('◀ Millbrook',3.5,12.6)}
+ q.restore()})(bigMap);
+// the HUD title names the map you're on
+load=(o=>function(n){o(n);const b=document.querySelector('#hud b');if(b)b.textContent=(typeof MAPTITLE!=='undefined'&&MAPTITLE[curMap])||'Blazed City'})(load);
 /* ---------- v21c: performance - merge what is built after the main merge ---------- */
 // signals (postLoad14), bus stop shelters and terminals (busSetup) are added after perfInit ran,
 // so each of their thousands of little meshes was its own draw call and its own per-frame matrix update.
