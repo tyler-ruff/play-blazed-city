@@ -3606,7 +3606,7 @@ load=(o=>function(n){o(n);try{L._upl2=underpassLights()}catch(e){}})(load);
 perfInit=(o=>function(){try{L._upl=underpassLights()}catch(e){console.warn('upl',e)}try{L._isl=pierIslands()}catch(e){console.warn('isl',e)}o()})(perfInit);
 
 /* ---- version + About ---- */
-const BC_VERSION='1.1.2',BC_BUILD='2027-01-01';
+const BC_VERSION='1.1.4',BC_BUILD='2027-01-01';
 (function aboutUI(){const css=document.createElement('style');css.textContent=`#ver{position:fixed;top:50px;right:12px;z-index:8;background:var(--pn,rgba(20,26,32,.8));color:var(--fg,#eee);border:0;border-radius:8px;padding:4px 10px;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85}#ver:hover{opacity:1}
 #about{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(8,12,16,.78)}#about .card{background:#141a20;color:#e9eef2;border:1px solid #ffffff22;border-radius:14px;padding:22px 26px;max-width:440px;width:92vw;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0008}
 #about h2{margin:0 0 2px;font-size:22px;letter-spacing:.06em}#about .v{opacity:.7;margin-bottom:14px}#about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}#about dt{opacity:.65}#about dd{margin:0}#about a{color:#ffb02e;text-decoration:none}#about a:hover{text-decoration:underline}
@@ -3704,12 +3704,14 @@ function genPinecrest(){const w=112,h=58,g=gridOf(w,h,'?'),top=townDef().rows[0]
  gRect(g,83,35,88,37,'p');gRoadH(g,34,83,89,'L');
  // parking lots behind the village shops get alleys / access drives
  lotAccess(g);
+ // Old Pinecrest Village, the named businesses of Pinecrest Village, the country club and the sports complex (block 28a)
+ const sites=pinecrestSites(g);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[j][i]==='?')g[j][i]='w';
  const rows=g.map(r=>r.join(''));
  const R1=r1Def([[80,h+7,8],[80,h-1,8],[80,40,8],[80,30,8],[80,20,8],[80,10,8],[80,2,8],[80,-3.5,8]]);R1.name='Route 1';
  const fn={c:{3:'Willow Ln',9:'Birch Rd',16:'Main St',23:'Cedar Ln',29:'Orchard Rd',33:'Town Line Rd',40:'Spruce Ln',46:'Fox Run',52:'Kestrel Way',58:'Laurel Ave',64:townColName(64)||'Ninth Ave',70:'Old Mill Rd',76:'Juniper Ct',86:'Aspen Way',90:townColName(90)||'Airport Rd',96:'Deer Path',104:'Summit Rd'},
   r:{0:'Lake Rd',4:'Ridge Rd',10:'Lakeview Dr',16:'Pinecrest Ave',22:'Hemlock St',28:'Pinecrest Pkwy',38:'Hollow Rd'}};
- return{title:'Pinecrest Hills',cars:44,hwc:12,peds:70,spawn:[64,17],rows,hw:[R1],xo:w,fn,special:{},
+ return{title:'Pinecrest Hills',cars:44,hwc:12,peds:70,spawn:[64,17],rows,hw:[R1],xo:w,fn,special:{},sites,
   ramps:[{exit:1,d:1,at:[80,22.6],to:[82,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village'],aux:[24,50]},{exit:0,d:1,at:[80,9.4],to:[82,16]},{exit:1,d:-1,at:[80,9.4],to:[78,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:-1,at:[80,22.6],to:[78,16],aux:[24,50]},
    // the two interchanges share the stretch between them: shorter speed-change lanes so the Hollow Rd on-ramp lane ends
    // before the Pinecrest Ave off-ramp lane begins (they used to lie on top of each other), and the Hollow Rd exit lane
@@ -4027,6 +4029,500 @@ function postLoad15(){if(!L.xo)return;L.eggs=[];const egg=(n,x,z)=>L.eggs.push([
  {decal('darkgray',1.6,cx(23)+3,5.4,cz(50)+1.5+4.56,0);egg('Ferringwood station',cx(23),cz(50))}}
 // ---- ramps may ask for shorter speed-change lanes (taper, parallel length in m) where two interchanges sit close ----
 genRamp=(o=>function(H,r){if(r&&r.aux){AUXT=r.aux[0];AUXP=r.aux[1]}return o(H,r)})(genRamp);
+/* ---------- 1.1.3: Old Pinecrest Village, Pinecrest Village businesses, country club, sports complex, lakeside rails ---------- */
+// Named places are site tiles: 'O' for buildings, 'C' for open ground (green, club, fields, cemetery, memorial).
+// The generator lists them on the map (MAPS.pinecrest.sites: id, name, tile rectangle, the side they face).
+// This runs while block 25a builds the map list, so it keeps all of its data inside.
+function pinecrestSites(g){const out=[],N=[0,-1],S=[0,1],E=[1,0],Wd=[-1,0];
+ let zone='H';const put=(id,name,i0,j0,i1,j1,f,o)=>{o=Object.assign({walk:zone},o||{});const open=o.open;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)g[j][i]=open?'C':'O';out.push(Object.assign({id,name,i0,j0,i1,j1,f},o))};
+ const shop=(i,j,f,name,style,col,o)=>put('shop',name,i,j,i,j,f,Object.assign({style,col},o||{}));
+ // ===== Old Pinecrest Village: Main St between Lakeview Dr and Pinecrest Pkwy, the old centre of the township =====
+ put('green','Pinecrest Village Green',17,12,19,14,Wd,{open:1,walk:'H'});
+ put('inn','The Pinecrest Inn',17,11,18,11,S);
+ put('library','Pinecrest Public Library',20,12,20,12,Wd);
+ put('townhall','Pinecrest Town Hall',20,13,20,13,Wd);
+ put('museum','Pinecrest Heritage Museum',20,14,20,14,Wd);
+ put('bank','Pinecrest Community Bank',17,15,17,15,Wd);
+ put('postoffice','Pinecrest Village Post Office',18,15,18,15,S);
+ put('diner','The Village Diner',19,15,19,15,S);
+ put('memorial','Pinecrest War Memorial',15,11,15,11,E,{open:1});
+ put('cinema','Village Cinema',15,13,15,13,E);
+ put('meeting','Old Pinecrest Meeting House',15,18,15,18,E);
+ put('schoolhouse','Old Stone Schoolhouse',15,25,15,25,E);
+ put('cemetery','Hillside Cemetery',10,23,13,27,N,{open:1,walk:'H'});
+ put('antique','Pinecrest Antique Exchange',17,26,17,26,Wd);
+ // small-town storefronts: two storeys, brick or clapboard, awnings and painted signs
+ shop(15,12,E,'Olde Towne Coffee','brick','#6b3e26');shop(15,14,E,'Main Street Barbers','clap','#1f4f8f');shop(15,15,E,'Pinecrest Sweet Shoppe','clap','#c0508a');
+ shop(14,15,S,'Hilltop Gifts','brick','#2c6b3a');shop(13,15,S,'Maple Leaf Bakery','clap','#b5651d');
+ shop(19,11,N,'Lakeside Outfitters','clap','#2c6b3a');shop(20,11,N,'Pinecrest Pizza','brick','#c23b3b');
+ shop(20,15,S,'The Village Tailor','brick','#3b3b3b');shop(21,15,S,'Country Quilts & Crafts','clap','#7a4fb0');
+ shop(15,17,E,'The Tavern on Main','brick','#5a2a1a');shop(14,17,N,'Village Eyecare','clap','#2f6fd0');shop(13,17,N,'The Pinecrest Gazette','brick','#222222');
+ shop(15,19,E,'Main Street Insurance','stone','#1f4f8f');shop(15,20,E,'Pinecrest Music & Piano','clap','#6a3fb5');
+ shop(17,17,Wd,'The Ice Cream Parlor','clap','#d0507a');shop(18,17,N,'Village Toy Shop','brick','#e07b1c');shop(19,17,N,'Trailhead Cycles','clap','#2c8a5a');
+ shop(17,18,Wd,'Olde Village Gallery','stone','#3b3b3b');shop(17,19,Wd,'Pinecrest Dental','clap','#3aa0c0');shop(17,20,Wd,'Keepsake Cards & Gifts','brick','#b03a5a');
+ // ===== Pinecrest Village (round Pinecrest Ave & Laurel Ave) =====
+ zone='M';
+ put('market','Pinecrest Market & Grocery',59,11,62,13,Wd);
+ put('medical','Pinecrest Family Medical Center',57,13,57,14,E);
+ put('vet','Pinecrest Veterinary Hospital',63,19,63,19,E);
+ put('florist','Village Florist & Garden Center',59,18,59,19,Wd);
+ put('autorepair','Pinecrest Auto Repair',51,17,51,17,N);
+ put('buildsupply','Pinecrest Building Supply',47,17,49,18,N);
+ put('fuel','Valley Fuel & Convenience',77,17,77,17,N);
+ put('furniture','Ridgeway Furniture',62,17,63,17,N);
+ shop(57,15,S,'The Corner Bookshop','modern','#7a2f22',{corner:1});shop(53,15,S,'Pinecrest Hardware & Supply','modern','#b5651d');
+ shop(59,17,N,'Hillside Family Pharmacy','modern','#2c9f5a',{enter:'conv'});shop(54,17,N,'Hillside Real Estate Group','modern','#2c8a5a');
+ shop(61,15,S,'The Copper Kettle','modern','#a8552a',{dine:1});shop(60,17,N,'Pinecrest Cleaners','modern','#3aa0c0');
+ // ===== east of the village: two superblocks (the streets inside them are taken up) =====
+ zone='H';
+ put('club','Pinecrest Hills Country Club',65,5,75,15,S,{open:1,walk:'H'});
+ put('sports','Pinecrest Municipal Sports Complex',65,17,75,27,N,{open:1,walk:'H'});
+ return out}
+
+// ---- site lookup and builder dispatch ----
+function siteAt(i,j){if(!L.sites)return null;if(L._siteMapV!==L.sites){const m=new Map();for(const s of L.sites)for(let b=s.j0;b<=s.j1;b++)for(let a=s.i0;a<=s.i1;a++)m.set(a+','+b,s);L._siteMap=m;L._siteMapV=L.sites}return L._siteMap.get(i+','+j)||null}
+function siteBox(s){const x0=cx(s.i0)-T/2,x1=cx(s.i1)+T/2,z0=cz(s.j0)-T/2,z1=cz(s.j1)+T/2,a=Math.atan2(s.f[0],s.f[1]);return{x0,x1,z0,z1,X:(x0+x1)/2,Z:(z0+z1)/2,a,along:s.f[0]?z1-z0:x1-x0,deep:s.f[0]?x1-x0:z1-z0}}
+// a group in the site's own frame: local +z is the front, x runs along the frontage
+function siteGroup(s){const b=siteBox(s),g=new V.Group();g.position.set(b.X,.25,b.Z);g.rotation.y=b.a;W.add(g);return [g,b]}
+function siteW(b,lx,lz){return loc(b.X,b.Z,b.a,lx,lz)}
+function siteBld(b,lx,lz,w,d,h){const [px,pz]=siteW(b,lx,lz),ca=Math.abs(Math.cos(b.a)),sa=Math.abs(Math.sin(b.a)),hw=(w*ca+d*sa)/2,hd=(w*sa+d*ca)/2;blds.push({x0:px-hw,x1:px+hw,z0:pz-hd,z1:pz+hd,h})}
+function siteCol(b,lx,lz,r,h){const [px,pz]=siteW(b,lx,lz);col(px,pz,r,h)}
+const SITEB={};
+lot15=(o=>function(c,i,j,x,z){if(c!=='O'&&c!=='C')return o(c,i,j,x,z);const s=siteAt(i,j);if(!s){W.add(flat(T,T,padM(0x76ad62),x,z,.24));return true}
+ if(hasRoad(i,j))sidewalks(s.walk||'M',i,j,x,z);
+ if(i===s.i0&&j===s.j0){try{(SITEB[s.id]||SITEB.shop)(s)}catch(e){console.warn('site',s.id,e)}L.landmark=L.landmark||{};for(let b=s.j0;b<=s.j1;b++)for(let a=s.i0;a<=s.i1;a++)L.landmark[a+','+b]=s.name}
+ return true})(lot15);
+Object.assign(TILE_NAME,{O:'Pinecrest',C:'Pinecrest'});
+if(typeof mc!=='undefined')Object.assign(mc,{O:'#c2a67e',C:'#5f9f55',p:'#d9b25a',k:'#f2efe6',q:'#9ec3d6',x:'#cfc9bb',z:'#6e9a58'});
+Object.assign(COL2K,{O:'#c2a67e',C:'#5f9f55'});
+
+// ---- shared pieces for the new buildings ----
+// a triangular prism (gable roof / pediment): 1 long on x, 1 wide on z, apex 1 up, base at y 0
+const PRISMG=(()=>{const g=new V.BufferGeometry(),A=[-.5,0,-.5],B=[-.5,0,.5],C=[-.5,1,0],D=[.5,0,-.5],E2=[.5,0,.5],F=[.5,1,0];
+ const tri=[A,B,C, D,F,E2, A,E2,B, A,D,E2, B,F,C, B,E2,F, A,F,D, A,C,F];/* wound so every face points outward */g.setAttribute('position',new V.Float32BufferAttribute(tri.flat(),3));g.computeVertexNormals();return g})();
+// a square pyramid (hip roof / spire), base 1x1 at y 0, apex 1 up
+const HIPG=(()=>{const g=new V.CylinderGeometry(0,Math.SQRT1_2,1,4,1);g.rotateY(Math.PI/4);g.translate(0,.5,0);return g})();
+function gable(w,d,rise,m,x,y,z,ry){const o=new V.Mesh(PRISMG,m);o.scale.set(w,rise,d);o.position.set(x||0,y||0,z||0);o.rotation.y=ry||0;o.castShadow=true;return o}
+// a real pitched roof: two roof slabs with eaves that overhang, over a gable-end infill in the wall material
+// (ridge along local x, length w; span d along z); no faces share a plane, so nothing flickers
+function pitchedRoof(w,d,rise,roofM,wallM,x,y,z,ry){const g=new V.Group();g.position.set(x||0,y||0,z||0);g.rotation.y=ry||0;const L2=Math.hypot(d/2,rise),th=Math.atan2(rise,d/2);
+ g.add(gable(w,d,rise,wallM));const cz=d/4+.25*(d/2)/L2+.14*rise/L2,cy=rise/2-.25*rise/L2+.14*(d/2)/L2;
+ for(const s of[1,-1]){const sl=bx(w+.8,.26,L2+.5,roofM,0,cy,s*cz);sl.rotation.x=s*th;g.add(sl)}return g}
+function hipRoof(w,d,rise,m,x,y,z){const o=new V.Mesh(HIPG,m);o.scale.set(w,rise,d);o.position.set(x||0,y||0,z||0);o.castShadow=true;return o}
+// a row of windows on a facade: n per floor, floors from y0 every fh
+function winRow(g,w,z,n,floors,y0,fh,ww,wh,m,dir){const mm=m||M(0x26323d);for(let f=0;f<floors;f++)for(let k=0;k<n;k++){const x=-w/2+(k+.5)*w/n;g.add(bx(ww||1.2,wh||1.6,.12,mm,x,y0+f*fh,z))}}
+// a painted sign board (serif), fitted to its text
+function boardSign(t,w,h,bg,fg){return woodSign(t,w,h,bg||'#f4ecd8',fg||'#2b2118')}
+// a modern fascia sign (sans), fitted
+function fasciaSign(t,w,h,bg,fg){const c=document.createElement('canvas');c.width=Math.round(w*64);c.height=Math.round(h*64);const q=c.getContext('2d');q.fillStyle=bg;q.fillRect(0,0,c.width,c.height);q.fillStyle=fg;q.textAlign='center';q.textBaseline='middle';
+ let fs=Math.min(c.height*.62,64);q.font='bold '+fs+'px system-ui,sans-serif';while(mW(q,t)>c.width-20&&fs>10){fs-=2;q.font='bold '+fs+'px system-ui,sans-serif'}q.fillText(t,c.width/2,c.height/2+2);
+ return new V.Mesh(new V.PlaneGeometry(w,h),new V.MeshBasicMaterial({map:new V.CanvasTexture(c)}))}
+// an old-style lamp post (black, lantern top) and an optional banner
+function heritageLamp(x,z,banner){W.add(cyl(.1,.16,4.2,M(0x1e2226),x,2.35,z,8),cyl(.32,.18,.5,M(0x1e2226),x,4.6,z,8),new V.Mesh(new V.SphereGeometry(.34,8,6),bulbMat).translateX(x).translateY(5.05).translateZ(z),cyl(.05,.3,.35,M(0x1e2226),x,5.45,z,8));col(x,z,.25,5)
+ if(banner){const p=new V.Mesh(new V.PlaneGeometry(.7,1.4),BANNERM());p.position.set(x+.42,3.5,z);p.rotation.y=Math.PI/2;W.add(p);const p2=p.clone();p2.rotation.y=-Math.PI/2;p2.position.x=x+.43;W.add(p2)}}
+let BANNERMAT=null;function BANNERM(){if(BANNERMAT)return BANNERMAT;const c=document.createElement('canvas');c.width=64;c.height=128;const q=c.getContext('2d');q.fillStyle='#1d5a3a';q.fillRect(0,0,64,128);q.fillStyle='#f2d675';q.fillRect(0,0,64,8);q.fillRect(0,120,64,8);
+ q.font='bold 13px Georgia,serif';q.textAlign='center';['OLD','PINE-','CREST','VIL-','LAGE'].forEach((s,k)=>q.fillText(s,32,30+k*19));BANNERMAT=new V.MeshBasicMaterial({map:new V.CanvasTexture(c),side:V.DoubleSide});return BANNERMAT}
+// chain-link (the fence pass turns these see-through boxes into chain-link planes with posts)
+const CLFM=Object.assign(M(0x9aa0a6,{transparent:true,opacity:.5}),{userData:{fence:1}});
+function chainBox(len,h,x,z,alongX,g){const o=bx(alongX?len:.08,h,alongX?.08:len,CLFM,x,h/2,z);(g||W).add(o);return o}
+// a flagpole with a flag that waves a little
+function flagPole(g,x,z,h,cols){g.add(cyl(.08,.12,h,M(0xd8d8d8),x,h/2,z,8),new V.Mesh(new V.SphereGeometry(.16,8,6),M(0xd9c27a)).translateX(x).translateY(h+.1).translateZ(z));
+ const c=document.createElement('canvas');c.width=96;c.height=64;const q=c.getContext('2d');const C=cols||['#b22234','#ffffff'];for(let k=0;k<7;k++){q.fillStyle=C[k%2];q.fillRect(0,k*64/7,96,64/7+1)}q.fillStyle='#3c3b6e';q.fillRect(0,0,40,34);
+ const f=new V.Mesh(new V.PlaneGeometry(2.4,1.5),new V.MeshBasicMaterial({map:new V.CanvasTexture(c),side:V.DoubleSide}));f.position.set(x+1.25,h-.85,z);f.userData.anim=true;g.add(f);anims.push(()=>{f.rotation.y=Math.sin(performance.now()/500+x)*.18})}
+
+// ---- lakes and ponds: every road edge that meets water gets a steel guardrail on a grass bank ----
+function waterRails(){if(!L.kind)return 0;let n=0;const rail=M(0xc9ced3),post=M(0x7c8288),bank=M(0x6f9a52),ins=1.1;
+ for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){if(ch(i,j)!=='D')continue;
+  for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){if(!isRoad(i+dx,j+dz))continue;const x=cx(i),z=cz(j),alongX=!!dz,ux=alongX?1:0,uz=alongX?0:1;
+   // rail line 1.1 m inside the water tile, on a grass bank; it runs on into the next shore tile, stops where a
+   // cross street wraps the corner (the other rail takes over there) and flares away where the water ends
+   const off=T/2-ins,lx=x+dx*off,lz=z+dz*off;let t0=-T/2,t1=T/2;const ends=[];
+   for(const s of[-1,1]){const ni=i+ux*s,nj=j+uz*s;if(isRoad(ni,nj)){if(s<0)t0=-off;else t1=off}else if(!(ch(ni,nj)==='D'&&isRoad(ni+dx,nj+dz)))ends.push(s)}
+   const len=t1-t0,mid=(t0+t1)/2,mx=lx+ux*mid,mz=lz+uz*mid;
+   W.add(alongX?flat(len,2.4,bank,mx,z+dz*(T/2-1.2),.05):flat(2.4,len,bank,x+dx*(T/2-1.2),mz,.05));
+   W.add(alongX?bx(len,.32,.12,rail,mx,.95,mz):bx(.12,.32,len,rail,mx,.95,mz));
+   for(let k=t0+1;k<=t1-.9;k+=2.5)W.add(bx(.16,.95,.16,post,lx+ux*k+dx*.1,.55,lz+uz*k+dz*.1));
+   for(const s of ends){const e=bx(alongX?1.7:.12,.32,alongX?.12:1.7,rail);const ex=lx+ux*(s*(T/2+.75))-dx*.3,ez=lz+uz*(s*(T/2+.75))-dz*.3;e.position.set(ex,.85,ez);e.rotation.y=alongX?s*dz*.4:-s*dx*.4;W.add(e)}
+   for(let k=t0+1.5;k<=t1-1.4;k+=3.5)col(lx+ux*k,lz+uz*k,1.15,1.2);
+   n++}}return n}
+load=(o=>function(n){o(n);try{L._rails=waterRails()}catch(e){console.warn('rails',e)}})(load);
+
+// ---- the M map and the minimap: site colours, district labels ----
+const SITE_MC={green:'#63b35a',club:'#6fbf5a',sports:'#79c46b',cemetery:'#7f9f6c',memorial:'#cfc8b6',market:'#e0a35a',buildsupply:'#a89f6e'};
+bigMapKind=(o=>function(){o();if(!L.sites||!mapBase)return;const q=mapBase.getContext('2d'),T2=14;for(const s of L.sites){q.fillStyle=SITE_MC[s.id]||(s.id==='shop'?'#c7a98a':'#c2a67e');q.fillRect(s.i0*T2,s.j0*T2,(s.i1-s.i0+1)*T2,(s.j1-s.j0+1)*T2)}})(bigMapKind);
+bigMap=(o=>function(){o();if(L.kind!=='pinecrest'||!mapBase)return;const q=mapBase.getContext('2d'),T2=14;q.save();q.textAlign='center';q.fillStyle='rgba(255,255,255,.93)';q.strokeStyle='rgba(0,0,0,.55)';q.lineWidth=4;
+ const lab=(t,i,j,f)=>{q.font=f;const x=(i+.5)*T2,y=(j+.5)*T2;q.strokeText(t,x,y);q.fillText(t,x,y)};
+ lab('OLD PINECREST VILLAGE',16,21.4,'bold 19px system-ui,sans-serif');lab('Village Green',18,13.2,'bold 11px system-ui,sans-serif');lab('Lake Pinecrest',19.5,7.2,'bold 13px system-ui,sans-serif');
+ lab('COUNTRY CLUB',70,9.6,'bold 17px system-ui,sans-serif');lab('SPORTS COMPLEX',70,22,'bold 17px system-ui,sans-serif');lab('Hillside Cemetery',11.5,25.2,'bold 11px system-ui,sans-serif');q.restore()})(bigMap);
+// ===== Old Pinecrest Village builders =====
+// usable ground inside a site after the sidewalks on its street sides (local frame: +z front, +x along)
+function siteFree(s,b){const f=s.f,sideDir={pz:f,nz:[-f[0],-f[1]],px:[f[1],-f[0]],nx:[-f[1],f[0]]},w=(s.walk==='H'?3.6:4.4)+.2;
+ const road=d=>{const cells=[];if(d[0]===1)for(let j=s.j0;j<=s.j1;j++)cells.push([s.i1+1,j]);if(d[0]===-1)for(let j=s.j0;j<=s.j1;j++)cells.push([s.i0-1,j]);if(d[1]===1)for(let i=s.i0;i<=s.i1;i++)cells.push([i,s.j1+1]);if(d[1]===-1)for(let i=s.i0;i<=s.i1;i++)cells.push([i,s.j0-1]);return cells.some(([a,c])=>isRoad(a,c))};
+ return{xl:-b.along/2+(road(sideDir.nx)?w:0),xr:b.along/2-(road(sideDir.px)?w:0),zb:-b.deep/2+(road(sideDir.nz)?w:0),zf:b.deep/2-(road(sideDir.pz)?w:0),roadF:road(sideDir.pz)}}
+const WHITE=M(0xf4f1e8),SLATE=M(0x4a4f57),GRAN=M(0xbdb8ae),BRONZE=M(0x6b5a3a),HEDGE=M(0x2f6a35),GRASS=M(0x6aa55a),GRAVEL=M(0xc9bd9c);
+function column(g,x,z,h,r,m){g.add(cyl(r,r*1.1,h,m||WHITE,x,h/2,z,10),bx(r*2.6,.3,r*2.6,m||WHITE,x,.15,z),bx(r*2.6,.3,r*2.6,m||WHITE,x,h-.15,z))}
+let CLOCKM=null;function clockMat(){if(CLOCKM)return CLOCKM;const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle='#f7f3e6';q.beginPath();q.arc(32,32,30,0,7);q.fill();q.strokeStyle='#222';q.lineWidth=3;q.stroke();
+ for(let k=0;k<12;k++){const a=k*Math.PI/6;q.fillStyle='#222';q.fillRect(32+Math.sin(a)*24-1.5,32-Math.cos(a)*24-1.5,3,3)}q.lineWidth=3;q.beginPath();q.moveTo(32,32);q.lineTo(32,14);q.moveTo(32,32);q.lineTo(44,36);q.stroke();CLOCKM=new V.MeshBasicMaterial({map:new V.CanvasTexture(c),transparent:true});return CLOCKM}
+function clockFace(g,x,y,z,r,ry){const m=new V.Mesh(new V.CircleGeometry(r,20),clockMat());m.position.set(x,y,z);m.rotation.y=ry||0;g.add(m);return m}
+function postClock(x,z){const g=new V.Group();g.position.set(x,.25,z);const k=cyl(.62,.62,.35,M(0x1e2226),0,3.95,0,16);k.rotation.x=Math.PI/2;g.add(cyl(.14,.2,3.6,M(0x1e2226),0,1.8,0,8),k,cyl(.05,.2,.5,M(0x1e2226),0,4.7,0,8));for(const s of[-1,1])clockFace(g,0,3.95,s*.19,.55,s>0?0:Math.PI);W.add(g);col(x,z,.3,4)}
+function monumentStone(g,x,z,text,w){g.add(bx(w||3.4,1.6,.8,GRAN,x,.8,z),bx((w||3.4)+.3,.25,1.1,M(0x9d978c),x,.12,z));const s=boardSign(text,(w||3.4)-.5,1.1,'#5b5650','#f2ead4');s.position.set(x,.95,z+.41);g.add(s)}
+
+// ---- storefronts (Old Pinecrest Village) and modern shops (Pinecrest Village) ----
+SITEB.shop=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b),h0=(s.i0*73856093^s.j0*19349663)>>>0,r=k=>((h0>>>k)&255)/255,style=s.style||'brick',modern=style==='modern';
+ g.add(flat(b.along,b.deep,modern?paverMat:padM(0x8f9a7a),0,0,0));
+ const wmax=F.xr-F.xl-1,w=Math.min(wmax,modern?16:13.5+r(1)*2.5),xc=(F.xl+F.xr)/2,d=12,fz=F.zf-.3,zc=fz-d/2,floors=modern?(r(3)<.45?1:2):2,h=floors===1?5.4:(modern?8.2:7.6+r(5)*1.8);
+ const wall=style==='brick'?M([0x8c4a36,0x7a3f2e,0x9a5a44][h0%3]):style==='stone'?M(0xb9b2a2):style==='clap'?M([0xf1ece0,0xe8d9b0,0xd6e0e3,0xe9d4c8][(h0>>>5)%4]):M([0xd9d2c4,0xc8ccd0,0xb8a894,0xe2ddd0][(h0>>>5)%4]);
+ const G2=new V.Group();G2.position.x=xc;g.add(G2);G2.add(bx(w,h,d,wall,0,h/2,zc));
+ if(style==='clap')G2.add(pitchedRoof(w,d,3,SLATE,wall,0,h,zc),bx(.9,2.2,.9,M(0x8a4b3a),w/2-1.6,h+2,zc-2));
+ else{G2.add(bx(w+.6,.6,d+.6,M(modern?0x5a5e62:0x6b5e50),0,h+.3,zc));if(!modern)G2.add(bx(w+.2,.45,.3,M(0xe8e2d4),0,h-.55,fz+.15),bx(w+.2,.3,.25,M(0xe8e2d4),0,4.15,fz+.12))}
+ const bg=s.col||'#2c6b3a',bgc=parseInt(bg.slice(1),16);
+ G2.add(bx(w-4.4,2.5,.12,M(0x8fd0e8),-.9,1.7,fz+.06),bx(1.5,2.6,.14,M(0x3a2a1a),w/2-2.2,1.35,fz+.07),bx(w-.6,.55,.14,modern?M(0x2b2f33):M(0x5a4a3a),0,.28,fz+.06));
+ if(!modern){const aw=bx(w-1.2,.16,2,M(bgc),0,3.3,fz+1);aw.rotation.x=.33;G2.add(aw)}else G2.add(bx(w-.4,.3,1.6,M(0x3a3f44),0,3.6,fz+.8));
+ const sg=modern?fasciaSign(s.name.toUpperCase(),w-1.4,1,bg,'#ffffff'):boardSign(s.name,Math.min(w-2.4,9),1.05,bg,'#f8f1de');sg.position.set(0,4.55,fz+.09);G2.add(sg);
+ if(floors>1){winRow(G2,w,fz+.07,modern?4:3,1,h-2,3,modern?1.8:1.2,modern?1.5:1.8);if(style==='clap')winRow(G2,w,zc-d/2-.07,2,1,h-2,3,1.1,1.6)}
+ if(!modern&&r(9)<.55){const bl=boardSign(s.name,2,.95,bg,'#f8f1de');bl.position.set(w/2+.95,5,fz+1.1);bl.rotation.y=Math.PI/2;G2.add(bl,bx(1.5,.07,.07,dark,w/2+.7,5.55,fz+1.1))}
+ if(s.dine)for(const k of[-1,1])G2.add(cyl(.5,.5,.06,M(0xf4f4f4),k*3.6,.9,fz+2.3,10),cyl(.06,.06,.9,dark,k*3.6,.45,fz+2.3,6),cyl(.04,.04,2.3,M(0xdddddd),k*3.6,1.15,fz+2.3,6),hipRoof(2.6,2.6,.6,M(0xa8552a),k*3.6,2.3,fz+2.3));
+ if(!modern&&F.roadF){const [lx2,lz2]=siteW(b,xc+w/2+1.8,b.deep/2-1.1);heritageLamp(lx2,lz2,1);if(r(13)<.5){const [bx2,bz2]=siteW(b,xc-w/2+2.5,b.deep/2-2.6);bench(bx2,bz2,b.a)}}
+ siteBld(b,xc,zc,w,d,h+.6);
+ if(s.enter){const [dx2,dz2]=siteW(b,xc+w/2-2.2,fz+1.3),[sx,sz]=siteW(b,xc,zc);shops.push({type:s.enter,name:s.name.toUpperCase(),x:sx,z:sz,a:b.a,dx:dx2,dz:dz2})}};
+
+// ---- Pinecrest Village Green: gazebo, paths, benches, monuments, lamps, seasonal market tents ----
+SITEB.green=function(s){const b=siteBox(s),g=new V.Group();g.position.set(b.X,.25,b.Z);W.add(g);const Wd=b.x1-b.x0,Dd=b.z1-b.z0;
+ g.add(flat(Wd,Dd,GRASS,0,0,0));
+ // paths: a cross and two diagonals meeting at the gazebo ring, gravel with a brick edge
+ g.add(flat(Wd,3,GRAVEL,0,0,.03),flat(3,Dd,GRAVEL,0,0,.031));for(const d of[1,-1]){g.add(flat(2.4,Math.hypot(Wd,Dd)-6,GRAVEL,0,0,.029,Math.atan2(d*Wd,Dd)))}
+ const ring=new V.Mesh(new V.RingGeometry(8.5,11,40),GRAVEL);ring.rotation.x=-Math.PI/2;ring.position.y=.035;g.add(ring);const lawn=new V.Mesh(new V.CircleGeometry(8.5,40),GRASS);lawn.rotation.x=-Math.PI/2;lawn.position.y=.036;g.add(lawn);
+ // the gazebo: octagonal white bandstand with a railing, slate roof and cupola
+ g.add(cyl(6,6.2,.9,WHITE,0,.45,0,8),bx(2.4,.45,1.6,WHITE,0,.22,6.6));
+ for(let k=0;k<8;k++){const a=k*Math.PI/4+Math.PI/8;g.add(cyl(.16,.16,3.3,WHITE,Math.sin(a)*5.55,2.55,Math.cos(a)*5.55,8));if(k!==0&&k!==7){const a2=a+Math.PI/8,rl=bx(4.2,.12,.12,WHITE,Math.sin(a2)*5.15,1.8,Math.cos(a2)*5.15);rl.rotation.y=a2;g.add(rl)}}
+ const rf=cyl(0,7.2,2.6,SLATE,0,5.5,0,8);g.add(rf,cyl(.9,.9,1,WHITE,0,7.2,0,8),cyl(0,1.1,1.1,SLATE,0,8.2,0,8),cyl(.05,.05,.9,M(0xd9c27a),0,9.1,0,6));col(b.X,b.Z,6.3,4);
+ // benches facing the paths, heritage lamps at the ring and the path ends
+ for(const [x,z,a] of[[-14,2.6,Math.PI],[14,2.6,Math.PI],[-14,-2.6,0],[14,-2.6,0],[2.6,-15,-Math.PI/2],[-2.6,-15,Math.PI/2],[2.6,15,-Math.PI/2],[-2.6,15,Math.PI/2]])bench(b.X+x,b.Z+z,a);
+ for(const [x,z] of[[8,8],[-8,8],[8,-8],[-8,-8],[Wd/2-3,3],[-Wd/2+3,3],[3,Dd/2-3],[3,-Dd/2+3]])heritageLamp(b.X+x,b.Z+z,0);
+ // trees round the edge
+ for(let k=0;k<14;k++){const t=k/14*Math.PI*2,x=Math.cos(t)*(Wd/2-5),z=Math.sin(t)*(Dd/2-5);if(Math.abs(x)<4||Math.abs(z)<4)continue;tree(W,b.X+x*(Math.abs(Math.cos(t))>.7?1:.92),b.Z+z)}
+ // monuments: the founders' stone, a soldier on a granite pedestal, the town clock
+ const mg=new V.Group();mg.position.set(b.X,.25,b.Z);W.add(mg);monumentStone(mg,-16,-16,'PINECREST|Settled 1794',3.6);col(b.X-16,b.Z-16,1.8,1.6);
+ mg.add(bx(2.2,2.6,2.2,GRAN,16,1.3,-16),bx(2.8,.4,2.8,M(0x9d978c),16,.2,-16));const st=person(0x5d4e32,0x5d4e32,0x5d4e32);st.position.set(16,2.62,-16);st.rotation.y=-Math.PI*.75;st.scale.setScalar(1.15);st.traverse(o=>{if(o.isMesh)o.material=BRONZE});mg.add(st);col(b.X+16,b.Z-16,1.4,4.5);
+ {const pl=boardSign('In memory of the|Pinecrest Volunteers|1861 - 1865',1.9,1,'#3a342c','#e8dcb8');pl.position.set(16-.8,1.5,-16+.8);pl.rotation.y=-Math.PI*.75;pl.position.set(16-Math.sin(Math.PI*.75)*1.12,1.5,-16-Math.cos(Math.PI*.75)*1.12);mg.add(pl)}
+ postClock(b.X+Wd/2-6,b.Z-6);
+ // seasonal events: market tents and strings of pennants from the gazebo to the lamps
+ const tentC=[0xd0312d,0x2f6fd0,0x2c9f5a,0xe8b923];for(let k=0;k<4;k++){const tx=-15+k*10,tz=Dd/2-9;for(const [px,pz] of[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]])mg.add(cyl(.05,.05,2.3,dark,tx+px,1.15,tz+pz,5));mg.add(hipRoof(4.2,4.2,1.1,M(0xf4f1e8),tx,2.3,tz),bx(4.2,.35,.05,M(tentC[k]),tx,2.15,tz+2.1),bx(3.4,.8,1.1,M(0x8a6a44),tx,.55,tz-.6));col(b.X+tx,b.Z+tz,2.1,2.5)}
+ const pc=[0xd0312d,0xf4f1e8,0x2f6fd0,0xe8b923,0x2c9f5a];for(const [x2,z2] of[[8,8],[-8,8],[8,-8],[-8,-8]]){const n=7;for(let k=1;k<n;k++){const t=k/n,px=x2*t*.88+Math.sign(x2)*.6,pz=z2*t*.88+Math.sign(z2)*.6,py=6.6-(6.6-4.9)*t-Math.sin(t*Math.PI)*.6;const f=bx(.32,.42,.03,M(pc[k%5]),px,py,pz);f.rotation.y=Math.atan2(x2,z2)+Math.PI/2;mg.add(f)}}
+ // the events board and a name sign at the Main St edge
+ {const nb=boardSign('VILLAGE GREEN EVENTS|Farmers Market - Saturdays|Summer Concerts - Harvest Fair|Winter Lights',3.2,2,'#1d5a3a','#f2ead4');nb.position.set(-Wd/2+6,1.9,-6);nb.rotation.y=-Math.PI/2;mg.add(nb,cyl(.07,.07,2.9,M(0x5a3a20),-Wd/2+6,1.45,-7.5,6),cyl(.07,.07,2.9,M(0x5a3a20),-Wd/2+6,1.45,-4.5,6));
+  const ns=boardSign('PINECREST|VILLAGE GREEN',2.8,1.2,'#f4ecd8','#1d5a3a');ns.position.set(-Wd/2+3.2,1.4,8);ns.rotation.y=-Math.PI/2;mg.add(ns,cyl(.07,.07,1.6,M(0x5a3a20),-Wd/2+3.2,.8,6.8,6),cyl(.07,.07,1.6,M(0x5a3a20),-Wd/2+3.2,.8,9.2,6))}};
+
+// ---- The Pinecrest Inn: three-storey clapboard inn, long veranda overlooking the green, dining terrace ----
+SITEB.inn=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=Math.min(30,F.xr-F.xl-3),xc=(F.xl+F.xr)/2,d=11,zc=F.zb+.4+d/2,h=10.5,wall=M(0xf3efe4);const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,wall,0,h/2,zc),pitchedRoof(w,d,4.4,SLATE,wall,0,h,zc));for(const s2 of[-1,1])G2.add(bx(1.4,4,1.4,M(0x8a4b3a),s2*(w/2-1.6),h+3.2,zc));
+ for(let k=-1;k<=1;k++){const dx=k*8;G2.add(bx(2.2,2,1.8,wall,dx,h+1.4,zc+d/2-.9),gable(2.6,2.2,1,SLATE,dx,h+2.4,zc+d/2-.9,Math.PI/2),bx(1,1.2,.1,M(0x26323d),dx,h+1.3,zc+d/2+.02))}
+ winRow(G2,w,zc+d/2+.07,8,3,2,3.3,1.1,1.8);winRow(G2,w,zc-d/2-.07,8,3,2,3.3,1.1,1.8);for(let f=0;f<3;f++)for(let k=0;k<8;k++){const x=-w/2+(k+.5)*w/8;G2.add(bx(.4,1.9,.08,M(0x2f4a3a),x-.8,2+f*3.3,zc+d/2+.1),bx(.4,1.9,.08,M(0x2f4a3a),x+.8,2+f*3.3,zc+d/2+.1))}
+ // veranda on the green side with columns, rail and rocking chairs
+ const vz=zc+d/2+1.6;G2.add(bx(w,.35,3.2,M(0xcfc6b2),0,.45,vz),bx(w+.4,.3,3.6,SLATE,0,3.7,vz));for(let k=0;k<=10;k++)G2.add(cyl(.12,.12,3.2,WHITE,-w/2+.3+k*(w-.6)/10,2.05,vz+1.4,8));G2.add(bx(w,.1,.1,WHITE,0,1.4,vz+1.45));
+ for(let k=0;k<6;k++){const x=-w/2+3+k*((w-6)/5);if(Math.abs(x)<1.8)continue;G2.add(bx(.7,.9,.7,M(0x6b4a2b),x,1.05,vz-.6))}G2.add(bx(2.2,2.8,.14,M(0x3a2a1a),0,1.9,zc+d/2+.08));
+ // dining terrace toward the green
+ for(let k=0;k<4;k++){const x=-w/2+5+k*((w-10)/3),z=vz+3.6;G2.add(cyl(.6,.6,.06,WHITE,x,.9,z,10),cyl(.05,.05,.9,dark,x,.45,z,6),cyl(.04,.04,2.3,M(0xdddddd),x,1.15,z,6),hipRoof(2.8,2.8,.6,M(0x1d5a3a),x,2.3,z))}
+ // hanging sign on a post at the corner of Main St and Lakeview Dr, and a name board on the Lakeview side
+ {const px=F.xl+1.2,pz=F.zb+1.2;g.add(cyl(.12,.14,4.4,M(0x5a3a20),px,2.2,pz,8),bx(2.2,.12,.12,M(0x5a3a20),px+1,4.1,pz));const hs=boardSign('THE PINECREST INN|Est. 1826|Rooms - Restaurant',2,1.6,'#1d5a3a','#f2d675');hs.position.set(px+1.3,3.1,pz);hs.rotation.y=Math.PI/2;g.add(hs);siteCol(b,px,pz,.3,4.5)}
+ {const ns=boardSign('THE PINECREST INN',9,1.2,'#1d5a3a','#f2d675');ns.position.set(0,h-1,zc-d/2-.1);ns.rotation.y=Math.PI;G2.add(ns)}
+ siteBld(b,xc,zc,w,d,h+4.6);siteBld(b,xc,vz,w,3.2,3.8)};
+
+// ---- Town Hall: brick, columned portico with pediment, clock cupola ----
+SITEB.townhall=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=15,d=11,h=9,zc=-1.6,fz=zc+d/2,brick=M(0x8a3f2e);g.add(bx(w,h,d,brick,0,h/2,zc),bx(w+.4,.5,d+.4,M(0xe8e2d4),0,h-.25,zc),hipRoof(w+.9,d+.9,3.4,SLATE,0,h,zc));
+ winRow(g,w,fz+.07,5,2,2.6,3.9,1.2,2.3,M(0x22303a));winRow(g,w,zc-d/2-.07,5,2,2.6,3.9,1.2,2.3,M(0x22303a));
+ for(const x of[-4.6,-1.6,1.6,4.6])column(g,x,fz+2.1,7.6,.34);g.add(bx(11.4,.9,3.2,WHITE,0,8,fz+1.7),gable(3.4,11.8,2.1,WHITE,0,8.45,fz+1.7,Math.PI/2),bx(11,.2,3.6,M(0xd8d2c4),0,.1,fz+1.9),bx(7,.2,1.2,M(0xd8d2c4),0,.1,fz+4.1));
+ {const t=boardSign('TOWN HALL - 1889',7.6,.66,'#f7f4ec','#2b2118');t.position.set(0,8,fz+3.32);g.add(t)}g.add(bx(2.4,3.4,.14,M(0x3a2a1a),0,1.7,fz+.08));
+ g.add(bx(3.2,2.8,3.2,WHITE,0,h+3.2,zc),cyl(1.9,1.9,.3,WHITE,0,h+4.75,zc,8),hipRoof(3.4,3.4,2.6,M(0x3f7a5a),0,h+4.9,zc),cyl(.04,.04,1.2,M(0xd9c27a),0,h+8,zc,6));for(const a of[0,Math.PI/2,Math.PI,-Math.PI/2])clockFace(g,Math.sin(a)*1.62,h+3.3,zc+Math.cos(a)*1.62,1.05,a);
+ g.add(flat(3,b.deep/2-fz-4,M(0xd8d2c4),0,(fz+4+b.deep/2)/2,.02));flagPole(g,-6.5,fz+4,9);siteCol(b,-6.5,fz+4,.3,9);
+ for(const x of[-4.6,-1.6,1.6,4.6])siteCol(b,x,fz+2.1,.5,8);siteBld(b,0,zc,w,d,h+3.4)};
+
+// ---- Public Library: limestone Carnegie-style building, pedimented entrance, copper dome ----
+SITEB.library=function(s){const [g,b]=siteGroup(s);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=15.5,d=11,h=6.8,zc=-1.2,fz=zc+d/2,ls=M(0xd9d2c0);g.add(bx(w+.6,1.2,d+.6,M(0xbdb5a2),0,.6,zc),bx(w,h,d,ls,0,1.2+h/2,zc),bx(w+.5,.7,d+.5,M(0xc9c1ad),0,1.2+h+.35,zc));
+ for(const k of[-2,-1,1,2])g.add(bx(1.5,3.6,.12,M(0x22303a),k*3.2,4.2,fz+.07),new V.Mesh(new V.CircleGeometry(.75,12,0,Math.PI),M(0x22303a)).translateX(k*3.2).translateY(6).translateZ(fz+.08));
+ g.add(bx(5.2,h+1,1.4,ls,0,(h+2.2)/2,fz+.7),gable(1.6,6,1.6,ls,0,h+1.6,fz+.7,Math.PI/2),bx(2,2.9,.14,M(0x3a2a1a),0,2.65,fz+1.42));for(const x of[-1.9,1.9])column(g,x,fz+1.8,4.6,.28,ls);
+ for(let k=0;k<3;k++)g.add(bx(5.6-k*.3,.3,1.2,M(0xbdb5a2),0,.15+k*.3,fz+3.2-k*.5));
+ {const t=boardSign('PUBLIC LIBRARY',4.8,.62,'#ece6d6','#2b2118');t.position.set(0,h+.3,fz+1.42);g.add(t)}
+ const dome=new V.Mesh(new V.SphereGeometry(2.6,16,8,0,Math.PI*2,0,Math.PI/2),M(0x5f9a84));dome.position.set(0,1.2+h+.7,zc);g.add(dome,cyl(.05,.05,1,M(0xd9c27a),0,1.2+h+3.7,zc,6));
+ g.add(bx(1,1.2,.8,M(0x2f5fb0),4.5,.6,fz+3.5));monumentStone(g,-5.5,fz+3.8,'PINECREST|PUBLIC LIBRARY|1903',3);siteCol(b,-5.5,fz+3.8,1.6,1.6);siteBld(b,0,zc,w+.6,d+.6,h+3)};
+
+// ---- Heritage Museum: a restored red barn with farm, mill and household relics out front ----
+SITEB.museum=function(s){const [g,b]=siteGroup(s);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=15,d=12,h=6,zc=-1.5,fz=zc+d/2,red=M(0x9a2f24);g.add(bx(w,h,d,red,0,h/2,zc),pitchedRoof(w,d,4.8,SLATE,red,0,h,zc),bx(w+.1,.25,d+.1,WHITE,0,h-.1,zc));
+ g.add(bx(4.4,4.4,.14,M(0x7a261e),0,2.2,fz+.08));for(const s2 of[-1,1]){const x=bx(.2,6,.08,WHITE,0,2.2,fz+.16);x.rotation.z=s2*.78;g.add(x)}g.add(bx(4.6,.2,.1,WHITE,0,4.45,fz+.16),bx(4.6,.2,.1,WHITE,0,0,fz+.16));
+ for(const k of[-1,1])g.add(bx(1.3,1.5,.12,M(0x26323d),k*5,3.6,fz+.08));g.add(bx(1.6,1.8,1.6,WHITE,0,h+5.2,zc),hipRoof(2.2,2.2,1.2,SLATE,0,h+6.1,zc));
+ {const t=boardSign('PINECREST HERITAGE MUSEUM|Farm - Mill - Home',6.6,1.3,'#f4ecd8','#5a1f18');t.position.set(0,h-1.2,fz+.09);g.add(t)}
+ // relics: a plough, a wagon wheel, a millstone
+ g.add(bx(2.4,.25,.25,M(0x5a3a20),-5.5,.6,fz+3.2),bx(.2,.9,.6,dark,-4.5,.45,fz+3.2),bx(.5,.5,.9,dark,-6.6,.4,fz+3.2));const wh=new V.Mesh(new V.TorusGeometry(.8,.08,6,16),M(0x5a3a20));wh.position.set(5.6,.85,fz+2.6);wh.rotation.y=.3;g.add(wh);
+ g.add(cyl(1.1,1.1,.4,M(0x8f8a80),3.4,.2,fz+3.6,16));siteCol(b,-5.5,fz+3.2,1.2,1);siteCol(b,3.4,fz+3.6,1.1,.5);siteBld(b,0,zc,w,d,h+5)};
+
+// ---- Community Bank: granite, temple front on Main St, ATM on Pinecrest Ave, post clock on the corner ----
+SITEB.bank=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,paverMat,0,0,0));
+ const w=Math.min(13,F.xr-F.xl-1),xc=(F.xl+F.xr)/2,fz=F.zf-2.4,d=Math.min(12.5,fz-F.zb-.4),zc=fz-d/2,h=8.2,gr=M(0xcfcac0);const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,gr,0,h/2,zc),bx(w+.6,.8,d+.6,M(0xbdb8ae),0,h+.4,zc),bx(w+.2,.6,d+.2,gr,0,h+1.1,zc));for(const x of[-4.2,-1.4,1.4,4.2])column(G2,x,fz+1.3,6.6,.34,gr);
+ G2.add(bx(10.6,.9,2.2,gr,0,7.05,fz+1.2),gable(2.4,11,1.9,gr,0,7.5,fz+1.2,Math.PI/2),bx(10.4,.3,2.6,M(0xbdb8ae),0,.15,fz+1.3));{const t=boardSign('PINECREST COMMUNITY BANK',9.6,.7,'#e8e4da','#2b2118');t.position.set(0,7.05,fz+2.32);G2.add(t)}
+ G2.add(bx(2.2,3.6,.14,M(0x2b2f33),0,1.8,fz+.08));{const e=boardSign('EST. 1898',2,.5,'#e8e4da','#2b2118');e.position.set(0,4.2,fz+.1);G2.add(e)}
+ for(const k of[-1,1])G2.add(bx(1.3,3.4,.12,M(0x22303a),k*3.6,2.6,fz+.07));
+ G2.add(bx(.14,2.2,1.2,M(0x3b4148),w/2+.07,1.5,zc+1.5),bx(.05,.6,.8,M(0x5ad2ff),w/2+.15,1.9,zc+1.5));{const t=boardSign('ATM',.9,.4,'#1f4f8f','#ffffff');t.position.set(w/2+.1,2.9,zc+1.5);t.rotation.y=Math.PI/2;G2.add(t)}
+ {const [px,pz]=siteW(b,F.xr+1.6,F.zf+2.4);postClock(px,pz)}for(const x of[-4.2,-1.4,1.4,4.2])siteCol(b,xc+x,fz+1.3,.5,7);siteBld(b,xc,zc,w,d,h+1.4)};
+
+// ---- Post Office: 1930s brick with stone trim, cupola, flagpole and blue collection boxes ----
+SITEB.postoffice=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,paverMat,0,0,0));
+ const w=15,d=12,h=5.8,fz=F.zf-2.4,zc=fz-d/2,brick=M(0x8c4a36);g.add(bx(w,h,d,brick,0,h/2,zc),bx(w+.4,.6,d+.4,M(0xe8e2d4),0,h+.3,zc),bx(w+.1,.35,.2,M(0xe8e2d4),0,3.9,fz+.08));
+ for(const k of[-2,-1,1,2])g.add(bx(1.3,2.4,.12,M(0x22303a),k*3,2.2,fz+.07),bx(1.6,.25,.2,M(0xe8e2d4),k*3,3.5,fz+.1));g.add(bx(2.2,3,.14,M(0x3a2a1a),0,1.5,fz+.08),bx(3.2,.3,1.5,M(0xe8e2d4),0,3.2,fz+.75));
+ for(let k=0;k<2;k++)g.add(bx(4.4-k*.4,.25,1,M(0xbdb5a2),0,.12+k*.25,fz+1.5-k*.35));
+ {const t=boardSign('PINECREST VILLAGE POST OFFICE',w-2,.75,'#e8e2d4','#2b2118');t.position.set(0,4.55,fz+.1);g.add(t)}
+ g.add(bx(2,1.6,2,WHITE,0,h+1.3,zc),hipRoof(2.4,2.4,1.4,SLATE,0,h+2.1,zc));flagPole(g,-w/2+.5,fz+2,8.5);siteCol(b,-w/2+.5,fz+2,.3,8.5);
+ for(const x of[4.4,5.6]){g.add(bx(.9,1.25,.7,M(0x1f4fa0),x,.75,fz+1.6),cyl(.45,.45,.7,M(0x1f4fa0),x,1.38,fz+1.6,10).rotateZ(Math.PI/2));siteCol(b,x,fz+1.6,.6,1.5)}
+ siteBld(b,0,zc,w,d,h+2.4)};
+
+// ---- The Village Diner: stainless-steel diner with a barrel roof, red stripes and a rooftop sign ----
+SITEB.diner=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x6e7073),0,0,0));
+ const w=15,d=7.5,h=3.6,fz=F.zf-2.6,zc=fz-d/2,steel=M(0xd3d9de);g.add(bx(w,h,d,steel,0,h/2+.4,zc),bx(w+.1,.35,d+.1,M(0xc23b3b),0,1.35,zc),bx(w+.1,.35,d+.1,M(0xc23b3b),0,3.3,zc),bx(w-1,1.3,.1,M(0x8fd0e8),0,2.35,fz+.06),bx(w+.2,.4,d+.2,dark,0,.2,zc));
+ const roof=cyl(d/2,d/2,w+.4,steel,0,h+.4,zc,16);roof.rotation.z=Math.PI/2;roof.scale.set(1,1,.32);g.add(roof);
+ g.add(bx(3.2,3.6,2.4,steel,-3,2.2,fz+1.2),bx(1.4,2.4,.1,M(0x3a2a1a),-3,1.6,fz+2.42),bx(3.4,.3,2.6,M(0xc23b3b),-3,4.1,fz+1.2));
+ {const sg=fasciaSign('THE VILLAGE DINER',8,1.2,'#c23b3b','#fff8e0');sg.position.set(1.5,h+2.2,zc);g.add(sg,bx(8.3,1.4,.15,dark,1.5,h+2.2,zc-.1),bx(.2,1.2,.2,dark,-1.5,h+1.1,zc),bx(.2,1.2,.2,dark,4.5,h+1.1,zc));
+  const b2=fasciaSign('BREAKFAST ALL DAY',4.4,.6,'#1f1f1f','#ffd24d');b2.position.set(4,3.75,fz+.1);g.add(b2)}
+ for(const x of[F.xl+2,F.xl+4.6])g.add(flat(.14,4.8,wht,x,F.zb+3,.03));
+ siteBld(b,0,zc,w,d,h+2);siteBld(b,-3,fz+1.2,3.2,2.4,4);const [dx2,dz2]=siteW(b,-3,fz+3.2),[sx,sz]=siteW(b,0,zc);shops.push({type:'conv',name:'THE VILLAGE DINER',x:sx,z:sz,a:b.a,dx:dx2,dz:dz2})};
+
+// ---- Village Cinema: art-deco front, lit marquee, vertical blade sign, ticket booth ----
+SITEB.cinema=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,paverMat,0,0,0));
+ const w=14,d=15,h=9.5,fz=F.zf-.3,zc=fz-d/2,cream=M(0xe8dcc0);g.add(bx(w,h,d,cream,0,h/2,zc),bx(w-2,1.2,.6,cream,0,h+.6,fz-.3),bx(w,.5,.3,M(0x9a2f24),0,h-1.2,fz+.15));
+ for(const k of[-2,-1,0,1,2])g.add(bx(.5,h-4.6,.2,M(0xd4c6a4),k*2.6,(h+4.6)/2-.3,fz+.12));
+ const mq=bx(12,1.5,3.2,M(0x20232a),0,4.3,fz+1.6);g.add(mq);{const t=fasciaSign('NOW SHOWING - THE PINECREST STORY',11.4,1,'#f4f1e6','#111111');t.position.set(0,4.3,fz+3.22);g.add(t)}
+ const bulbs=new V.MeshBasicMaterial({color:0xffe9a0});for(let k=0;k<16;k++)g.add(bx(.18,.18,.1,bulbs,-5.6+k*.75,5.12,fz+3.24),bx(.18,.18,.1,bulbs,-5.6+k*.75,3.48,fz+3.24));
+ {const bl=fasciaSign('VILLAGE',4.2,1.2,'#9a2f24','#ffe9a0');bl.rotation.z=Math.PI/2;bl.position.set(0,7.4,fz+.9);const bk=bx(1.35,4.4,1.2,M(0x9a2f24),0,7.4,fz+.5);g.add(bk,bl)}
+ {const t=boardSign('VILLAGE CINEMA',6,.9,'#20232a','#ffe9a0');t.position.set(0,h-2.2,fz+.32);g.add(t)}
+ g.add(bx(2,2.3,1.6,M(0x9ec5e8),0,1.2,fz+.8),bx(2.3,.2,1.9,M(0x9a2f24),0,2.45,fz+.8));for(const x of[-4.5,4.5])g.add(bx(1.4,2,.12,M(0x20232a),x,1.6,fz+.07),bx(1.1,1.6,.05,M(pick([0xc23b3b,0x2f6fd0,0xe8b923])),x,1.6,fz+.14));
+ siteBld(b,0,zc,w,d,h+1.2)};
+
+// ---- Old Pinecrest Meeting House: white clapboard, gable end to Main St, small belfry, stone wall and old graves ----
+SITEB.meeting=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=11,d=12,h=7.2,fz=F.zf-2.8,zc=fz-d/2;g.add(bx(w,h,d,WHITE,0,h/2,zc),pitchedRoof(d,w,4.2,SLATE,WHITE,0,h,zc,Math.PI/2));
+ for(const k of[-1,1]){g.add(bx(1.2,3.2,.12,M(0x26323d),k*3.2,3.2,fz+.07));for(let n=0;n<3;n++)g.add(bx(.12,3.4,1.2,M(0x26323d),k*(w/2+.07),3.4,zc-d/2+2.2+n*3.8))}
+ g.add(bx(2.4,3.2,.14,M(0x2f3a2a),0,1.6,fz+.08),new V.Mesh(new V.CircleGeometry(1.2,12,0,Math.PI),M(0x26323d)).translateY(3.3).translateZ(fz+.09),bx(3,.25,1.2,GRAN,0,.12,fz+.7));
+ g.add(bx(2.4,2.4,2.4,WHITE,0,h+3.4,fz-2),hipRoof(2.8,2.8,3.2,SLATE,0,h+4.6,fz-2));
+ {const t=boardSign('OLD PINECREST MEETING HOUSE|Built 1798',3.4,1.2,'#f4ecd8','#2b2118');t.position.set(4.2,1.3,F.zf-.9);g.add(t,cyl(.06,.06,1.2,M(0x5a3a20),2.8,.6,F.zf-1,6),cyl(.06,.06,1.2,M(0x5a3a20),5.6,.6,F.zf-1,6))}
+ g.add(bx(-1.9-F.xl,.9,.7,M(0x8f8a80),(F.xl+.3-1.6)/2,.45,F.zf-.35),bx(F.xr-1.9,.9,.7,M(0x8f8a80),(1.6+F.xr-.3)/2,.45,F.zf-.35));
+ for(let k=0;k<4;k++){const x=F.xr-1.6,z=zc-3+k*2.4;g.add(bx(.18,.9+((k*3)%2)*.3,.7,M(0x5e6268),x,.45,z))}siteBld(b,0,zc,w,d,h+4.4)};
+
+// ---- War Memorial: granite obelisk on a stepped base, name walls, flags, hedges, benches ----
+SITEB.memorial=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,GRASS,0,0,0));const cx0=(F.xl+F.xr)/2,cz0=(F.zb+F.zf)/2-.5;
+ g.add(flat(F.xr-F.xl-1,F.zf-F.zb-1,paverMat,cx0,cz0,.02));for(let k=0;k<3;k++)g.add(bx(5-k*1.2,.4,5-k*1.2,GRAN,cx0,.2+k*.4,cz0));
+ const sh=new V.Mesh(new V.CylinderGeometry(.5,.9,8,4,1),GRAN);sh.rotation.y=Math.PI/4;sh.position.set(cx0,1.2+4,cz0);g.add(sh);const tip=hipRoof(1,1,.9,GRAN,cx0,9.2,cz0);g.add(tip);
+ {const t=boardSign('PINECREST WAR MEMORIAL|In honor of all who served',2.6,1,'#4a4640','#f2e6c4');t.position.set(cx0,1.9,cz0+1.32);t.rotation.x=-.2;g.add(t)}
+ for(const s2 of[-1,1]){const wl=bx(5,1.5,.6,GRAN,cx0+s2*4.6,.75,cz0-3.4);wl.rotation.y=-s2*.35;g.add(wl)}
+ for(const k of[-1,0,1])flagPole(g,cx0+k*3,cz0-5.8,8+(k?0:1.5),k===0?null:['#1f4f8f','#f2d675']);
+ for(const [x,z,a] of[[cx0-4.5,cz0+4,Math.PI*.15],[cx0+4.5,cz0+4,-Math.PI*.15]]){const [px,pz]=siteW(b,x,z);bench(px,pz,b.a+a+Math.PI)}
+ g.add(bx(F.xr-F.xl-2,.9,.8,HEDGE,cx0,.45,F.zb+.6),bx(.8,.9,F.zf-F.zb-4,HEDGE,F.xl+.6,.45,cz0-1),bx(.8,.9,F.zf-F.zb-4,HEDGE,F.xr-.6,.45,cz0-1));
+ siteCol(b,cx0,cz0,2.6,9.5);for(const k of[-1,0,1])siteCol(b,cx0+k*3,cz0-5.8,.3,9)};
+
+// ---- Old Stone Schoolhouse: fieldstone one-room school with bell cupola and a picket-fenced yard ----
+SITEB.schoolhouse=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=9,d=10,h=4.6,fz=F.zf-4.5,zc=fz-d/2,st=M(0x9a9384);g.add(bx(w,h,d,st,0,h/2,zc),pitchedRoof(d,w,3,M(0x5b4a3f),st,0,h,zc,Math.PI/2));
+ g.add(bx(1.6,2.6,.14,M(0x5a3a20),0,1.3,fz+.08));for(const k of[-1,1])for(let n=0;n<3;n++)g.add(bx(.12,1.7,1.1,M(0x26323d),k*(w/2+.07),2.4,zc-d/2+1.8+n*3.2));
+ g.add(bx(1.5,1.6,1.5,WHITE,0,h+3.6,fz-1.2),hipRoof(1.9,1.9,1.3,M(0x5b4a3f),0,h+4.4,fz-1.2),new V.Mesh(new V.SphereGeometry(.35,8,6),M(0xb08a3a)).translateY(h+3.55).translateZ(fz-1.2));
+ {const t=boardSign('OLD STONE SCHOOLHOUSE|1811',3,1,'#f4ecd8','#2b2118');t.position.set(-4,1.2,F.zf-1);g.add(t,cyl(.06,.06,1.1,M(0x5a3a20),-5.3,.55,F.zf-1.1,6),cyl(.06,.06,1.1,M(0x5a3a20),-2.7,.55,F.zf-1.1,6))}
+ const pk=M(0xf6f4ee),fx0=F.xl+1,fx1=F.xr-1,fz0=F.zb+1,fz1=F.zf-2;for(const [ax,az,bx2,bz] of[[fx0,fz1,-1.4,fz1],[1.4,fz1,fx1,fz1],[fx0,fz0,fx1,fz0],[fx0,fz0,fx0,fz1],[fx1,fz0,fx1,fz1]]){const len=Math.hypot(bx2-ax,bz-az),along=Math.abs(bx2-ax)>.1;g.add(bx(along?len:.08,.9,along?.08:len,pk,(ax+bx2)/2,.55,(az+bz)/2),bx(along?len:.05,.06,along?.05:len,pk,(ax+bx2)/2,.75,(az+bz)/2))}
+ tree(W,...siteW(b,F.xr-3,F.zb+3));siteBld(b,0,zc,w,d,h+4)};
+
+// ---- Hillside Cemetery: a graveyard on the slope of a low hill, iron fence, gate arch, chapel, evergreens ----
+SITEB.cemetery=function(s){const b=siteBox(s),g=new V.Group();g.position.set(b.X,.25,b.Z);W.add(g);const Wd=b.x1-b.x0,Dd=b.z1-b.z0,F=siteFree(Object.assign({},s,{f:[0,1]}),{along:Wd,deep:Dd});
+ g.add(flat(Wd,Dd,M(0x6f9a52),0,0,0));const hill=new V.Mesh(new V.SphereGeometry(1,24,10,0,Math.PI*2,0,Math.PI/2),M(0x6f9a52));hill.scale.set(18,3.2,24);hill.position.set(20,-.2,20);g.add(hill);
+ const hy=(x,z)=>{const u=(x-20)/18,v=(z-20)/24,q=1-u*u-v*v;return q>0?3.2*Math.sqrt(q)-.2:0};
+ // gravel drives: from the gate (north, Hemlock St) down the middle, and a loop
+ g.add(flat(4,Dd-F.zb*0-8,GRAVEL,0,0,.03),flat(Wd-14,3,GRAVEL,0,-Dd*.18,.031));
+ // headstones (one instanced mesh) in rows; obelisks (another); no stones on the drives
+ const st=[],ob=[];for(let z=F.zb+5;z<F.zf-4;z+=3.6)for(let x=F.xl+3.5;x<F.xr-3;x+=2.8){if(Math.abs(x)<3.4||Math.abs(z+Dd*.18)<2.6||(Math.abs(x-20)<5&&Math.abs(z-20)<6.2))continue;const hsh=((Math.round(x*7)*73856093)^(Math.round(z*7)*19349663))>>>0;if(hsh%9===0)continue;const y=hy(x,z);if(hsh%23===0)ob.push([x,y,z]);else st.push([x,y+.45,z,((hsh>>4)%5-2)*.05,.7+(hsh%3)*.15,.8+((hsh>>3)%3)*.25,.2])}
+ const sg=new V.BoxGeometry(1,1,1),sm=new V.InstancedMesh(sg,M(0x8e9094),st.length),o=new V.Object3D();st.forEach((t,k)=>{o.position.set(t[0],t[1]+(t[5]-1)/2,t[2]);o.rotation.set(0,t[3],0);o.scale.set(t[4],t[5],t[6]);o.updateMatrix();sm.setMatrixAt(k,o.matrix)});sm.receiveShadow=true;g.add(sm);
+ if(ob.length){const og=new V.CylinderGeometry(.12,.32,3,4,1),om=new V.InstancedMesh(og,M(0xa9a59c),ob.length);ob.forEach((t,k)=>{o.position.set(t[0],t[1]+1.5,t[2]);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,1);o.updateMatrix();om.setMatrixAt(k,o.matrix)});g.add(om)}
+ // chapel (receiving vault) on the hilltop, evergreens and maples
+ const chy=hy(20,20);g.add(bx(6,4,8,M(0x8f8a80),20,chy+1.6,20),pitchedRoof(8,6,2.5,SLATE,M(0x8f8a80),20,chy+3.6,20,Math.PI/2),bx(1.4,2.2,.1,M(0x3a2a1a),20,chy+.7,15.95));
+ for(let k=0;k<16;k++){const t=k*2.399,rr=18+(k%4)*7,x=Math.cos(t)*rr*.9,z=Math.sin(t)*rr*1.1;if(Math.abs(x)<4||x<F.xl+3||x>F.xr-3||z<F.zb+3||z>F.zf-3)continue;const y0=hy(x,z);if(y0>.4)continue;if(k%3){WOODS.push([b.X+x,b.Z+z,1.05,true]);col(b.X+x,b.Z+z,.45,4)}else tree(W,b.X+x,b.Z+z)}
+ // wrought-iron fence round the outside (posts as one instanced mesh, two rails per side), stone gate piers and an arch
+ const posts=[],iron=M(0x22262a),ed=[[F.xl+.5,F.zb+.5,F.xr-.5,F.zb+.5],[F.xl+.5,F.zf-.5,F.xr-.5,F.zf-.5],[F.xl+.5,F.zb+.5,F.xl+.5,F.zf-.5],[F.xr-.5,F.zb+.5,F.xr-.5,F.zf-.5]];
+ for(const [ax,az,bx2,bz] of ed){const len=Math.hypot(bx2-ax,bz-az),ux=(bx2-ax)/len,uz=(bz-az)/len,gate=az===bz&&az===F.zb+.5;
+  for(let t=0;t<=len;t+=2.2){const x=ax+ux*t,z=az+uz*t;if(gate&&Math.abs(x)<3.2)continue;posts.push([x,.95,z]);col(b.X+x,b.Z+z,.35,1.8)}
+  for(const y of[.5,1.55]){if(gate){for(const [x0,x1] of[[ax,-3.2],[3.2,bx2]])g.add(bx(x1-x0,.06,.06,iron,(x0+x1)/2,y,az))}else g.add(bx(Math.abs(ux)*len+.06,.06,Math.abs(uz)*len+.06,iron,(ax+bx2)/2,y,(az+bz)/2))}}
+ const pg=new V.BoxGeometry(.07,1.9,.07),pm=new V.InstancedMesh(pg,iron,posts.length);posts.forEach((t,k)=>{o.position.set(t[0],t[1],t[2]);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrix();pm.setMatrixAt(k,o.matrix)});g.add(pm);
+ for(const x of[-3.6,3.6]){g.add(bx(1.2,3.2,1.2,M(0x8f8a80),x,1.6,F.zb+.5),bx(1.5,.3,1.5,M(0x6d655b),x,3.35,F.zb+.5));col(b.X+x,b.Z+F.zb+.5,.9,3.4)}
+ const arch=new V.Mesh(new V.TorusGeometry(3.6,.1,6,20,Math.PI),iron);arch.position.set(0,3.4,F.zb+.5);g.add(arch);
+ {const t=boardSign('HILLSIDE CEMETERY|1809',3.6,1,'#22262a','#e8dcb8');t.position.set(0,4.9,F.zb+.45);t.rotation.y=Math.PI;g.add(t);const t2=t.clone();t2.rotation.y=0;t2.position.z=F.zb+.55;g.add(t2)}};
+
+// ---- Pinecrest Antique Exchange: an old red barn at the edge of the village, wares set out on the porch ----
+SITEB.antique=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x8f9a7a),0,0,0));
+ const w=12,d=11,h=5.6,fz=F.zf-4.2,zc=fz-d/2,xc=(F.xl+F.xr)/2-1.5,red=M(0x8e3a2a);const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,red,0,h/2,zc),pitchedRoof(d,w,4,M(0x5b5550),red,0,h,zc,Math.PI/2),bx(w+.1,.2,d+.1,WHITE,0,h-.1,zc));
+ G2.add(bx(3.6,3.4,.12,M(0x6b2a1e),0,1.7,fz+.08),bx(w,.3,2.8,M(0x6b5a44),0,.35,fz+1.4),bx(w+.2,.25,3,SLATE,0,3.3,fz+1.5));for(const x of[-w/2+.3,-1.9,1.9,w/2-.3])G2.add(cyl(.1,.1,3,M(0x6b5a44),x,1.8,fz+2.7,6));
+ // wares: chairs, a dresser, a trunk, a wagon wheel leaning on the wall, a butter churn
+ G2.add(bx(.7,1,.7,M(0x5a3a20),-4.6,1,fz+1.6),bx(.7,1,.7,M(0x7a5230),-3.6,1,fz+1.9),bx(1.6,1.5,.7,M(0x6b4a2b),3.6,1.25,fz+1.2),bx(1.1,.7,.6,M(0x3f5f7a),5,.85,fz+1.8),cyl(.3,.35,1,M(0x8a6a44),-2.4,1,fz+2,8));
+ const wh=new V.Mesh(new V.TorusGeometry(.75,.08,6,16),M(0x5a3a20));wh.position.set(-5.4,1.2,fz+.35);wh.rotation.x=.15;G2.add(wh);
+ {const t=boardSign('PINECREST ANTIQUE EXCHANGE|Furniture - Collectibles - Memorabilia',4.2,1.5,'#f4ecd8','#5a1f18');t.position.set(F.xr-2.6,1.9,F.zf-1.2);t.rotation.y=-.5;g.add(t,cyl(.07,.07,2.2,M(0x5a3a20),F.xr-4.3,1.1,F.zf-.35,6),cyl(.07,.07,2.2,M(0x5a3a20),F.xr-.9,1.1,F.zf-2,6))}
+ g.add(flat(6.5,10,GRAVEL,F.xr-3.5,zc+1.5,.02));decoCar(...siteW(b,F.xr-3.5,zc-.5),b.a);siteBld(b,xc,zc,w,d,h+4.2);siteBld(b,xc,fz+1.5,w,2.8,3.4)};
+
+// ---- Old Pinecrest Village welcome signs on Main St ----
+function oldVillageSigns(){if(L.kind!=='pinecrest')return;const sign=(x,z,a)=>{const g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;const s=woodSign('OLD PINECREST VILLAGE|Settled 1794',4.6,1.7,'#1d5a3a','#f2d675');s.position.set(0,1.9,0);
+  g.add(s,bx(5.2,.35,.5,M(0x8f8a80),0,.3,0),cyl(.1,.1,2.2,M(0x5a3a20),-2.1,1.1,-.05,6),cyl(.1,.1,2.2,M(0x5a3a20),2.1,1.1,-.05,6),bx(4.8,.6,.6,M(0xc0508a),0,.75,.3));W.add(g);col(x,z,.5,3)};
+ sign(cx(16)+13.6,cz(27)+4,0);sign(cx(16)-13.6,cz(9)+4,Math.PI)}
+load=(o=>function(n){o(n);try{oldVillageSigns()}catch(e){console.warn('oldsigns',e)}})(load);
+// ===== Pinecrest Village businesses, the country club and the sports complex =====
+function lotLines(g,x0,x1,z,len,step,rot){for(let x=x0;x<=x1+.01;x+=step)g.add(flat(.14,len,wht,x,z,.03,rot||0))}
+function parkedCars(b,list,ry){for(const [lx,lz] of list){if(Math.random()<.45)continue;const [px,pz]=siteW(b,lx,lz);decoCar(px,pz,b.a+(ry||0)+(Math.random()<.5?0:Math.PI))}}
+function lotLight(b,lx,lz,h){const [px,pz]=siteW(b,lx,lz);W.add(cyl(.14,.18,h||8,dark,px,(h||8)/2,pz,8),new V.Mesh(new V.SphereGeometry(.38,8,6),bulbMat).translateX(px).translateY(h||8).translateZ(pz));col(px,pz,.3,h||8)}
+
+// ---- Pinecrest Market & Grocery: a supermarket at the back of its lot, parking in front on Laurel Ave ----
+SITEB.market=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,M(0x35383c),0,0,0));
+ const w=Math.min(54,F.xr-F.xl-4),xc=(F.xl+F.xr)/2,d=26,zc=F.zb+1.5+d/2,fz=zc+d/2,h=8;const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,M(0xe9e4d3),0,h/2,zc),bx(w+.6,.7,d+.6,M(0x4a4f57),0,h+.35,zc),bx(w,1.1,.3,M(0x2c7a45),0,h-.6,fz+.16));
+ for(const k of[-1,1])G2.add(bx(9,3.4,.14,M(0x8fd0e8),k*10,1.95,fz+.07),bx(10,.4,3.6,M(0x2c7a45),k*10,4,fz+1.8));G2.add(bx(w-28,2.4,.12,M(0x8fd0e8),0,1.6,fz+.07));
+ {const t=fasciaSign('PINECREST MARKET & GROCERY',Math.min(26,w-6),2,'#2c7a45','#ffffff');t.position.set(0,h-.6+1.6,fz+.35);G2.add(t,bx(Math.min(26,w-6)+.4,2.4,.3,M(0x2c7a45),0,h-.6+1.6,fz+.15));
+  const t2=fasciaSign('BAKERY - DELI - PRODUCE - PHARMACY',16,.8,'#ffffff','#2c7a45');t2.position.set(0,5.4,fz+.1);G2.add(t2)}
+ for(const k of[-1,1])G2.add(bx(3,1,1.6,M(0x9aa0a6),k*16,.6,fz+4));
+ // parking: two double rows with landscaped islands and lights; a pylon sign on Laurel Ave
+ const px0=F.xl+3,px1=F.xr-3;for(const rz of[fz+9,fz+22,fz+35]){if(rz+2.9>F.zf-1)continue;lotLines(g,px0,px1,rz-2.9,5.4,2.8);lotLines(g,px0,px1,rz+2.9,5.4,2.8);g.add(flat(px1-px0,1.6,M(0x5d8f4a),(px0+px1)/2,rz,.04));for(const x of[px0+4,(px0+px1)/2,px1-4])WOODS.push([...siteW(b,x,rz),.8,false]);
+  const cl=[];for(let x=px0+1.4;x<px1;x+=2.8){cl.push([x,rz-2.9],[x,rz+2.9])}parkedCars(b,cl,0);lotLight(b,px0+12,rz,9);lotLight(b,px1-12,rz,9)}
+ {const [sx,sz]=siteW(b,F.xr-2,F.zf-1.5);poleSign(sx,sz,b.a,7,'PINECREST|MARKET','#2c7a45','#ffffff')}
+ siteBld(b,xc,zc,w,d,h+.7);const [dx2,dz2]=siteW(b,xc-10,fz+2),[ssx,ssz]=siteW(b,xc,zc);shops.push({type:'super',name:'PINECREST MARKET',x:ssx,z:ssz,a:b.a,dx:dx2,dz:dz2,hw:12,hd:9})};
+
+// ---- Family Medical Center: two-storey clinic, glass band, drop-off canopy ----
+SITEB.medical=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,paverMat,0,0,0));
+ const w=Math.min(30,F.xr-F.xl-3),d=11,fz=F.zf-3.6,zc=fz-d/2,h=8.2;g.add(bx(w,h,d,M(0xeef0f0),0,h/2,zc),bx(w+.4,.5,d+.4,M(0x5a5e62),0,h+.25,zc),bx(w-2,1.6,.12,M(0x7fb2d0),0,6,fz+.07),bx(w-2,1.6,.12,M(0x7fb2d0),0,2.6,fz+.07),bx(w+.1,.4,d+.1,M(0x2f6fb0),0,4.3,zc));
+ g.add(bx(8,.4,3.4,M(0xeef0f0),0,3.6,fz+1.6),cyl(.18,.18,3.4,M(0x9aa0a6),-3.6,1.7,fz+3,8),cyl(.18,.18,3.4,M(0x9aa0a6),3.6,1.7,fz+3,8),bx(3,2.6,.12,M(0x7fb2d0),0,1.3,fz+.1));
+ {const t=fasciaSign('PINECREST FAMILY MEDICAL CENTER',Math.min(18,w-4),1.1,'#2f6fb0','#ffffff');t.position.set(0,h-.9,fz+.1);g.add(t);const c=fasciaSign('+',1.2,1.2,'#2f6fb0','#ffffff');c.position.set(-w/2+1.2,h-.9,fz+.1);g.add(c)}
+ for(const x of[-w/2+3,w/2-3]){const [px,pz]=siteW(b,x,fz+2.6);bench(px,pz,b.a)}siteCol(b,-3.6,fz+3,.35,3.6);siteCol(b,3.6,fz+3,.35,3.6);siteBld(b,0,zc,w,d,h+.5)};
+
+// ---- Veterinary Hospital: single storey, paw-print sign, chain-link dog run ----
+SITEB.vet=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x7fae66),0,0,0));
+ const w=13,d=10,fz=F.zf-2.8,zc=fz-d/2,h=4.8,xc=F.xl+.8+w/2;g.add(bx(w,h,d,M(0xd9c8a6),xc,h/2,zc),bx(w+.5,.5,d+.5,M(0x6b5a4a),xc,h+.25,zc),bx(w-4,2.2,.12,M(0x8fd0e8),xc-1,1.6,fz+.07),bx(1.5,2.4,.14,M(0x3a2a1a),xc+w/2-1.8,1.2,fz+.08),bx(w,.35,1.6,M(0x2c8a5a),xc,3.2,fz+.8));
+ {const t=fasciaSign('PINECREST VETERINARY HOSPITAL',w-1,.9,'#2c8a5a','#ffffff');t.position.set(xc,4.1,fz+.1);g.add(t)}
+ {const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle='#2c8a5a';q.fillRect(0,0,64,64);q.fillStyle='#fff';for(const [x,y,r] of[[32,40,12],[16,24,6],[27,14,6],[39,14,6],[50,24,6]]){q.beginPath();q.arc(x,y,r,0,7);q.fill()}
+  const p=new V.Mesh(new V.PlaneGeometry(1.6,1.6),new V.MeshBasicMaterial({map:new V.CanvasTexture(c)}));p.position.set(xc-w/2+1.4,h+1.2,fz-.1);g.add(p,bx(1.8,1.8,.15,M(0x2c8a5a),xc-w/2+1.4,h+1.2,fz-.2))}
+ const rx0=xc+w/2+1,rx1=F.xr-.6,rz0=zc-d/2,rz1=fz;if(rx1-rx0>2.5){chainBox(rx1-rx0,1.6,(rx0+rx1)/2,rz0,true,g);chainBox(rx1-rx0,1.6,(rx0+rx1)/2,rz1,true,g);chainBox(rz1-rz0,1.6,rx1,(rz0+rz1)/2,false,g);g.add(bx(1.1,.9,1.2,M(0xa0522d),(rx0+rx1)/2,.45,rz0+1.4))}
+ siteBld(b,xc,zc,w,d,h+1.5)};
+
+// ---- Village Florist & Garden Center: shop, glass greenhouse, plant benches and bulk bins ----
+SITEB.florist=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,padM(0x8a8a80),0,0,0));
+ const zf=F.zf-.5;const sw=11,sd=9,sx=F.xl+1+sw/2,sz=zf-sd/2;g.add(bx(sw,4.6,sd,M(0xf2efe6),sx,2.3,sz),pitchedRoof(sw,sd,2.2,M(0x2c6b3a),M(0xf2efe6),sx,4.6,sz),bx(sw-3,2.3,.12,M(0x8fd0e8),sx-.8,1.5,zf+.07),bx(1.4,2.4,.14,M(0x3a2a1a),sx+sw/2-1.8,1.2,zf+.08));
+ {const t=fasciaSign('VILLAGE FLORIST & GARDEN CENTER',sw-.8,.9,'#c0508a','#ffffff');t.position.set(sx,3.6,zf+.1);g.add(t)}
+ const gh=M(0xd7e9ec),gw=16,gd=10,gx=F.xr-1.2-gw/2,gz=F.zb+1+gd/2;g.add(bx(gw,3.6,gd,gh,gx,1.8,gz),gable(gw+.2,gd+.2,2.2,gh,gx,3.6,gz));for(let k=0;k<=8;k++)g.add(bx(.08,3.6,.08,M(0xf2f2f2),gx-gw/2+k*gw/8,1.8,gz+gd/2),bx(.08,3.6,.08,M(0xf2f2f2),gx-gw/2+k*gw/8,1.8,gz-gd/2));
+ const pc=[0xd0312d,0xe8b923,0xc0508a,0xf4f4f4,0x7a4fb0,0xf07f1c];for(let k=0;k<4;k++)g.add(bx(.08,2.4,.08,M(0xf2f2f2),gx+gw/2+.02,1.8,gz-gd/2+2+k*2),bx(.08,.08,gd,M(0xf2f2f2),gx+gw/2+.02,3.55,gz),bx(.08,.08,gd,M(0xf2f2f2),gx-gw/2-.02,3.55,gz));g.add(bx(1.8,2.4,.1,M(0x9ab0b4),gx,1.2,gz+gd/2+.06));
+ // outdoor plant yard toward the street: benches of flowers, potted trees, mulch bins
+ for(let k=0;k<3;k++){const x=gx-gw/2+2.5+k*5.4,z=zf-2.6;g.add(bx(4,.7,1.4,M(0x6b4a2b),x,.35,z));for(let n=0;n<5;n++)g.add(new V.Mesh(new V.SphereGeometry(.34,6,4),M(pc[(k*2+n)%6])).translateX(x-1.6+n*.8).translateY(.95).translateZ(z))}
+ for(let k=0;k<3;k++){const x=-6+k*2.2,z=zf-1.2;g.add(cyl(.5,.4,.7,M(0x8a5a3a),x,.35,z,8),new V.Mesh(new V.SphereGeometry(1,8,6),M(0x3f8a4a)).translateX(x).translateY(1.8).translateZ(z))}
+ for(let k=0;k<3;k++){const x=F.xl+2+k*3.4,z=F.zb+2.4;g.add(bx(.2,1,3,M(0x7a7a72),x-1.6,.5,z),new V.Mesh(new V.SphereGeometry(1.35,8,5,0,Math.PI*2,0,Math.PI/2),M([0x4a3322,0x6b4a2b,0x8a7a5a][k])).translateX(x).translateZ(z))}g.add(bx(.2,1,3,M(0x7a7a72),F.xl+2+3*3.4-1.6,.5,F.zb+2.4));
+ siteBld(b,sx,sz,sw,sd,6.5);siteBld(b,gx,gz,gw,gd,5.8)};
+
+// ---- Pinecrest Auto Repair: three-bay garage, office, tyre stack, cars waiting ----
+SITEB.autorepair=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,M(0x8d8d88),0,0,0));
+ const w=Math.min(16,F.xr-F.xl-1),xc=(F.xl+F.xr)/2,d=9,zc=F.zb+.8+d/2,fz=zc+d/2,h=5.4;const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,M(0xd6d8d6),0,h/2,zc),bx(w+.4,.5,d+.4,M(0x2f5fa0),0,h+.25,zc),bx(w+.1,.5,d+.1,M(0x2f5fa0),0,h-.9,zc));
+ for(let k=0;k<3;k++){const x=-w/2+2.4+k*3.9,open=k<2;G2.add(bx(3.2,3.6,.14,open?M(0x1c1e20):M(0xb8bcc0),x,1.8,fz+.07));if(open&&k===0){G2.add(bx(2,.2,4,M(0xc8a020),x,1.4,fz-2),bx(.2,1.4,.2,M(0xc8a020),x-.9,.7,fz-2))}}
+ G2.add(bx(2.6,2,.12,M(0x8fd0e8),w/2-1.8,1.8,fz+.07));{const t=fasciaSign('PINECREST AUTO REPAIR',w-1,1,'#2f5fa0','#ffffff');t.position.set(0,4.5,fz+.1);G2.add(t);const t2=fasciaSign('BRAKES - TIRES - INSPECTIONS',w-3,.55,'#ffffff','#2f5fa0');t2.position.set(0,3.85,fz+.1);G2.add(t2)}
+ for(let k=0;k<4;k++){const tr=new V.Mesh(new V.TorusGeometry(.38,.16,6,12),M(0x1a1a1a));tr.rotation.x=Math.PI/2;tr.position.set(xc+w/2-1,.35+k*.3,fz+1.4);g.add(tr)}g.add(cyl(.35,.35,.9,M(0x2f6fd0),xc+w/2-2.3,.45,fz+1.4,10));
+ const [c1x,c1z]=siteW(b,xc-3.6,fz+2.6),[c2x,c2z]=siteW(b,xc+1,fz+2.6);decoCar(c1x,c1z,b.a);decoCar(c2x,c2z,b.a+Math.PI);siteBld(b,xc,zc,w,d,h+.5)};
+
+// ---- Valley Fuel & Convenience: canopy over two pump islands, a store behind, a price sign ----
+SITEB.fuel=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,M(0x3a3d42),0,0,0));
+ const xc=(F.xl+F.xr)/2,cz0=F.zf-4.2;g.add(bx(12,.8,6.4,M(0xf4f4f4),xc,5.6,cz0),bx(12.2,.35,6.6,M(0x1f7a44),xc,5.05,cz0));for(const [x,z] of[[-4.6,-2.2],[4.6,-2.2],[-4.6,2.2],[4.6,2.2]]){g.add(cyl(.2,.2,5,M(0xdddddd),xc+x,2.6,cz0+z,8));siteCol(b,xc+x,cz0+z,.3,5)}
+ for(const k of[-1,1]){g.add(bx(1,.25,4.4,M(0xbfbfbf),xc+k*2.6,.12,cz0));for(const z of[-1.1,1.1]){g.add(bx(1,1.7,.7,M(0xf4f4f4),xc+k*2.6,1,cz0+z),bx(1.05,.45,.75,M(0x1f7a44),xc+k*2.6,1.75,cz0+z));siteCol(b,xc+k*2.6,cz0+z,.7,2)}}
+ {const t=fasciaSign('VALLEY FUEL',8,.8,'#1f7a44','#ffffff');t.position.set(xc,5.6,cz0+3.32);g.add(t)}
+ const sw=12,sd=6.4,sx=xc,sz=F.zb+.5+sd/2;g.add(bx(sw,4.2,sd,M(0xe8e2d4),sx,2.1,sz),bx(sw+.4,.4,sd+.4,M(0x1f7a44),sx,4.3,sz),bx(sw-3,2.2,.12,M(0x8fd0e8),sx-1,1.5,sz+sd/2+.07),bx(1.5,2.4,.14,M(0x3a2a1a),sx+sw/2-1.8,1.2,sz+sd/2+.08));
+ {const t=fasciaSign('VALLEY FUEL & CONVENIENCE',sw-1,.8,'#1f7a44','#ffffff');t.position.set(sx,3.6,sz+sd/2+.1);g.add(t)}g.add(bx(1.4,1.6,.8,M(0xf4f4f4),sx-sw/2-1.2,.8,sz+2),bx(1.2,1.8,1,M(0x9aa0a6),sx-sw/2-1.2,.9,sz-1));
+ {const [px,pz]=siteW(b,F.xl+1.2,F.zf-1.2);poleSign(px,pz,b.a,6.5,'VALLEY FUEL|REG 3.19 - DSL 3.89','#1f7a44','#ffffff')}
+ siteBld(b,sx,sz,sw,sd,4.6);const [dx2,dz2]=siteW(b,sx+sw/2-1.8,sz+sd/2+1.3),[ssx,ssz]=siteW(b,sx,sz);shops.push({type:'conv',name:'VALLEY FUEL',x:ssx,z:ssz,a:b.a,dx:dx2,dz:dz2})};
+
+// ---- Pinecrest Building Supply: store and warehouse, open lumber sheds, a fenced yard of stock, forklift ----
+SITEB.buildsupply=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,M(0x8d8d88),0,0,0));
+ const sw=26,sd=14,sx=F.xl+1+sw/2,sz=F.zb+1.5+sd/2,h=7.2,mt=M(0xc9ccc9),gr=M(0x2c6b3a);g.add(bx(sw,h,sd,mt,sx,h/2,sz),bx(sw+.6,.6,sd+.6,gr,sx,h+.3,sz),bx(sw+.1,.7,sd+.1,gr,sx,h-1,sz),bx(8,3,.14,M(0x8fd0e8),sx-4,1.6,sz+sd/2+.07),bx(5,4.2,.14,M(0x5a5e62),sx+7,2.1,sz+sd/2+.07));
+ {const t=fasciaSign('PINECREST BUILDING SUPPLY',sw-4,1.4,'#2c6b3a','#ffffff');t.position.set(sx,h-1.9,sz+sd/2+.1);g.add(t);const t2=fasciaSign('LUMBER - HARDWARE - MASONRY',14,.6,'#ffffff','#2c6b3a');t2.position.set(sx-4,3.5,sz+sd/2+.1);g.add(t2)}
+ // lumber sheds: roofs on posts over racks of boards
+ const lx0=sx+sw/2+3,lx1=F.xr-1.5,shw=lx1-lx0;if(shw>8){for(const z of[F.zb+4,F.zb+13]){g.add(bx(shw,.3,7,M(0x5a5e62),(lx0+lx1)/2,5,z));for(let k=0;k<=4;k++)for(const s2 of[-1,1])g.add(bx(.2,5,.2,dark,lx0+k*shw/4,2.5,z+s2*3.3));for(let k=0;k<5;k++)g.add(bx(shw/5-.6,1+((k*7)%3)*.4,2.4,M(0xd9b77a),lx0+(k+.5)*shw/5,.6+((k*7)%3)*.2,z-1.6),bx(shw/5-.6,.9,2.4,M(0xcfa86a),lx0+(k+.5)*shw/5,.5,z+1.6))}
+  siteBld(b,(lx0+lx1)/2,F.zb+4,shw,7,5.2);siteBld(b,(lx0+lx1)/2,F.zb+13,shw,7,5.2)}
+ // yard stock: pallets of block and brick, a forklift, a flatbed; chain-link round the yard with a gate
+ const yz0=F.zb+17.5,yz1=yz0+6;for(let k=0;k<6;k++){const x=lx0+1.5+k*3;if(x>F.xr-2)break;g.add(bx(1.2,.15,1.2,M(0x9a7a4a),x,.08,yz0+2),bx(1.1,1,1.1,M(k%2?0x9a9a94:0xa0523a),x,.65,yz0+2))}
+ g.add(bx(1.3,1.2,2.2,M(0xe8b923),sx-8,.9,sz+sd/2+5),bx(.15,2.8,.9,dark,sx-8,1.4,sz+sd/2+6.2));
+ chainBox(F.xr-lx0+1,2.2,(lx0-1+F.xr)/2,yz1,true,g);chainBox(yz1-F.zb-1,2.2,lx0-1,(F.zb+1+yz1)/2,false,g);chainBox(yz1-F.zb-1,2.2,F.xr-.3,(F.zb+1+yz1)/2,false,g);
+ // customer parking at the front
+ const pz=F.zf-3.6;lotLines(g,F.xl+2,sx+sw/2,pz,5.4,2.8);parkedCars(b,(()=>{const l=[];for(let x=F.xl+3.4;x<sx+sw/2;x+=2.8)l.push([x,pz]);return l})(),0);
+ {const [px,pz2]=siteW(b,F.xr-1.5,F.zf-1.2);poleSign(px,pz2,b.a,6.5,'BUILDING|SUPPLY','#2c6b3a','#ffffff')}siteBld(b,sx,sz,sw,sd,h+.6)};
+
+// ---- Ridgeway Furniture: a long showroom with furniture in the windows ----
+SITEB.furniture=function(s){const [g,b]=siteGroup(s),F=siteFree(s,b);g.add(flat(b.along,b.deep,paverMat,0,0,0));
+ const w=Math.min(34,F.xr-F.xl-1.5),xc=(F.xl+F.xr)/2,d=12,fz=F.zf-.3,zc=fz-d/2,h=6.4;const G2=new V.Group();G2.position.x=xc;g.add(G2);
+ G2.add(bx(w,h,d,M(0xd8d0c0),0,h/2,zc),bx(w+.6,.6,d+.6,M(0x3b3b3b),0,h+.3,zc),bx(w-2,3.4,.12,M(0x8fc4de),0,2,fz+.06),bx(3,3,.2,M(0x3b3b3b),0,1.6,fz+.1),bx(6,.3,2,M(0x3b3b3b),0,3.6,fz+1));
+ {const t=fasciaSign('RIDGEWAY FURNITURE',Math.min(16,w-6),1.3,'#2b2b2b','#e8d8b0');t.position.set(0,h-1.2,fz+.1);G2.add(t)}siteBld(b,xc,zc,w,d,h+.6)};
+
+// ---- Pinecrest Hills Country Club: clubhouse with dining terrace, tennis courts, a six-hole course ----
+SITEB.club=function(s){const b=siteBox(s),g=new V.Group();g.position.set(b.X,.25,b.Z);W.add(g);const Wd=b.x1-b.x0,Dd=b.z1-b.z0,F=siteFree(Object.assign({},s,{f:[0,1]}),{along:Wd,deep:Dd}),o=new V.Object3D();
+ const rough=M(0x4f8a3c),fair=M(0x86cc63),green=M(0x5fd45a),sand=M(0xe8dcae),tee=M(0x74c65c);g.add(flat(Wd,Dd,rough,0,0,0));
+ const hole=(n,tx,tz,gx,gz,bunk)=>{const dx=gx-tx,dz=gz-tz,len=Math.hypot(dx,dz);g.add(flat(24,len-6,fair,(tx+gx)/2,(tz+gz)/2,.03,Math.atan2(dx,dz)),flat(7,5,tee,tx,tz,.045,Math.atan2(dx,dz)));
+  const gr=new V.Mesh(new V.CircleGeometry(9,20),green);gr.rotation.x=-Math.PI/2;gr.position.set(gx,.05,gz);g.add(gr);const cup=new V.Mesh(new V.CircleGeometry(.3,8),M(0x1a1a1a));cup.rotation.x=-Math.PI/2;cup.position.set(gx+1.5,.06,gz-1);g.add(cup);
+  g.add(cyl(.04,.04,2.4,M(0xf4f4f4),gx+1.5,1.2,gz-1,5));const fl=new V.Mesh(new V.PlaneGeometry(.9,.55),new V.MeshBasicMaterial({color:0xd0312d,side:V.DoubleSide}));fl.position.set(gx+1.95,2.15,gz-1);g.add(fl);
+  for(const [bx2,bz,r] of bunk||[]){const s2=new V.Mesh(new V.CircleGeometry(1,16),sand);s2.rotation.x=-Math.PI/2;s2.scale.set(r*1.6,r,1);s2.position.set(gx+bx2,.055,gz+bz);g.add(s2)}
+  const sg=boardSign('HOLE '+n,1.2,.6,'#1d5a3a','#ffffff');sg.position.set(tx-4,.9,tz);sg.rotation.y=Math.atan2(dx,dz)+Math.PI;g.add(sg)};
+ hole(1,-92,48,-92,-58,[[7,4,3],[-6,-6,2.4]]);hole(2,-72,-92,8,-92,[[0,8,3.2]]);hole(3,24,-78,24,22,[[-9,3,2.6],[8,-5,2.4]]);hole(4,-55,22,-18,-46,[[6,8,2.8]]);hole(5,48,34,92,-70,[[-8,4,3],[6,-8,2.2]]);hole(6,92,98,62,52,[[9,3,2.6]]);
+ for(const [px,pz,sx2,sz2] of[[-40,-40,16,10],[60,-20,12,16]]){const p=new V.Mesh(new V.CircleGeometry(1,24),waterMat);p.rotation.x=-Math.PI/2;p.scale.set(sx2,sz2,1);p.position.set(px,.04,pz);g.add(p)}
+ // trees in the rough (instanced with the woods), kept off fairways, greens and the clubhouse end
+ const fairs=[[-92,48,-92,-58],[-72,-92,8,-92],[24,-78,24,22],[-55,22,-18,-46],[48,34,92,-70],[92,98,62,52]],nearFair=(x,z)=>fairs.some(([ax,az,bx2,bz])=>{const dx=bx2-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz))),qx=ax+dx*t,qz=az+dz*t;return Math.hypot(x-qx,z-qz)<17});
+ const fr=v=>{const t=Math.sin(v)*43758.5453;return t-Math.floor(t)};let nT=0;for(let k=0;k<700&&nT<190;k++){const x=F.xl+4+fr(k*12.9898+1.3)*(F.xr-F.xl-8),z=F.zb+4+fr(k*78.233+7.1)*(F.zf-F.zb-8);if(nearFair(x,z)||(z>55&&x<50)||Math.hypot(x+40,z+40)<20||Math.hypot(x-60,z+20)<19)continue;WOODS.push([b.X+x,b.Z+z,.9+(k%5)*.1,k%3!==0]);col(b.X+x,b.Z+z,.45,4);nT++}
+ // clubhouse: white two-storey with a green hip roof, portico to the drive, dining terrace over the course
+ const chx=-70,chz=76,cw=40,cd=20,ch=8.4;g.add(bx(cw,ch,cd,WHITE,chx,ch/2,chz),hipRoof(cw+1.2,cd+1.2,4.4,M(0x2c5a3a),chx,ch,chz));
+ for(const zf of[chz+cd/2+.07,chz-cd/2-.07])for(let f=0;f<2;f++)for(let k=0;k<10;k++)g.add(bx(1.2,1.8,.12,M(0x26323d),chx-cw/2+(k+.5)*cw/10,2+f*3.6,zf));
+ for(const x of[-6,-2,2,6])column(g,chx+x,chz+cd/2+2.6,6.4,.32);g.add(bx(14,.7,3.6,WHITE,chx,6.75,chz+cd/2+2.2),gable(3.8,14.4,2,WHITE,chx,7.1,chz+cd/2+2.2,Math.PI/2));
+ {const t=boardSign('PINECREST HILLS COUNTRY CLUB',12,.62,'#f4f1e8','#1d5a3a');t.position.set(chx,6.75,chz+cd/2+4.02);g.add(t)}
+ g.add(bx(cw-6,.3,7,M(0xcfc6b2),chx,.35,chz-cd/2-3.5),bx(cw-6,.2,7.4,M(0x1d5a3a),chx,3.8,chz-cd/2-3.5));for(let k=0;k<7;k++)g.add(cyl(.1,.1,3.4,WHITE,chx-cw/2+4+k*(cw-8)/6,2.1,chz-cd/2-7,6));
+ for(let k=0;k<5;k++){const x=chx-cw/2+6+k*7;g.add(cyl(.6,.6,.06,WHITE,x,.95,chz-cd/2-3.5,10),cyl(.05,.05,.9,dark,x,.5,chz-cd/2-3.5,6))}{const t=boardSign('THE GRILLE - DINING',5,.7,'#1d5a3a','#f2d675');t.position.set(chx,4.4,chz-cd/2-.1);t.rotation.y=Math.PI;g.add(t)}
+ blds.push({x0:b.X+chx-cw/2,x1:b.X+chx+cw/2,z0:b.Z+chz-cd/2-7,z1:b.Z+chz+cd/2+4,h:ch+4.4});for(const x of[-6,-2,2,6])col(b.X+chx+x,b.Z+chz+cd/2+2.6,.45,7);
+ // golf carts parked by the clubhouse, the drive and car park on Pinecrest Ave, a stone entrance sign
+ for(let k=0;k<5;k++){const x=chx+cw/2+3,z=chz-6+k*2.6;g.add(bx(1.3,.9,2.3,WHITE,x,.75,z),bx(1.3,.08,1.6,M(0x2c5a3a),x,2,z-.2),bx(.08,1.1,.08,dark,x-.6,1.45,z+.7),bx(.08,1.1,.08,dark,x+.6,1.45,z+.7))}
+ const pkz=chz+cd/2+7.5;g.add(flat(56,14,M(0x35383c),chx,pkz+5,.03),flat(8,Dd/2-F.zf+1.2,M(0x35383c),chx+24,(F.zf+Dd/2)/2,.031));lotLines(g,chx-26,chx+18,pkz+2.3,5,2.8);lotLines(g,chx-26,chx+18,pkz+7.7,5,2.8);
+ {const l=[];for(let x=chx-24.6;x<chx+18;x+=2.8)l.push([x,pkz+2.3],[x,pkz+7.7]);for(const [lx,lz] of l)if(Math.random()<.5)decoCar(b.X+lx,b.Z+lz,Math.random()<.5?0:Math.PI)}
+ monumentStone(g,chx+33,F.zf-3.2,'PINECREST HILLS|COUNTRY CLUB - Est. 1924',5);col(b.X+chx+33,b.Z+F.zf-3.2,2.5,1.6);
+ // tennis courts: four hard courts in a chain-link cage
+ const tx0=-26,tz0=62,cwid=18,clen=36;for(let k=0;k<4;k++){const x=tx0+k*cwid+cwid/2,z=tz0+clen/2;g.add(flat(cwid,clen,M(0x3d7a5a),x,z,.03),flat(11,23.8,M(0x3f7fb0),x,z,.04));
+  for(const [w2,l2,ox,oz] of[[11,.1,0,11.9],[11,.1,0,-11.9],[.1,23.8,5.5,0],[.1,23.8,-5.5,0],[.1,23.8,4.1,0],[.1,23.8,-4.1,0],[8.2,.1,0,6.4],[8.2,.1,0,-6.4],[.1,12.8,0,0]])g.add(flat(w2,l2,wht,x+ox,z+oz,.05));g.add(bx(12.6,1,.05,M(0x1a1a1a),x,.5,z),cyl(.05,.05,1.1,dark,x-6.3,.55,z,5),cyl(.05,.05,1.1,dark,x+6.3,.55,z,5))}
+ const tw=cwid*4;chainBox(tw,3.2,tx0+tw/2,tz0,true,g);chainBox(tw,3.2,tx0+tw/2,tz0+clen,true,g);chainBox(clen,3.2,tx0,tz0+clen/2,false,g);chainBox(clen,3.2,tx0+tw,tz0+clen/2,false,g);
+ for(let k=0;k<=8;k++){col(b.X+tx0+k*tw/8,b.Z+tz0,.3,3.2);col(b.X+tx0+k*tw/8,b.Z+tz0+clen,.3,3.2)}
+ // a clipped hedge along Pinecrest Ave and Ninth Ave, open at the drive
+ g.add(bx(Math.max(0,chx+20-F.xl),1.2,1,HEDGE,(F.xl+chx+20)/2,.6,F.zf-.6),bx(F.xr-(chx+28),1.2,1,HEDGE,(chx+28+F.xr)/2,.6,F.zf-.6),bx(1,1.2,F.zf-F.zb-2,HEDGE,F.xl+.6,.6,(F.zb+F.zf)/2))};
+
+// ---- Municipal Sports Complex: football, soccer, baseball and softball, car park, concessions, light towers ----
+SITEB.sports=function(s){const b=siteBox(s),g=new V.Group();g.position.set(b.X,.25,b.Z);W.add(g);const Wd=b.x1-b.x0,Dd=b.z1-b.z0,F=siteFree(Object.assign({},s,{f:[0,1]}),{along:Wd,deep:Dd});
+ const turf=M(0x5ea34a),turf2=M(0x69b052),dirt=M(0xc08a5a),line=wht;g.add(flat(Wd,Dd,M(0x6aa55a),0,0,0));
+ // car park along Pinecrest Ave with two drives
+ const pz0=F.zb+1,pz1=pz0+24;g.add(flat(F.xr-F.xl-20,24,M(0x35383c),0,(pz0+pz1)/2,.03));for(const x of[-60,60])g.add(flat(8,pz0-(-Dd/2)+1,M(0x35383c),x,(pz0-Dd/2)/2,.031));
+ lotLines(g,-90,90,pz0+4.5,5.4,2.8);lotLines(g,-90,90,pz1-4.5,5.4,2.8);{const l=[];for(let x=-88.6;x<90;x+=2.8)l.push([x,pz0+4.5],[x,pz1-4.5]);for(const [lx,lz] of l)if(Math.random()<.35)decoCar(b.X+lx,b.Z+lz,Math.random()<.5?0:Math.PI)}
+ for(const x of[-70,-25,25,70]){W.add(cyl(.14,.18,9,dark,b.X+x,4.5,b.Z+(pz0+pz1)/2,8),new V.Mesh(new V.SphereGeometry(.4,8,6),bulbMat).translateX(b.X+x).translateY(9).translateZ(b.Z+(pz0+pz1)/2));col(b.X+x,b.Z+(pz0+pz1)/2,.3,9)}
+ monumentStone(g,0,F.zb+1.6,'PINECREST MUNICIPAL|SPORTS COMPLEX',5.4);col(b.X,b.Z+F.zb+1.6,2.7,1.6);
+ // football: 120 x 49 with end zones, yard lines, goal posts, bleachers and a scoreboard
+ const fx=-38,fz=-44;g.add(flat(124,53,turf2,fx,fz,.03),flat(100,48.8,turf,fx,fz,.035));for(const e of[-1,1])g.add(flat(10,48.8,M(0x2c5a8a),fx+e*55,fz,.036));
+ for(let k=-5;k<=5;k++)g.add(flat(.18,48.8,line,fx+k*10,fz,.04));g.add(flat(120,.2,line,fx,fz-24.4,.04),flat(120,.2,line,fx,fz+24.4,.04));
+ for(const e of[-1,1]){const gx=fx+e*60.5,y=M(0xe8c82a);g.add(cyl(.12,.12,3,y,gx,1.5,fz,6),bx(.15,.15,5.6,y,gx,3,fz),cyl(.08,.08,6,y,gx,6,fz-2.8,6),cyl(.08,.08,6,y,gx,6,fz+2.8,6));col(b.X+gx,b.Z+fz,.3,9)}
+ for(let r=0;r<5;r++)g.add(bx(60,.45,1,M(0x9aa0a6),fx,.4+r*.55,fz+30+r*1));g.add(bx(8,3,3,M(0xe8e2d4),fx,4.2,fz+35),bx(8.4,.3,3.4,M(0x2c5a8a),fx,5.85,fz+35));blds.push({x0:b.X+fx-30,x1:b.X+fx+30,z0:b.Z+fz+29.5,z1:b.Z+fz+36.5,h:6});
+ g.add(bx(9,4,.4,M(0x1a1a1a),fx+66,6,fz),cyl(.2,.2,4,dark,fx+63,2,fz,6),cyl(.2,.2,4,dark,fx+69,2,fz,6));{const t=fasciaSign('HOME 21  VISITORS 14',8.4,2.4,'#1a1a1a','#ffcc33');t.position.set(fx+66,6.2,fz+.22);t.rotation.y=0;g.add(t)}
+ // soccer: 64 x 100, north-south, with boxes, centre circle and goals
+ const sx=68,sz=-22;g.add(flat(68,104,turf2,sx,sz,.03),flat(64,100,turf,sx,sz,.035));for(const [w2,l2,ox,oz] of[[64,.15,0,50],[64,.15,0,-50],[.15,100,32,0],[.15,100,-32,0],[64,.15,0,0],[40,.15,0,33.5],[40,.15,0,-33.5],[.15,16.5,20,41.75],[.15,16.5,-20,41.75],[.15,16.5,20,-41.75],[.15,16.5,-20,-41.75]])g.add(flat(w2,l2,line,sx+ox,sz+oz,.04));
+ const cc=new V.Mesh(new V.RingGeometry(9,9.2,40),line);cc.rotation.x=-Math.PI/2;cc.position.set(sx,.045,sz);g.add(cc);for(const e of[-1,1]){const gz=sz+e*50;g.add(cyl(.06,.06,2.4,WHITE,sx-3.7,1.2,gz,6),cyl(.06,.06,2.4,WHITE,sx+3.7,1.2,gz,6),bx(7.4,.12,.12,WHITE,sx,2.4,gz));col(b.X+sx-3.7,b.Z+gz,.2,2.4);col(b.X+sx+3.7,b.Z+gz,.2,2.4)}
+ // baseball (home plate in the south-west corner) and softball (south-east): diamonds, fences, backstops, dugouts
+ const diamond=(hx,hz,ux,uz,R,base)=>{// home plate at (hx,hz); the first-base line runs along x (sign ux), the third-base line along z (sign uz)
+  const th=ux>0?(uz<0?0:Math.PI*1.5):(uz<0?Math.PI/2:Math.PI),q=(r,m,y)=>{const o=new V.Mesh(new V.CircleGeometry(r,28,th,Math.PI/2),m);o.rotation.x=-Math.PI/2;o.position.set(hx,y,hz);g.add(o)};
+  q(R,turf,.035);q(base*1.05,dirt,.04);g.add(flat(base*.8,base*.8,turf,hx+ux*base/2,hz+uz*base/2,.045));const mound=new V.Mesh(new V.CircleGeometry(2.6,12),dirt);mound.rotation.x=-Math.PI/2;mound.position.set(hx+ux*base/2,.05,hz+uz*base/2);g.add(mound);
+  for(const [a,c] of[[base,0],[base,base],[0,base],[0,0]])g.add(bx(.4,.1,.4,WHITE,hx+ux*a,.1,hz+uz*c));g.add(flat(.15,R,line,hx+ux*R/2,hz,.05,Math.PI/2),flat(.15,R,line,hx,hz+uz*R/2,.05));
+  for(let k=0;k<12;k++){const t=k/12*Math.PI/2,t2=(k+1)/12*Math.PI/2,x=hx+ux*Math.cos(t)*R,z=hz+uz*Math.sin(t)*R,x2=hx+ux*Math.cos(t2)*R,z2=hz+uz*Math.sin(t2)*R,len=Math.hypot(x2-x,z2-z),f=bx(len+.1,2.4,.15,M(0x2c5a3a),(x+x2)/2,1.2,(z+z2)/2);f.rotation.y=-Math.atan2(z2-z,x2-x);g.add(f);col(b.X+(x+x2)/2,b.Z+(z+z2)/2,.4,2.4)}
+  for(const [a,c] of[[R,0],[0,R]])g.add(cyl(.1,.1,7,M(0xe8c82a),hx+ux*a,3.5,hz+uz*c,6));
+  chainBox(12,4.5,hx-ux*4,hz-uz*4,true,g).rotation.y=ux*uz<0?-Math.PI/4:Math.PI/4;col(b.X+hx-ux*4,b.Z+hz-uz*4,1,4.5);
+  for(const [a,c] of[[base*.6,-4],[-4,base*.6]]){const dx=hx+ux*a,dz=hz+uz*c;g.add(bx(a<0?2.4:9,2,a<0?9:2.4,M(0x8a8f94),dx,1,dz));col(b.X+dx,b.Z+dz,2.5,2)}};
+ diamond(F.xl+6,F.zf-6,1,-1,86,27.4);diamond(F.xr-6,F.zf-6,-1,-1,64,18.3);
+ // concessions and restrooms between the diamonds, picnic tables, light towers on the big fields
+ const kx=(F.xl+6+86*.7+F.xr-6-64*.7)/2,kz=F.zf-22;g.add(bx(12,3.8,8,M(0xe8e2d4),kx,1.9,kz),bx(12.6,.4,8.6,M(0x2c5a8a),kx,4,kz),bx(6,1.2,.12,M(0x1a1a1a),kx-2,2.2,kz-4.07));{const t=fasciaSign('CONCESSIONS - RESTROOMS',10,.8,'#2c5a8a','#ffffff');t.position.set(kx,3.3,kz-4.1);t.rotation.y=Math.PI;g.add(t)}
+ blds.push({x0:b.X+kx-6,x1:b.X+kx+6,z0:b.Z+kz-4,z1:b.Z+kz+4,h:4.4});for(let k=0;k<3;k++)g.add(bx(2.4,.1,1.2,M(0x7a5230),kx-5+k*5,.8,kz-9),bx(2.4,.1,.35,M(0x7a5230),kx-5+k*5,.45,kz-9.8),bx(2.4,.1,.35,M(0x7a5230),kx-5+k*5,.45,kz-8.2));
+ for(const [x,z] of[[fx-62,fz-28],[fx+62,fz-28],[fx-62,fz+28],[fx+62,fz+28],[sx-36,sz-52],[sx+36,sz+52],[F.xl+70,F.zf-70],[F.xr-52,F.zf-52]]){g.add(cyl(.3,.4,18,M(0x9aa0a6),x,9,z,8),bx(3,1.6,.6,M(0x3b4148),x,18.5,z),bx(2.6,1.2,.1,new V.MeshBasicMaterial({color:0xfff6d0}),x,18.5,z+.32));col(b.X+x,b.Z+z,.5,18)}
+ // chain-link along Pinecrest Pkwy and the two side streets (south of the car park)
+ chainBox(F.xr-F.xl-2,2,(F.xl+F.xr)/2,F.zf-.5,true,g);for(const x of[F.xl+.5,F.xr-.5])chainBox(F.zf-pz1-2,2,x,(pz1+F.zf)/2,false,g)};
 /* ---------- v21c: performance - merge what is built after the main merge ---------- */
 // signals (postLoad14), bus stop shelters and terminals (busSetup) are added after perfInit ran,
 // so each of their thousands of little meshes was its own draw call and its own per-frame matrix update.
