@@ -1862,7 +1862,7 @@ function fairGrounds(i,j){const b=blockOf(i,j,'g'),B=blockBox(b),x=B.cx,z=B.cz,f
 function ferringwoodMill(i,j){const b=blockOf(i,j,'n'),B=blockBox(b),x=B.cx,z=B.cz,g=new V.Group();g.position.set(x,.25,z);const W2=B.W/2,D2=B.D/2;
  W.add(flat(B.W,B.D,M(0x7fa85a),x,z,.22));
  // mill race and pond along the north edge
- const pond=new V.Mesh(new V.CircleGeometry(14,20),waterMat);pond.rotation.x=-Math.PI/2;pond.scale.set(2,1,1);pond.position.set(W2-34,.08,-D2+16);g.add(pond,flat(5,B.D-20,waterMat,W2-10,.07,6));
+ {const bank=new V.Mesh(new V.CircleGeometry(1,24),M(0x7d6a4a));bank.rotation.x=-Math.PI/2;bank.scale.set(17.4,10.4,1);bank.position.set(W2-24,.05,-D2+13);const pond=new V.Mesh(new V.CircleGeometry(1,24),waterMat);pond.rotation.x=-Math.PI/2;pond.scale.set(16,9,1);pond.position.set(W2-24,.09,-D2+13);g.add(bank,pond);const wx=W2-18.4,wz=-D2+38,hr0=-D2+20.6,hr1=wz+1.6,tr0=wx,tr1=W2-1.2,cw=1.85;g.add(flat(3.2,hr1-hr0,waterMat,wx,(hr0+hr1)/2,.088),flat(tr1-tr0,3.2,waterMat,(tr0+tr1)/2,wz,.086));const cp=(x0,z0,x1,z1)=>g.add(bx(Math.max(.45,x1-x0),.5,Math.max(.45,z1-z0),stoneM,(x0+x1)/2,.2,(z0+z1)/2));cp(wx-cw-.22,-D2+23,wx-cw+.22,wz+cw);cp(wx+cw-.22,-D2+23,wx+cw+.22,wz-cw);cp(wx+cw,wz-cw-.22,tr1,wz-cw+.22);cp(wx-cw,wz+cw-.22,tr1,wz+cw+.22);g.add(bx(1,1.6,5,stoneM,W2-.9,.55,wz),bx(.2,1,2.6,dark,W2-1.45,.45,wz))}
  // mill: stone ground floor, timber upper floors, water wheel turning
  {const mx=W2-26,mz=-D2+38;g.add(bx(14,6,12,stoneM,mx,3,mz),bx(14,6,12,M(0xb08a5a),mx,9,mz));const r1=bx(14.6,.4,7.4,slateM,mx,13.6,mz-3),r2=bx(14.6,.4,7.4,slateM,mx,13.6,mz+3);r1.rotation.x=-.7;r2.rotation.x=.7;g.add(r1,r2);
   for(const y of[3,9])for(const k of[-1,1])g.add(bx(1.4,1.8,.12,M(0x2a2a2a),mx+k*3.5,y,mz+6.07));const wh=new V.Group();wh.position.set(mx+7.6,5.2,mz);const rim=new V.Mesh(new V.TorusGeometry(4.6,.35,6,20),woodM);rim.rotation.y=Math.PI/2;wh.add(rim);
@@ -1883,7 +1883,7 @@ function ferringwoodMill(i,j){const b=blockOf(i,j,'n'),B=blockBox(b),x=B.cx,z=B.
  // historic marker at the entrance
  {const s=woodSign('FERRINGWOOD MILL|Historic Site · Est. 1742|Mill · Blacksmith · Ferris Cottage',7,2.6,'#3b2a18','#f2d675');s.position.set(-W2+4,2.4,0);s.rotation.y=-Math.PI/2;g.add(s,bx(.25,1.2,.25,woodM,-W2+4,.6,-3),bx(.25,1.2,.25,woodM,-W2+4,.6,3))}
  // split-rail fence and paths
- for(let px=-W2+2;px<W2-2;px+=4)g.add(bx(4,.12,.12,woodM,px+2,.9,D2-1.5));g.add(flat(3,B.D-8,M(0xc9b48a),-W2+30,.03,0),flat(B.W-40,3,M(0xc9b48a),0,.03,D2-40));
+ for(let px=-W2+2;px<W2-2;px+=4)g.add(bx(4,.12,.12,woodM,px+2,.9,D2-1.5));g.add(flat(3,B.D-8,M(0xc9b48a),-W2+37,0,.04),flat(B.W-40,3,M(0xc9b48a),0,D2-37.5,.045));
  W.add(g);L.landmark=L.landmark||{};L.landmark[i+','+j]='Ferringwood Mill (historic site)'}
 // ---- airport curbside: taxi stand and bus terminal ----
 function taxiStand(x,z,i,j){W.add(flat(T,T,padM(0x3a3d40),x,z,.2));const rd=[[-1,0],[1,0],[0,1],[0,-1]].find(d=>isRoad(i+d[0],j+d[1]))||[-1,0],a=Math.atan2(rd[0],rd[1]),fx=rd[0],fz=rd[1],sx=fz,sz=-fx;
@@ -3543,7 +3543,7 @@ pedWalk=(o=>function(p,dt){o(p,dt);if(p.hang||p.down>0||p.crossing||(p.wait>0)||
 function alley(x,z,i,j){const ns=isRoad(i,j-1)||isRoad(i,j+1)||ch(i,j-1)==='L'||ch(i,j+1)==='L',ax=ns?[0,1]:[1,0],px=ns?[1,0]:[0,1];
  const at=(a,l)=>[x+ax[0]*a+px[0]*l,z+ax[1]*a+px[1]*l],F=(w,l,m,a,o,y)=>{const [qx,qz]=at(a,o);W.add(ns?flat(w,l,m,qx,qz,y):flat(l,w,m,qx,qz,y))};
  const hsh=(i*73856093^j*19349663)>>>0,r=k=>((hsh>>>k)&255)/255,AW=2.4;
- const lotSide=s=>{const a=i+px[0]*s,b=j+px[1]*s;return ch(a,b)==='Q'||isRoad(a,b)};
+ const lotSide=s=>{const a=i+px[0]*s,b=j+px[1]*s,c=ch(a,b);return c==='Q'||c==='p'||c==='L'||isRoad(a,b)};// a lot, the travel plaza, a street or a parallel drive: paved, no dumpsters
  for(const s of[-1,1])F(T/2-AW,T,lotSide(s)?padM(0x3c3f44):padM(0x8d8b84),0,s*(AW+(T/2-AW)/2),.25);
  F(AW*2,T,padM(0x45484c),0,0,.255);F(.5,T,padM(0x5e605f),0,0,.262);
  for(let k=0;k<3;k++){if(r(k*3)<.45)continue;F(.9+r(k*3+1)*1.6,1.4+r(k*3+2)*3,padM(0x3a3c40),-8+k*7,(r(k*5)-.5)*2.4,.258)}
@@ -3606,7 +3606,7 @@ load=(o=>function(n){o(n);try{L._upl2=underpassLights()}catch(e){}})(load);
 perfInit=(o=>function(){try{L._upl=underpassLights()}catch(e){console.warn('upl',e)}try{L._isl=pierIslands()}catch(e){console.warn('isl',e)}o()})(perfInit);
 
 /* ---- version + About ---- */
-const BC_VERSION='1.1.1',BC_BUILD='2026-12-31';
+const BC_VERSION='1.1.2',BC_BUILD='2027-01-01';
 (function aboutUI(){const css=document.createElement('style');css.textContent=`#ver{position:fixed;top:50px;right:12px;z-index:8;background:var(--pn,rgba(20,26,32,.8));color:var(--fg,#eee);border:0;border-radius:8px;padding:4px 10px;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85}#ver:hover{opacity:1}
 #about{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(8,12,16,.78)}#about .card{background:#141a20;color:#e9eef2;border:1px solid #ffffff22;border-radius:14px;padding:22px 26px;max-width:440px;width:92vw;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0008}
 #about h2{margin:0 0 2px;font-size:22px;letter-spacing:.06em}#about .v{opacity:.7;margin-bottom:14px}#about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}#about dt{opacity:.65}#about dd{margin:0}#about a{color:#ffb02e;text-decoration:none}#about a:hover{text-decoration:underline}
@@ -3656,23 +3656,41 @@ function gRoadH(g,j,i0,i1,c){for(let i=Math.min(i0,i1);i<=Math.max(i0,i1);i++)gs
 const isRd=c=>/[RAENWS]/.test(c||'');
 // houses along every street frontage, woods (or farm) behind them
 function gFrontage(g,i0,j0,i1,j1,front,back){for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const c=g[j][i];if(c!=='?')continue;const fr=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>isRd(g[j+b]?.[i+a]));g[j][i]=fr?front:back}}
+// Every parking lot behind a row of shops gets a way in: a back alley along a side that is only yards/woods
+// (run out to the street at either end, taking a house plot if it must), or, for a one-row lot, a drive
+// through the end plot straight from the side street. Avenues are used only when no side street is there.
+function lotAccess(g){const at=(i,j)=>g[j]?.[i],isR=c=>/[RAENWS]/.test(c||''),soft=c=>c==='w'||c==='f'||c==='.'||c==='?',N4=[[1,0],[-1,0],[0,1],[0,-1]],seen=new Set(),set=(i,j)=>{g[j][i]='L'};
+ for(let j=0;j<g.length;j++)for(let i=0;i<g[0].length;i++){if(at(i,j)!=='Q'||seen.has(i+','+j))continue;const comp=[],st=[[i,j]];seen.add(i+','+j);
+  while(st.length){const [a,b]=st.pop();comp.push([a,b]);for(const [dx,dz] of N4){const k=(a+dx)+','+(b+dz);if(at(a+dx,b+dz)==='Q'&&!seen.has(k)){seen.add(k);st.push([a+dx,b+dz])}}}
+  if(comp.some(([a,b])=>N4.some(([dx,dz])=>isR(at(a+dx,b+dz))||at(a+dx,b+dz)==='L')))continue;
+  let i0=1e9,i1=-1,j0=1e9,j1=-1;for(const [a,b] of comp){i0=Math.min(i0,a);i1=Math.max(i1,a);j0=Math.min(j0,b);j1=Math.max(j1,b)}
+  let best=null;
+  for(const [hz,line,out] of[[1,j0-1,-1],[1,j1+1,1],[0,i0-1,-1],[0,i1+1,1]]){const cells=[];if(hz)for(let a=i0;a<=i1;a++)cells.push([a,line]);else for(let b=j0;b<=j1;b++)cells.push([line,b]);
+   if(!cells.every(([a,b])=>soft(at(a,b))))continue;const take=cells.slice(),direct=cells.some(([a,b])=>isR(hz?at(a,b+out):at(a+out,b)));let ok=direct,cost=0;
+   // not on a street already: run the alley along the line to the street at each end (at most 3 plots, houses allowed)
+   if(!direct)for(const e of[-1,1]){const path=[];for(let s2=1;s2<=3;s2++){const a=hz?(e<0?i0-s2:i1+s2):line,b=hz?line:(e<0?j0-s2:j1+s2),c=at(a,b);if(isR(c)){take.push(...path);ok=true;cost+=path.reduce((n,[x2,y2])=>n+(at(x2,y2)==='H'?1:.3),0);break}if(c===undefined||!(soft(c)||c==='H'))break;path.push([a,b])}}
+   if(ok&&(!best||cost<best.cost))best={cost,take}}
+  if(!best){// one-row / one-column lot: a drive through the end plot from the street beyond
+   const ends=[];if(j0===j1)for(const [a,e] of[[i0-1,-1],[i1+1,1]])ends.push([a,j0,a+e,j0]);if(i0===i1)for(const [b,e] of[[j0-1,-1],[j1+1,1]])ends.push([i0,b,i0,b+e]);
+   const ok2=ends.filter(([a,b,c2,d2])=>at(a,b)&&at(a,b)!=='Q'&&!isR(at(a,b))&&isR(at(c2,d2))).sort((p,q)=>(at(p[2],p[3])==='A')-(at(q[2],q[3])==='A'));if(ok2.length)best={take:[[ok2[0][0],ok2[0][1]]]}}
+  if(best)for(const [a,b] of best.take)set(a,b)}}
 function townDef(){return MAPS.town}
 function r1Def(p){const d=Object.assign({},townDef().hw[0]);d.p=p;return d}
 function townColName(i){const t=MAPS.town;if(t.fn&&t.fn.c&&t.fn.c[i])return t.fn.c[i];return (typeof STN!=='undefined'&&STN.c[i-(t.xo||0)])||''}
 
 /* ===== Pinecrest Hills: wooded suburb north of Blazed City ===== */
-function genPinecrest(){const w=112,h=52,g=gridOf(w,h,'?'),top=townDef().rows[0];
+function genPinecrest(){const w=112,h=58,g=gridOf(w,h,'?'),top=townDef().rows[0];
  // bottom row = Blazed City's top row (shared strip)
  for(let i=0;i<w;i++)g[h-1][i]=top[i];
  // the woods-and-fields belt between the two towns (rows 29-38)
  for(let j=29;j<=h-2;j++)for(let i=0;i<w;i++)g[j][i]=((i*7+j*13)%9<2)?'f':'w';
- gRect(g,0,30,12,46,'f');gRect(g,40,31,50,44,'f');gRect(g,96,30,111,46,'f');gRect(g,66,40,76,47,'f');
+ gRect(g,0,30,12,46,'f');gRect(g,40,31,50,44,'f');gRect(g,96,30,111,46,'f');gRect(g,66,41,76,50,'f');gRect(g,36,48,50,54,'f');gRect(g,98,48,111,55,'f');
  // Ferringwood streets carry on north (same columns, same names), and two Blazed City avenues
  const fvc=[3,9,16,23,29,33];for(const i of fvc)gRoadV(g,i,4,h-2,i===16?'A':'R');gRoadV(g,64,4,h-2,'A');gRoadV(g,90,4,h-2,'A');
  // suburb grid (rows 0-28)
  const rowsE=[4,10,16,22,28],extra=[40,46,52,58,70,76,86,96,104];
  for(const j of rowsE)gRoadH(g,j,3,104,j===16||j===28?'A':'R');for(const i of extra)gRoadV(g,i,4,28,'R');
- gRoadH(g,33,52,96,'R');gRoadV(g,52,28,33,'R');gRoadV(g,96,28,33,'R');// Hollow Rd through the belt, the travel plaza exit
+ gRoadH(g,38,52,96,'R');gRoadV(g,52,28,38,'R');gRoadV(g,96,28,38,'R');// Hollow Rd through the belt, the travel plaza exit (well clear of the Pinecrest Ave ramps)
  gRoadH(g,0,9,33,'R');gRoadV(g,9,0,4,'R');gRoadV(g,33,0,4,'R');// Lake Rd loop up top
  // fill the suburb blocks: houses on the street, woods behind
  gFrontage(g,0,0,w-1,28,'H','w');
@@ -3682,16 +3700,21 @@ function genPinecrest(){const w=112,h=52,g=gridOf(w,h,'?'),top=townDef().rows[0]
  // Lake Pinecrest with its park, more woods to the north-west, a school field
  gRect(g,17,5,22,9,'D',1);gRect(g,11,5,15,9,'P',1);gRect(g,24,5,28,9,'P',1);gRect(g,34,23,39,27,'P',1);gRect(g,0,0,2,28,'w',1);gRect(g,106,0,111,28,'w',1);
  gRect(g,97,11,103,15,'w',1);
- // Ferringwood Travel Plaza beside Route 1, reached from Hollow Rd
- gRect(g,83,30,88,32,'p');
+ // Ferringwood Travel Plaza beside Route 1, reached from Hollow Rd, with a service alley behind it off Airport Rd
+ gRect(g,83,35,88,37,'p');gRoadH(g,34,83,89,'L');
+ // parking lots behind the village shops get alleys / access drives
+ lotAccess(g);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[j][i]==='?')g[j][i]='w';
  const rows=g.map(r=>r.join(''));
  const R1=r1Def([[80,h+7,8],[80,h-1,8],[80,40,8],[80,30,8],[80,20,8],[80,10,8],[80,2,8],[80,-3.5,8]]);R1.name='Route 1';
  const fn={c:{3:'Willow Ln',9:'Birch Rd',16:'Main St',23:'Cedar Ln',29:'Orchard Rd',33:'Town Line Rd',40:'Spruce Ln',46:'Fox Run',52:'Kestrel Way',58:'Laurel Ave',64:townColName(64)||'Ninth Ave',70:'Old Mill Rd',76:'Juniper Ct',86:'Aspen Way',90:townColName(90)||'Airport Rd',96:'Deer Path',104:'Summit Rd'},
-  r:{0:'Lake Rd',4:'Ridge Rd',10:'Lakeview Dr',16:'Pinecrest Ave',22:'Hemlock St',28:'Pinecrest Pkwy',33:'Hollow Rd',39:'North Ave'}};
+  r:{0:'Lake Rd',4:'Ridge Rd',10:'Lakeview Dr',16:'Pinecrest Ave',22:'Hemlock St',28:'Pinecrest Pkwy',38:'Hollow Rd'}};
  return{title:'Pinecrest Hills',cars:44,hwc:12,peds:70,spawn:[64,17],rows,hw:[R1],xo:w,fn,special:{},
-  ramps:[{exit:1,d:1,at:[80,22.6],to:[82,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:1,at:[80,9.4],to:[82,16]},{exit:1,d:-1,at:[80,9.4],to:[78,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:-1,at:[80,22.6],to:[78,16]},
-   {exit:1,d:1,at:[80,39.6],to:[82,33],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel']},{exit:0,d:1,at:[80,26.4],to:[82,33]},{exit:1,d:-1,at:[80,26.4],to:[78,33],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel']},{exit:0,d:-1,at:[80,39.6],to:[78,33]}],
+  ramps:[{exit:1,d:1,at:[80,22.6],to:[82,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village'],aux:[24,50]},{exit:0,d:1,at:[80,9.4],to:[82,16]},{exit:1,d:-1,at:[80,9.4],to:[78,16],no:1,q:1,sign:['PINECREST AVE','Pinecrest Village']},{exit:0,d:-1,at:[80,22.6],to:[78,16],aux:[24,50]},
+   // the two interchanges share the stretch between them: shorter speed-change lanes so the Hollow Rd on-ramp lane ends
+   // before the Pinecrest Ave off-ramp lane begins (they used to lie on top of each other), and the Hollow Rd exit lane
+   // starts after the point where drivers arrive from Blazed City
+   {exit:1,d:1,at:[80,44.6],to:[82,38],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel'],aux:[24,44]},{exit:0,d:1,at:[80,31.4],to:[82,38],aux:[24,50]},{exit:1,d:-1,at:[80,31.4],to:[78,38],no:1,q:1,sign:['HOLLOW RD','Travel Plaza','Food · Fuel'],aux:[24,50]},{exit:0,d:-1,at:[80,44.6],to:[78,38],aux:[24,44]}],
   sjT:[[64,16,'c'],[16,16,'c'],[58,16,'c']],speed:[],guide:[],nbr:{s:'town'},kind:'pinecrest'}}
 
 /* ===== Millbrook Township: farms and a crossroads village west of Ferringwood ===== */
@@ -3710,6 +3733,7 @@ function genMillbrook(){const w=56,h=58,g=gridOf(w,h,'?'),t=townDef();
  // farmhouses along the country roads
  for(let j=0;j<h-4;j++)for(let i=0;i<w-1;i++){if(g[j][i]!=='f')continue;const fr=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>isRd(g[j+b]?.[i+a]));if(fr&&(i*3+j*7)%11===0)g[j][i]='H'}
  gRect(g,14,40,19,44,'D',1);gRect(g,20,40,22,44,'P',1);// Millbrook Pond
+ lotAccess(g);// the lots behind the village shops get access drives
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[j][i]==='?')g[j][i]='f';
  const rows=g.map(r=>r.join(''));
  const R1=r1Def([[60,24.5,8],[52,24.5,8],[40,24.5,8],[28,24.5,8],[16,24.5,8],[4,24.5,8],[-3.5,24.5,8]]);R1.name='Route 1';
@@ -3772,25 +3796,37 @@ function travelPlaza(){}function uturnSigns(){}
 const PLZ={people:[]};
 function plazaTile(i,j){if(ch(i-1,j)==='p'||ch(i,j-1)==='p')return;let i1=i,j1=j;while(ch(i1+1,j)==='p')i1++;while(ch(i,j1+1)==='p')j1++;
  const x0=cx(i)-T/2,x1=cx(i1)+T/2,z0=cz(j)-T/2,z1=cz(j1)+T/2,X=(x0+x1)/2,Z=(z0+z1)/2,LW=x1-x0,LD=z1-z0;const g=new V.Group();g.position.set(X,0,Z);W.add(g);
- const asphM=M(0x3a3d42),line=M(0xe8e8e0),curbM=M(0xb8b8b0),grass=M(0x6f9f5f);g.add(flat(LW,LD,asphM,0,0,.07));
- g.add(flat(LW,1.2,curbM,0,-LD/2+.6,.2),flat(1.2,LD,curbM,-LW/2+.6,0,.2),flat(1.2,LD,curbM,LW/2-.6,0,.2));// curbs on three sides, open to Hollow Rd
- // food court + store along the back
- const bw=36,bd=15,wallM=M(0xd9cbb2),roofM=M(0x5b5f66),glass=M(0x24364a);const b=new V.Group();b.position.set(-LW/2+bw/2+14,0,-LD/2+bd/2+3);g.add(b);
+ const asphM=M(0x3a3d42),line=M(0xe8e8e0),curbM=M(0xb8b8b0),ylw=M(0xe8c23a);g.add(flat(LW,LD,asphM,0,0,.07));
+ // the store/food court stands on the back lot line so its loading dock opens straight onto the service alley
+ const bw=36,bd=15,bX=-LW/2+bw/2+14,bZ=-LD/2+bd/2+.6,wallM=M(0xd9cbb2),roofM=M(0x5b5f66),glass=M(0x24364a);const b=new V.Group();b.position.set(bX,0,bZ);g.add(b);
  b.add(bx(bw,6,bd,wallM,0,3.07,0),bx(bw+1.2,.6,bd+1.2,roofM,0,6.3,0),bx(bw-4,2.6,.15,glass,0,1.9,bd/2+.05),bx(6,3.2,.2,M(0x6b4a2b),0,1.6,bd/2+.12),bx(bw+2,.35,4,roofM,0,4.2,bd/2+2));
  {const s=woodSign('FERRINGWOOD TRAVEL PLAZA',16,1.6,'#12355e','#ffffff');s.position.set(0,7.5,bd/2+.2);b.add(s);const s2=woodSign('FOOD · FUEL · REST ROOMS',9,1,'#c23b3b','#ffffff');s2.position.set(0,5.2,bd/2+.3);b.add(s2)}
- blds.push({x0:X+b.position.x-bw/2-.2,x1:X+b.position.x+bw/2+.2,z0:Z+b.position.z-bd/2-.2,z1:Z+b.position.z+bd/2+.2,h:6.6});
+ // loading dock on the back wall: two roll-up doors with bumpers, a dock light and a canopy
+ for(const dx of[-8,-2]){b.add(bx(3.4,3.6,.14,M(0x9aa0a6),dx,2.05,-bd/2-.08),bx(3.9,.3,.3,dark,dx,4,-bd/2-.2));for(const s2 of[-1,1])b.add(bx(.35,.55,.4,M(0x151515),dx+s2*1.5,1.2,-bd/2-.25),bx(.12,.6,.12,ylw,dx+s2*2.05,.55,-bd/2-.1))}
+ b.add(bx(12,.25,2.4,roofM,-5,4.5,-bd/2-1.2),bx(.5,.3,.3,new V.MeshBasicMaterial({color:0xfff2b0}),-5,4.2,-bd/2-.3));{const s3=woodSign('DELIVERIES',3,.7,'#ffffff','#12355e');s3.position.set(4,3.2,-bd/2-.09);s3.rotation.y=Math.PI;b.add(s3)}
+ blds.push({x0:X+bX-bw/2-.2,x1:X+bX+bw/2+.2,z0:Z+bZ-bd/2-.2,z1:Z+bZ+bd/2+.2,h:6.6});
+ // curbs: full on the two sides; along the back only where there is no building and no service drive
+ const bL=bX-bw/2,bR=bX+bw/2,sd0=bR,sd1=bR+13;g.add(flat(1.2,LD,curbM,-LW/2+.6,0,.2),flat(1.2,LD,curbM,LW/2-.6,0,.2),flat(bL+LW/2,1.2,curbM,(-LW/2+bL)/2,-LD/2+.6,.2),flat(LW/2-sd1,1.2,curbM,(sd1+LW/2)/2,-LD/2+.6,.2));
+ {const s=woodSign('SERVICE DRIVE|DELIVERIES ONLY',2.6,1.2,'#ffffff','#12355e');s.position.set(sd1+.9,2,-LD/2+.9);g.add(s,cyl(.05,.05,2,dark,sd1+.9,1,-LD/2+.85,5));col(X+sd1+.9,Z-LD/2+.85,.3,2.6)}
  // fuel canopy and pumps toward the road
  const fx=LW/2-24,fz=LD/2-16;g.add(bx(30,.8,14,M(0xf2f2ee),fx,5.6,fz),bx(30.2,.3,14.2,M(0xc23b3b),fx,5.15,fz));
  for(const px of[-10,0,10])for(const pz of[-3.5,3.5]){g.add(bx(1.2,1.8,.8,M(0xe8e8e0),fx+px,.97,fz+pz),bx(1.25,.5,.85,M(0xc23b3b),fx+px,1.7,fz+pz),cyl(.18,.18,5,dark,fx+px+.9,2.6,fz+pz,6));col(X+fx+px,Z+fz+pz,.8,2)}
  {const s=woodSign('FUEL',3.2,1,'#c23b3b','#ffffff');s.position.set(fx,5.6,fz+7.2);g.add(s)}
- // car stalls in front of the building
- for(let k=0;k<12;k++){const sx=-LW/2+6+k*3.1;g.add(flat(.12,5,line,sx,-LD/2+bd+8,.08));if(k<11&&Math.random()<.55)decoCar(X+sx+1.55,Z-LD/2+bd+8,Math.PI)}
- // truck parking: diagonal stalls with parked rigs on the west side
- for(let k=0;k<5;k++){const sz=-LD/2+6+k*9,sx=-LW/2+8;if(sz>LD/2-6)break;if(Math.random()<.8&&typeof trailerModel==='function'){const hh=Math.PI/2+.35;const wx=X+sx+16,wz=Z+sz+4;const t=vehModel('semi',pick([0xd0312d,0x2f6fd0,0xf4f4f4,0x2a2a2a,0x2f8f4f]));t.position.set(wx,0,wz);t.rotation.y=hh;W.add(t);
-   const tr={g:trailerModel(pick(TRL_CO)),th:hh,ax:0,az:0};placeTrailer(tr,wx-Math.sin(hh)*2.3,wz-Math.cos(hh)*2.3,0);W.add(tr.g);col(wx,wz,1.6,3.5);col(wx-Math.sin(hh)*9,wz-Math.cos(hh)*9,1.6,4);col(wx-Math.sin(hh)*15,wz-Math.cos(hh)*15,1.6,4)}}
- for(const ux of[-LW/2+20,0,LW/2-20])for(const uz of[-LD/4,LD/4]){W.add(cyl(.14,.18,9,dark,X+ux,4.5,Z+uz,8),new V.Mesh(new V.SphereGeometry(.4,8,6),bulbMat).translateX(X+ux).translateY(9).translateZ(Z+uz));col(X+ux,Z+uz,.3,9)}
- for(let k=0;k<4;k++)bench(X+LW/2-10-k*4,Z-LD/2+3,0);
- PLZ.people=[];for(let k=0;k<6;k++){const o=person(pick([0x3a8f5a,0xd0a02d,0x7a4fb0,0x4f8fd0,0xc9c9c9]),pick([0x333333,0x2a4a6a]),pick([0xf1c9a5,0xc68c5f,0x8d5a3a]));o.position.set(X+b.position.x-12+k*4.6,.07,Z+b.position.z+bd/2+3.5);o.rotation.y=(k%2?Math.PI:0)+rnd(-.5,.5);if(typeof slimPerson==='function')slimPerson(o);S.add(o);PLZ.people.push(o)}
+ // car stalls in front of the store
+ const cz0=bZ+bd/2+7.9;for(let k=0;k<12;k++){const sx=-LW/2+6+k*3.1;g.add(flat(.12,5,line,sx,cz0,.08));if(k<11&&Math.random()<.55)decoCar(X+sx+1.55,Z+cz0,Math.PI)}
+ // truck parking: pull-through lanes east of the store, well clear of it and of the fuel canopy; rigs come in along the
+ // east side, pull through heading west and leave past the store
+ const tx0=sd1-3,tx1=LW/2-5,lanes=4,lw=4.5,tz0=-LD/2+1.6;for(let k=0;k<=lanes;k++)g.add(flat(tx1-tx0,.15,line,(tx0+tx1)/2,tz0+k*lw,.08));
+ g.add(flat(.15,lanes*lw,line,tx0,tz0+lanes*lw/2,.08));{const s=woodSign('TRUCK PARKING',3.6,.9,'#12355e','#ffffff');s.position.set(tx0-1.2,2.4,tz0+lanes*lw+1);g.add(s,cyl(.06,.06,2.2,dark,tx0-1.2,1.1,tz0+lanes*lw+.95,5));col(X+tx0-1.2,Z+tz0+lanes*lw+.95,.3,3)}
+ let rigs=0;for(let k=0;k<lanes;k++)for(const cxT of[tx0+5,tx0+28.5]){if(cxT+17>tx1||rigs>=6||Math.random()>.62||typeof trailerModel!=='function')continue;const hh=-Math.PI/2,wx=X+cxT,wz=Z+tz0+k*lw+lw/2;
+  const t=vehModel('semi',pick([0xd0312d,0x2f6fd0,0xf4f4f4,0x2a2a2a,0x2f8f4f]));t.position.set(wx,0,wz);t.rotation.y=hh;W.add(t);const tr={g:trailerModel(pick(TRL_CO)),th:hh,ax:0,az:0};placeTrailer(tr,wx-Math.sin(hh)*KP,wz-Math.cos(hh)*KP,0);W.add(tr.g);
+  for(const o of[0,6,11,16])col(wx-Math.sin(hh)*o,wz,1.5,4);rigs++}
+ // lights on the islands, never inside the store, the canopy or a stall
+ for(const [ux,uz] of[[-LW/2+3,cz0],[bR+1.5,cz0],[tx0+10,tz0+lanes*lw+2.5],[tx0+32,tz0+lanes*lw+2.5],[-LW/2+20,LD/2-6],[fx-22,LD/2-6]]){W.add(cyl(.14,.18,9,dark,X+ux,4.5,Z+uz,8),new V.Mesh(new V.SphereGeometry(.4,8,6),bulbMat).translateX(X+ux).translateY(9).translateZ(Z+uz));col(X+ux,Z+uz,.3,9)}
+ for(const dx of[-15,-11,11,15])bench(X+bX+dx,Z+bZ+bd/2+1.3,0);
+ PLZ.people=[];for(let k=0;k<6;k++){const o=person(pick([0x3a8f5a,0xd0a02d,0x7a4fb0,0x4f8fd0,0xc9c9c9]),pick([0x333333,0x2a4a6a]),pick([0xf1c9a5,0xc68c5f,0x8d5a3a]));o.position.set(X+bX-12+k*4.6,.07,Z+bZ+bd/2+3.5);o.rotation.y=(k%2?Math.PI:0)+rnd(-.5,.5);if(typeof slimPerson==='function')slimPerson(o);S.add(o);PLZ.people.push(o)}
+ // a box truck backed up to the dock from the alley
+ if(ch(i+1,j-1)==='L'){const v=mkVeh('boxtruck',pick([0xf4f4f4,0xd0312d,0x2f6fd0]));v.x=X+bX-8;v.z=Z-LD/2-3.4;v.h=Math.PI;v.parked=1;cars.push(v)}
  L.landmark=L.landmark||{};for(let a=i;a<=i1;a++)for(let b2=j;b2<=j1;b2++)L.landmark[a+','+b2]='Ferringwood Travel Plaza'}
 // Pinecrest landmarks: the white church and the water tower; Millbrook's grain elevator
 function churchTile(i,j){const x=cx(i),z=cz(j),g=new V.Group();g.position.set(x,.25,z);W.add(g);W.add(flat(T,T,padM(0x7fae66),x,z,.24));const wM=M(0xf2efe6),rM=M(0x4a3b33);
@@ -3809,8 +3845,11 @@ load=(o=>function(n){for(const p of PLZ.people)S.remove(p);PLZ.people=[];o(n);tr
 // welcome signs at the town lines, and the end of Route 1 in Pinecrest / Millbrook
 function mapSigns(){const k=L.kind;if(!k)return;const sign=(x,z,a,lines,bg,fg,w2,h2)=>{const g=new V.Group();g.position.set(x,.25,z);g.rotation.y=a;const s=woodSign(lines,w2||4.4,h2||2.4,bg,fg);s.position.set(0,2.2,0);g.add(s,cyl(.08,.08,2.2,dark,-(w2||4.4)/2+.3,1.1,0,6),cyl(.08,.08,2.2,dark,(w2||4.4)/2-.3,1.1,0,6));W.add(g);col(x,z,.4,3)};
  const H=HW.find(H=>H.fw);
- if(k==='pinecrest'){for(const i of[16,64,90])sign(cx(i)+12,cz(L.h-6),Math.PI,'WELCOME TO|PINECREST HILLS|Est. 1871','#1d5a3a','#ffffff');sign(cx(29)+12,cz(29),Math.PI,'PINECREST|HILLS','#1d5a3a','#ffffff',3.4,1.8)}
- if(k==='millbrook'){for(const j of[10,39])sign(cx(52),cz(j)-12,-Math.PI/2,'MILLBROOK|TOWNSHIP|Farmland Preservation Area','#6b4a2b','#ffffff')}
+ if(k==='pinecrest'){// (sign faces are +z: northbound drivers coming up from Blazed City read them head-on)
+  for(const i of[16,64,90])sign(cx(i)+12,cz(L.h-6),0,'WELCOME TO|PINECREST HILLS|Est. 1871','#1d5a3a','#ffffff');sign(cx(29)+12,cz(29),0,'PINECREST|HILLS','#1d5a3a','#ffffff',3.4,1.8);
+  // southbound guide signs where the roads leave the suburb for the woods: the western roads go to Ferringwood, the avenues to Blazed City
+  for(const i of[3,9,16,23,29,33])sign(cx(i)-12,cz(30),Math.PI,'TO FERRINGWOOD ↑','#1e6b3c','#ffffff',3.8,1.1);for(const i of[64,90])sign(cx(i)-12,cz(30),Math.PI,'TO BLAZED CITY ↑','#1e6b3c','#ffffff',3.8,1.1)}
+ if(k==='millbrook'){for(const j of[10,39])sign(cx(52),cz(j)-12,Math.PI/2,'MILLBROOK|TOWNSHIP|Farmland Preservation Area','#6b4a2b','#ffffff')}
  // the far end of Route 1 here: turnaround signs (median opening already cut by the freeway builder)
  if(H&&H.turnK){const kk=H.turnK[0]||0,dir=1;
   const sg=(kq,o,face,lines,bg,fg)=>{const q=H.s[kq];if(!q)return;const x=q.x-q.tz*o,z=q.z+q.tx*o,g=new V.Group();g.position.set(x,q.y+.08,z);g.rotation.y=Math.atan2(q.tx*face,q.tz*face)+Math.PI;const s=woodSign(lines,2.4,2,bg,fg);s.position.set(0,2.6,0);g.add(s,cyl(.06,.06,2.6,dark,0,1.3,0,6));W.add(g)};
@@ -3904,7 +3943,7 @@ load=(o=>function(n){o(n);if(!L.kind)return;let k=0;for(let i=cars.length-1;i>=0
 function underDeckTiles(){const out=new Set();if(!L.hw||!L.hw.length)return out;const L2=[];for(const def of L.hw)L2.push(hwBase(def));const main=L2[0];
  for(const r of L.ramps||[]){try{const def=r.tail?genSpur(main,r):genRamp(main,r);L2.push(hwBase(def))}catch(e){}}
  for(const H of L2)for(let k=0;k<H.n;k++){const q=H.s[k],w=(H.wk?H.wk[k]:H.hw)+4;for(let o=-w;o<=w;o+=4){const x=q.x-q.tz*o,z=q.z+q.tx*o,i=Math.round(x/T+L.w/2-.5),j=Math.round(z/T+L.h/2-.5);if(i>=0&&j>=0&&i<L.w&&j<L.h)out.add(i+','+j)}}return out}
-function clearUnderDecks(){if(!L.kind||L._cleared)return;const U=underDeckTiles();let n=0;for(const key of U){const [i,j]=key.split(',').map(Number);const c=ch(i,j);if(!c||isRoad(i,j)||c==='z'||c==='p'||j===L.h-1||i===L.w-1)continue;const r=L.rows[j];L.rows[j]=r.slice(0,i)+'z'+r.slice(i+1);n++}L._cleared=n}
+function clearUnderDecks(){if(!L.kind||L._cleared)return;const U=underDeckTiles();let n=0;for(const key of U){const [i,j]=key.split(',').map(Number);const c=ch(i,j);if(!c||isRoad(i,j)||c==='z'||c==='p'||c==='L'||j===L.h-1||i===L.w-1)continue;const r=L.rows[j];L.rows[j]=r.slice(0,i)+'z'+r.slice(i+1);n++}L._cleared=n}
 preTiles=(o=>function(){try{clearUnderDecks()}catch(e){console.warn('underdeck',e)}o()})(preTiles);
 // 'z': mown grass under the highway, nothing tall
 lot15=(o=>function(c,i,j,x,z){if(c==='z'){W.add(flat(T,T,M(0x6e9a58),x,z,.03));return true}return o(c,i,j,x,z)})(lot15);
@@ -3933,7 +3972,7 @@ load=(o=>function(n){const m=MAPS[n];if(m&&!m.rail){RAIL=null}o(n)})(load);
 railMap=(o=>function(q,T2){if(curMap==='town')return o(q,T2);const sv=(typeof ROUTES!=='undefined')?ROUTES.map(r=>r.ok):[];try{if(sv.length)ROUTES.forEach(r=>r.ok=false);o(q,T2)}catch(e){}finally{if(sv.length)ROUTES.forEach((r,k)=>r.ok=sv[k])}})(railMap);
 // the M map: title, district labels and neighbours for whichever map you are on
 // the M map: neighbour maps get their own base (tiles, highways, trails, their own labels); Blazed City keeps its own
-const COL2K={B:'#8c8f94',M:'#a3a9bd',H:'#b5c58f',I:'#7d7273',P:'#3f8a4a',Y:'#4aa3c0',Q:'#555a60',D:'#2a6f9e',G:'#e0a35a',f:'#9fb35a',w:'#2f5f33',b:'#c7a98a',c:'#b0a5c8',e:'#5f86d6',z:'#6e9a58',p:'#d9b25a',k:'#f2efe6',q:'#9ec3d6',x:'#cfc9bb'};
+const COL2K={B:'#8c8f94',M:'#a3a9bd',H:'#b5c58f',I:'#7d7273',P:'#3f8a4a',Y:'#4aa3c0',Q:'#555a60',D:'#2a6f9e',G:'#e0a35a',f:'#9fb35a',w:'#2f5f33',b:'#c7a98a',c:'#b0a5c8',e:'#5f86d6',z:'#6e9a58',L:'#7a7e84',p:'#d9b25a',k:'#f2efe6',q:'#9ec3d6',x:'#cfc9bb'};
 function bigMapKind(){const T2=14,c=document.createElement('canvas');c.width=L.w*T2;c.height=L.h*T2;const q=c.getContext('2d');q.fillStyle='#4f8a45';q.fillRect(0,0,c.width,c.height);
  for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++){const k=ch(i,j);q.fillStyle=isRoad(i,j)?(k==='A'?'#aab0b8':'#6c7178'):COL2K[k]||'#5c8f4a';q.fillRect(i*T2,j*T2,T2+.5,T2+.5)}
  try{if(typeof railMap==='function')railMap(q,14)}catch(e){}q.lineJoin='round';q.lineCap='round';for(const H of HW){q.strokeStyle=H.one?'#c9a24a':'#e6dc8a';q.lineWidth=H.one?3:6;q.beginPath();H.s.forEach((p,k)=>{const X=(p.x/T+L.w/2)*T2,Y=(p.z/T+L.h/2)*T2;k?q.lineTo(X,Y):q.moveTo(X,Y)});q.stroke()}
@@ -3941,12 +3980,53 @@ function bigMapKind(){const T2=14,c=document.createElement('canvas');c.width=L.w
 bigMap=(o=>function(){if(L.kind)bigMapKind();else o();
  if(!mapBase)return;const q=mapBase.getContext('2d'),T2=14;q.save();q.font='bold 22px system-ui,sans-serif';q.textAlign='center';q.fillStyle='rgba(255,255,255,.92)';q.strokeStyle='rgba(0,0,0,.55)';q.lineWidth=4;
  const lab=(t,i,j)=>{const x=(i+.5)*T2,y=(j+.5)*T2;q.strokeText(t,x,y);q.fillText(t,x,y)};
- if(L.kind==='pinecrest'){lab('PINECREST HILLS',58,8);lab('PINECREST VILLAGE',58,20.6);lab('THE WOODS',30,40);lab('TRAVEL PLAZA',86,34.6);q.font='bold 15px system-ui';lab('▼ to Blazed City',64,L.h-2.5)}
+ if(L.kind==='pinecrest'){lab('PINECREST HILLS',58,8);lab('PINECREST VILLAGE',58,20.6);lab('THE WOODS',30,42);lab('TRAVEL PLAZA',86,39.6);q.font='bold 15px system-ui';lab('▼ to Blazed City',64,L.h-2.5);lab('▼ to Blazed City',90,L.h-2.5);for(const i of[3,9,16,23,29,33])lab('▼',i,L.h-1.7);lab('to Ferringwood',18,L.h-3.4)}
  if(L.kind==='millbrook'){lab('MILLBROOK TOWNSHIP',28,6);lab('MILLBROOK VILLAGE',30,36.5);lab('FARMLAND',14,22);q.font='bold 15px system-ui';lab('Ferringwood ▶',L.w-6,12)}
  if(curMap==='town'){q.font='bold 15px system-ui';lab('▲ Pinecrest Hills',64,1.6);lab('◀ Millbrook',3.5,12.6)}
  q.restore()})(bigMap);
 // the HUD title names the map you're on
 load=(o=>function(n){o(n);const b=document.querySelector('#hud b');if(b)b.textContent=(typeof MAPTITLE!=='undefined'&&MAPTITLE[curMap])||'Blazed City'})(load);
+/* ---------- 1.1.2: rooftop Blazed Labs billboard, eggs stay in Blazed City ---------- */
+// The bare logo that floated on the tallest roof is now a proper rooftop billboard: steel legs and braces, a catwalk
+// with lamps, and a solid backing box with the Blazed Labs face on both sides. It faces the nearest street and sits
+// on the mechanical penthouse of a skyscraper (clear of the mast) or near the front edge of a low roof.
+function roofLogoBoard(t){const cx0=(t.x0+t.x1)/2,cz0=(t.z0+t.z1)/2,span=Math.min(t.x1-t.x0,t.z1-t.z0);
+ const i=Math.round(cx0/T+L.w/2-.5),j=Math.round(cz0/T+L.h/2-.5);let a=0,best=1e9,dir=[0,1];
+ for(const [dx,dz,ang] of[[0,1,0],[0,-1,Math.PI],[1,0,Math.PI/2],[-1,0,-Math.PI/2]])for(let k=1;k<=3;k++){if(isRoad(i+dx*k,j+dz*k)){const sc=k-(ch(i+dx*k,j+dz*k)==='A'?.5:0);if(sc<best){best=sc;a=ang;dir=[dx,dz]}break}}
+ const w=Math.max(5.5,Math.min(12,span*.7)),h=w/2.6,lift=2.2,off=Math.max(0,Math.min(span/2-2.2,3.2)),X0=cx0+dir[0]*off,Z0=cz0+dir[1]*off,ca=Math.cos(a),sa=Math.sin(a);
+ // find the real roof under each leg (flat roofs, penthouses, parapets) and stand every leg on it
+ W.updateMatrixWorld(true);const rc=new V.Raycaster(),dn=new V.Vector3(0,-1,0),near=W.children.filter(o=>{if(!o.isMesh&&!o.isGroup)return false;const p=o.position;return Math.hypot(p.x-cx0,p.z-cz0)<span+40||(p.x===0&&p.z===0)});
+ const roofAt=(lx,lz)=>{const x=X0+lx*ca+lz*sa,z=Z0-lx*sa+lz*ca;rc.set(new V.Vector3(x,t.h+80,z),dn);rc.far=120;const hit=rc.intersectObjects(near,true).find(q=>q.point.y>t.h-3);return hit?hit.point.y:t.h};
+ const legs=[-1,0,1].map(s=>({lx:s*w*.4,y:roofAt(s*w*.4,-.5)}));const ys=legs.map(l=>l.y).sort((p,q)=>p-q),med=ys[1];for(const l of legs)if(l.y>med+4)l.y=med;// an aerial is not a roof
+ const base=Math.max(...legs.map(l=>l.y)),top=base+lift+h;
+ const g=new V.Group();g.position.set(X0,0,Z0);g.rotation.y=a;const st=M(0x4a4f55),ad=ADS.find(q=>q.k==='blz')||ADS[0],mat=adTex(ad,2.6);
+ for(const l of legs){g.add(bx(.28,top-l.y,.28,st,l.lx,(top+l.y)/2,-.5),bx(.22,.22,1.9,st,l.lx,l.y+.11,-1.05));const hb=base+lift+h*.5-l.y,br=bx(.16,Math.hypot(1.5,hb),.16,st,l.lx,l.y+hb/2,-1.3);br.rotation.x=Math.atan2(1.5,hb);g.add(br)}
+ g.add(bx(w+.5,h+.5,.56,M(0x2b2f33),0,base+lift+h/2,-.3));
+ const f=new V.Mesh(new V.PlaneGeometry(w,h),mat);f.position.set(0,base+lift+h/2,.03);const bk=new V.Mesh(new V.PlaneGeometry(w,h),mat);bk.rotation.y=Math.PI;bk.position.set(0,base+lift+h/2,-.63);g.add(f,bk);
+ g.add(bx(w+.6,.12,1.1,st,0,base+lift-.2,.6),bx(w+.6,.5,.05,st,0,base+lift+.1,1.13));for(let k=-1;k<=1;k++)g.add(bx(.12,.12,1.3,dark,k*w/3,top+.35,.45),bx(.7,.22,.4,M(0xeeeeee),k*w/3,top+.32,1.05));
+ W.add(g);return g}
+function postLoad15(){if(!L.xo)return;L.eggs=[];const egg=(n,x,z)=>L.eggs.push([n,Math.round(x),Math.round(z)]);
+ // neighbour maps: no Blazed City eggs (their spots are Blazed City places); the village's tallest shop carries the billboard
+ if(L.kind){let t=null;for(const b of blds){const i=Math.round(((b.x0+b.x1)/2)/T+L.w/2-.5),j=Math.round(((b.z0+b.z1)/2)/T+L.h/2-.5),c=ch(i,j);if((c==='M'||c==='b')&&b.h>=8&&Math.min(b.x1-b.x0,b.z1-b.z0)>=8&&(!t||b.h>t.h))t=b}
+  if(t){roofLogoBoard(t);egg('village rooftop billboard',(t.x0+t.x1)/2,(t.z0+t.z1)/2)}return}
+ // 1 the Blazed Labs billboard on the roof of the tallest building
+ {let t=null;for(const b of blds)if(!t||b.h>t.h)t=b;if(t){roofLogoBoard(t);egg('tower roof',(t.x0+t.x1)/2,(t.z0+t.z1)/2)}}
+ // 2 painted on the Blazed Rail depot roof (seen from a helicopter)
+ {const x=(cx(35.6)+cx(39.8))/2,z=cz(50.25)+15.1;decal('rainbow',13,x,11.4,z,Math.PI,true);egg('depot roof',x,z)}
+ // 3 mown into the grass east of the runway
+ {const A=L.airport;if(A){const x=cxo(63.1),z=cz(14);decal('gray',30,x,.3,z,0,true);egg('airfield grass',x,z)}}
+ // 4 a flowerbed in the biggest park
+ {const p=(L.parkLab||[])[0];if(p){decal('pink',9,p[1]+4,.32,p[2]+4,.4,true);egg('flowerbed in '+p[0],p[1],p[2])}}
+ // 5 on the Ferringwood Mill silo
+ {const x=cx(36.5)+14,z=cz(19)-36+3.08;decal('green',3.2,x,7.2,z,0);egg('mill silo',x,z)}
+ // 6 sprayed on a highway pier near the Route 1 / Route 21 interchange
+ {let best=null,bd=1e9;const tx=cxo(30),tz=cz(23.5);for(const c of cols)if(c.r>1.2&&c.h>5){const d=Math.hypot(c.x-tx,c.z-tz);if(d<bd){bd=d;best=c}}if(best){decal('pink',2.2,best.x,2.4,best.z+best.r+.06,0);egg('interchange pier',best.x,best.z)}}
+ // 7 the wallpaper hangs on the Hermeticum rotunda, behind the columns
+ {const mx=cx(48.5),mz=cz(14.5);painting('wall',6.4,3.6,mx+5.5,8,mz+8,Math.PI/2);painting('ibis',3,3.75,mx+5.5,8,mz-8,Math.PI/2);egg('Hermeticum portico',mx,mz)}
+ // 8 tiny beaker on the Ferringwood station clock tower side
+ {decal('darkgray',1.6,cx(23)+3,5.4,cz(50)+1.5+4.56,0);egg('Ferringwood station',cx(23),cz(50))}}
+// ---- ramps may ask for shorter speed-change lanes (taper, parallel length in m) where two interchanges sit close ----
+genRamp=(o=>function(H,r){if(r&&r.aux){AUXT=r.aux[0];AUXP=r.aux[1]}return o(H,r)})(genRamp);
 /* ---------- v21c: performance - merge what is built after the main merge ---------- */
 // signals (postLoad14), bus stop shelters and terminals (busSetup) are added after perfInit ran,
 // so each of their thousands of little meshes was its own draw call and its own per-frame matrix update.

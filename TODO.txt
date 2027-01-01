@@ -5,8 +5,17 @@ To add to Blazed City:
 # Airport
 
 # Map
+- There needs to be access drives allowing cars to access the parking lots behind the businesses in Millbrook village.
 
 # Bugs
+- Theres a strange blue artifact around the ferringwood mill, investigate and fix.
+- At the travel plaza, there is a truck that is clipping into the building, fix the truck parking so none park inside the building.
+- Also at the travel plaza, create a back alley/access drive behind the travel plaza so it can recieve deliveries.
+- There is a glitchy area on the exit and entrance ramps north bound and south bound on route 1 near exit 1 near pinecrest ave ramp. The lane markings are blinking and walls are blocking the exit ramp.
+- At the top of one of the buildings in pinecrest village, there's a blazed logo with no backing, turn it into a bilboard with a backing.
+- Also in the same area in pinecrest village, the parking lots behind the stores need access alley ways so cars can reach them.
+- Near "the woods" in pinecrest hills, the roads at the west take you to ferringwood, they should be marked "to Ferringwood" with the arrow.
+
 
 # Banking
 
